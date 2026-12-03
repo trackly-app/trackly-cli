@@ -5,7 +5,7 @@ on:
 
 jobs:
   publish-mcp:
-    runs-on: ubuntu-latest
+    runs-on: runs-on=trackly-fallback/runner=2cpu-linux-x64
 
     permissions:
       id-token: write

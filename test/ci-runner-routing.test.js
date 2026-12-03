@@ -21,20 +21,24 @@ const FORK_GATE =
 // non-PR events to the bridge too; claude-code-review.yml is PR-only.
 const ROUTED_WITH_PUSH =
   `runs-on: \${{ (github.event_name != 'pull_request' || ${FORK_GATE}) && vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}`;
-const ROUTED_PR_ONLY =
-  `runs-on: \${{ ${FORK_GATE} && vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}`;
+const RUNSON = "runs-on=trackly-fallback/runner=2cpu-linux-x64";
 
 test("PR-facing Linux jobs use the fork-gated quota-fallback routing", () => {
   const expected = {
     "ci.yml": ROUTED_WITH_PUSH,
     "docs-drift.yml": ROUTED_WITH_PUSH,
-    "claude-code-review.yml": ROUTED_PR_ONLY,
   };
   for (const [file, routed] of Object.entries(expected)) {
     const text = workflows(file);
     assert.ok(text.includes(routed), `${file} must contain the exact gated runs-on expression`);
     assert.ok(!/runs-on:.*(?:self-hosted|trackly-ci)/.test(text), `${file} must not hardcode a self-hosted label`);
   }
+});
+
+test("credentialed review uses RunsOn after checking the PR repository", () => {
+  const jobs = require("yaml").parse(workflows("claude-code-review.yml")).jobs;
+  assert.equal(jobs["claude-review"]["runs-on"], RUNSON);
+  assert.ok(jobs["claude-review"].if.includes(FORK_GATE));
 });
 
 test("credential-bearing release workflows never route to shared runners", () => {
@@ -45,11 +49,11 @@ test("credential-bearing release workflows never route to shared runners", () =>
 });
 
 // Explicit exception: credential diagnostics retain raw SDK execution records
-// only in an ephemeral hosted runner's temp directory, never on the shared bridge.
+// only in a fresh per-job runner's temporary directory.
 const HOSTED_DIAGNOSTIC_EXCEPTIONS = {
   "claude-provider-diagnostic.yml": ["provider-status", "model-status"],
 };
-test("credential diagnostic jobs remain on ephemeral hosted runners", () => {
+test("credential diagnostic jobs stay on ephemeral RunsOn runners", () => {
   const YAML = require("yaml");
   for (const [file, jobs] of Object.entries(HOSTED_DIAGNOSTIC_EXCEPTIONS)) {
     const text = workflows(file);
@@ -57,7 +61,7 @@ test("credential diagnostic jobs remain on ephemeral hosted runners", () => {
     assert.deepEqual(Object.keys(parsed.jobs).sort(), [...jobs].sort());
     assert.ok(!text.includes("vars.CI_RUNNER_LINUX"));
     for (const name of jobs) {
-      assert.equal(parsed.jobs[name]["runs-on"], "ubuntu-latest");
+      assert.equal(parsed.jobs[name]["runs-on"], RUNSON);
       assert.ok(parsed.jobs[name].if.includes(FORK_GATE));
     }
   }

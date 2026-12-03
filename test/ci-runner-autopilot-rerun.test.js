@@ -29,12 +29,9 @@ function stepRun(text, stepName) {
   return body.map((line) => line.slice(indent)).join('\n') + '\n';
 }
 
-const reconcile = {
-  run: stepRun(
-    fs.readFileSync(path.join(__dirname, '../.github/workflows/ci-runner-autopilot.yml'), 'utf8'),
-    'Reconcile CI_RUNNER_LINUX with RunsOn',
-  ),
-};
+const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/ci-runner-autopilot.yml'), 'utf8');
+const reconcile = { run: stepRun(workflow, 'Reconcile CI_RUNNER_LINUX with RunsOn') };
+const billing = { run: stepRun(workflow, 'Check the failed run for a GitHub-hosted billing refusal') };
 
 const hasJq = spawnSync('jq', ['--version'], { encoding: 'utf8' }).status === 0;
 // The step uses GNU `date -d`; execute it only where that exists (CI is Linux).
@@ -77,6 +74,14 @@ row() {
   printf '%s\\t%s\\t%s\\t%s\\t%s\\n' "$k" "$2" "$(date -u -d "@$t" +%Y-%m-%dT%H:%M:%SZ)" "$4" "$5"
 }
 case "$args" in
+  *"actions/runs/4242/attempts/1/jobs?per_page=100"*)
+    echo '{"jobs":[{"conclusion":"startup_failure","runner_name":"","check_run_url":"https://api.github.com/check-runs/123"},{"conclusion":"failure","runner_name":"RunsOn","check_run_url":"https://api.github.com/check-runs/999"}]}' | jq -r "$5" ;;
+  *"check-runs/123/annotations?per_page=100"*)
+    if [[ "$FAKE_ANNOTATION" == api-error ]]; then
+      echo 'gh: HTTP 502' >&2
+      exit 1
+    fi
+    jq -cn --arg message "$FAKE_ANNOTATION" '[{annotation_level:"failure", message:$message}]' | jq -r "$5" ;;
   *"actions/variables/CI_RUNNER_LINUX"*)
     if [[ "$args" == *"-X PATCH"* ]]; then echo "{}"; exit 0; fi
     if [[ -n "$FAKE_CUR" ]]; then echo "$FAKE_CUR"; exit 0; fi
@@ -137,17 +142,19 @@ after(() => {
   for (const dir of dirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
 });
 
-function runReconcile(env) {
+function runStep(env, step = reconcile.run) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'autopilot-'));
   dirs.push(dir);
   fs.writeFileSync(path.join(dir, 'gh'), FAKE_GH, { mode: 0o755 });
   fs.writeFileSync(path.join(dir, 'curl'), FAKE_CURL, { mode: 0o755 });
   const log = path.join(dir, 'calls.log');
   const curlLog = path.join(dir, 'curl.log');
+  const output = path.join(dir, 'github-output');
+  fs.writeFileSync(output, '');
   fs.writeFileSync(log, '');
   fs.writeFileSync(curlLog, '');
   // Re-prepend inside the script: some shells re-order PATH at startup.
-  const script = `export PATH="${dir}:$PATH"\n` + reconcile.run
+  const script = `export PATH="${dir}:$PATH"\n` + step
     .replaceAll('${{ github.repository }}', 'trackly-app/trackly-cli')
     .replaceAll('${{ github.run_id }}', '4242');
   // GitHub Actions runs `run:` blocks with `bash --noprofile --norc -eo pipefail`.
@@ -156,6 +163,7 @@ function runReconcile(env) {
     timeout: 30_000,
     env: {
       PATH: `${dir}:${process.env.PATH}`,
+      GITHUB_OUTPUT: output,
       GH_CALL_LOG: log,
       CURL_CALL_LOG: curlLog,
       VARS_TOKEN: 'fake',
@@ -169,7 +177,7 @@ function runReconcile(env) {
   const rerunOrder = calls.filter((call) => call.includes('rerun-failed-jobs'))
     .map((call) => call.match(/runs\/(\d+)\//)?.[1] ?? '');
   const deleted = calls.some((call) => call.includes('-X DELETE repos/trackly-app/trackly-cli/actions/variables/CI_RUNNER_LINUX'));
-  return { ...result, calls, deleted, rerunOrder, reruns: [...rerunOrder].sort(), curl: fs.readFileSync(curlLog, 'utf8') };
+  return { ...result, output: fs.readFileSync(output, 'utf8'), calls, deleted, rerunOrder, reruns: [...rerunOrder].sort(), curl: fs.readFileSync(curlLog, 'utf8') };
 }
 
 const FALLBACK = 'runs-on=trackly-fallback/runner=2cpu-linux-x64';
@@ -177,6 +185,26 @@ const SLACK = 'https://hooks.example.test/x';
 const JQ_FILTER = '.workflow_runs[] | [((.workflow_id|tostring) + ":" + (.head_repository.full_name // "")), .head_branch, .created_at, (.id|tostring), (.conclusion // "pending")] | @tsv';
 
 describe('ci-runner-autopilot refused-run recovery', () => {
+
+  it('reads billing annotations only for failed jobs without a runner', { skip: process.platform !== 'linux' || !hasJq }, () => {
+    for (const [annotation, verdict] of [
+      ['The job was not started because recent account payments have failed or your spending limit needs to be increased.', 'true'],
+      ['A test assertion failed.', 'false'],
+      ['api-error', ''],
+    ]) {
+      const result = runStep({
+        FAILED_RUN_ID: '4242',
+        FAILED_ATTEMPT: '1',
+        GITHUB_REPOSITORY: 'trackly-app/trackly-cli',
+        FAKE_ANNOTATION: annotation,
+      }, billing.run);
+      assert.equal(result.status, verdict ? 0 : 1);
+      assert.equal(result.output, verdict ? `refused=${verdict}\n` : '');
+      assert.equal(result.stderr, verdict ? '' : 'gh: HTTP 502\n');
+      assert.ok(!result.calls.some((call) => call.includes('check-runs/999')));
+    }
+  });
+
   it('has the reconcile step this test executes', () => {
     assert.ok((reconcile.run).includes('rerun_refused_pr_runs'), `expected ${JSON.stringify('rerun_refused_pr_runs')} in:\n${reconcile.run}`);
   });
@@ -218,7 +246,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('fails over and reruns only refused runs that are the newest in their group', () => {
-    const result = runReconcile({});
+    const result = runStep({});
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.ok((result.stdout).includes('CI_RUNNER_LINUX reconciled to'), `expected ${JSON.stringify('CI_RUNNER_LINUX reconciled to')} in:\n${result.stdout}`);
     assert.equal(result.calls.some((call) => call.includes('-X POST repos/trackly-app/trackly-cli/actions/variables')), true);
@@ -232,7 +260,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('repairs a hosted variable and never deletes it', () => {
-    const result = runReconcile({ FAKE_CUR: 'ubuntu-latest', FAKE_EMPTY_LIST: '1' });
+    const result = runStep({ FAKE_CUR: 'ubuntu-latest', FAKE_EMPTY_LIST: '1' });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /::warning::CI_RUNNER_LINUX is missing/);
     assert.equal(result.calls.some((call) => call.includes('-X PATCH') && call.includes(FALLBACK)), true);
@@ -240,20 +268,20 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('leaves fork recovery outside the RunsOn sweep', () => {
-    const result = runReconcile({ FAKE_CUR: FALLBACK, FAKE_FORKS: '1' });
+    const result = runStep({ FAKE_CUR: FALLBACK, FAKE_FORKS: '1' });
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(result.reruns, ['502', '504']);
     assert.equal(result.deleted, false);
   });
 
   itExec('keeps sweeping refused runs while the outage continues', () => {
-    const result = runReconcile({ FAKE_CUR: FALLBACK });
+    const result = runStep({ FAKE_CUR: FALLBACK });
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.deepEqual(result.reruns, ['502', '504']);
   });
 
   itExec('stops at the per-tick cap oldest-first, logs how many remain, and stays quiet mid-outage', () => {
-    const result = runReconcile({ FAKE_CUR: FALLBACK, FAKE_EXTRA_REFUSED: '12', SLACK_WEBHOOK_CRITICAL: SLACK });
+    const result = runStep({ FAKE_CUR: FALLBACK, FAKE_EXTRA_REFUSED: '12', SLACK_WEBHOOK_CRITICAL: SLACK });
     assert.equal(result.status, 0, result.stderr + result.stdout);
     // 14 refused candidates, cap 10. The extras group before workflow 10 but are
     // newer, so oldest-first puts 504 and 502 ahead of them.
@@ -265,7 +293,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('alerts mid-outage when capped refused runs are about to age out of the lookback', () => {
-    const result = runReconcile({
+    const result = runStep({
       PROBE: 'failure', FAKE_CUR: FALLBACK, FAKE_EXTRA_REFUSED: '12', FAKE_EXTRA_OLD: '1', SLACK_WEBHOOK_CRITICAL: SLACK,
     });
     assert.equal(result.status, 0, result.stderr + result.stdout);
@@ -276,7 +304,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('never counts a real failure past the cap as unrecovered', () => {
-    const result = runReconcile({
+    const result = runStep({
       PROBE: 'failure', FAKE_CUR: FALLBACK, FAKE_EXTRA_REFUSED: '8', FAKE_EXTRA_REAL: '1', SLACK_WEBHOOK_CRITICAL: SLACK,
     });
     assert.equal(result.status, 0, result.stderr + result.stdout);
@@ -286,14 +314,14 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('treats a tick with no pull_request runs as a clean no-op', () => {
-    const result = runReconcile({ FAKE_CUR: FALLBACK, FAKE_EMPTY_LIST: '1' });
+    const result = runStep({ FAKE_CUR: FALLBACK, FAKE_EMPTY_LIST: '1' });
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.deepEqual(result.reruns, []);
     assert.ok(!(result.stdout).includes('::warning::'), `expected no ${JSON.stringify('::warning::')} in:\n${result.stdout}`);
   });
 
   itExec('reports an hourly listing that reached the API result cap', () => {
-    const result = runReconcile({ FAKE_CUR: FALLBACK, FAKE_FILLER: '1000', SLACK_WEBHOOK_CRITICAL: SLACK });
+    const result = runStep({ FAKE_CUR: FALLBACK, FAKE_FILLER: '1000', SLACK_WEBHOOK_CRITICAL: SLACK });
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.ok((result.stdout).includes("reached the API's 1000-run cap; older runs in that hour may not have been scanned"), `expected ${JSON.stringify("reached the API's 1000-run cap; older runs in that hour may not have been scanned")} in:\n${result.stdout}`);
     assert.deepEqual(result.reruns, ['502', '504']);
@@ -301,7 +329,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('scans over 1000 runs across the lookback when no hour reaches the cap', () => {
-    const result = runReconcile({
+    const result = runStep({
       FAKE_CUR: FALLBACK, FAKE_FILLER: '990', FAKE_FILLER_B: '990',
       FAKE_EXTRA_REFUSED: '2', FAKE_EXTRA_OLD: '1', SLACK_WEBHOOK_CRITICAL: SLACK,
     });
@@ -313,7 +341,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('alerts mid-outage, without failing the step, when a rerun request is refused', () => {
-    const result = runReconcile({ FAKE_CUR: FALLBACK, FAKE_RERUN_FAIL: '504', SLACK_WEBHOOK_CRITICAL: SLACK });
+    const result = runStep({ FAKE_CUR: FALLBACK, FAKE_RERUN_FAIL: '504', SLACK_WEBHOOK_CRITICAL: SLACK });
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.ok((result.stdout).includes('run 504: rerun request failed'), `expected ${JSON.stringify('run 504: rerun request failed')} in:\n${result.stdout}`);
     assert.ok(!(result.stdout).includes('::error::'), `expected no ${JSON.stringify('::error::')} in:\n${result.stdout}`);
@@ -321,7 +349,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('skips one candidate whose jobs cannot be read, keeps sweeping, and alerts', () => {
-    const result = runReconcile({ FAKE_JOBS_FAIL: '502', SLACK_WEBHOOK_CRITICAL: SLACK });
+    const result = runStep({ FAKE_JOBS_FAIL: '502', SLACK_WEBHOOK_CRITICAL: SLACK });
     assert.equal(result.status, 0, result.stderr + result.stdout);
     assert.ok((result.stdout).includes('::warning::run 502: could not read its jobs'), `expected ${JSON.stringify('::warning::run 502: could not read its jobs')} in:\n${result.stdout}`);
     assert.deepEqual(result.reruns, ['504']);
@@ -329,7 +357,7 @@ describe('ci-runner-autopilot refused-run recovery', () => {
   });
 
   itExec('fails the step loudly and alerts when the run listing cannot be read', () => {
-    const result = runReconcile({ FAKE_LIST_FAILS: '1', SLACK_WEBHOOK_CRITICAL: SLACK });
+    const result = runStep({ FAKE_LIST_FAILS: '1', SLACK_WEBHOOK_CRITICAL: SLACK });
     assert.notEqual(result.status, 0);
     assert.ok((result.stdout).includes('::error::could not list pull_request runs for refused-run recovery'), `expected ${JSON.stringify('::error::could not list pull_request runs for refused-run recovery')} in:\n${result.stdout}`);
     assert.deepEqual(result.reruns, []);
