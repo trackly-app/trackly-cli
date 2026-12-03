@@ -189,8 +189,8 @@ jobs:
                 # Every page of jobs counts: jq counts refused jobs per page and
                 # awk sums the pages, so a refused job past the first 100 is not
                 # mistaken for a real failure (pipefail keeps a failed read loud).
-                if ! refused="$(gh api --paginate "repos/${{ github.repository }}/actions/runs/$rid/jobs?per_page=100" \
-                  --jq '[.jobs[] | select(.conclusion=="failure" and (.run_attempt // 1) == 1) | select((.runner_name // "") == "")] | length' < /dev/null \
+                if ! refused="$(gh api --paginate "repos/${{ github.repository }}/actions/runs/$rid/jobs?per_page=100&filter=latest" \
+                  --jq '[.jobs[] | select(.conclusion=="failure" or .conclusion=="startup_failure") | select((.runner_name // "") == "")] | length' < /dev/null \
                   | awk '{ n += $1 } END { print n + 0 }')"; then
                   echo "::warning::run $rid: could not read its jobs; skipping it this tick"
                   incomplete=$((incomplete + 1))

@@ -119,7 +119,13 @@ case "$args" in
       row 98 "g$n" 270 "$((30000 + n))" success
     done
     exit 0 ;;
-  *"actions/runs/502/jobs?per_page=100"*) [[ "$FAKE_JOBS_FAIL" == 502 ]] && { echo "gh: HTTP 500" >&2; exit 1; }; echo 6 ;;
+  *"actions/runs/502/jobs?per_page=100"*)
+    [[ "$FAKE_JOBS_FAIL" == 502 ]] && { echo "gh: HTTP 500" >&2; exit 1; }
+    if [[ "$FAKE_REFUSED_ON_RERUN" == 1 ]]; then
+      echo '{"jobs":[{"conclusion":"failure","runner_name":"","run_attempt":2}]}' | jq -r "$5"
+    else
+      echo 6
+    fi ;;
   *"actions/runs/503/jobs"*) echo 0 ;;
   # 504's refused job is on page 2: only a paginated lookup that sums pages finds it.
   *"actions/runs/504/jobs"*) if [[ "$args" == *" --paginate "* ]]; then echo 0; echo 1; else echo 0; fi ;;
@@ -185,6 +191,13 @@ const SLACK = 'https://hooks.example.test/x';
 const JQ_FILTER = '.workflow_runs[] | [((.workflow_id|tostring) + ":" + (.head_repository.full_name // "")), .head_branch, .created_at, (.id|tostring), (.conclusion // "pending")] | @tsv';
 
 describe('ci-runner-autopilot refused-run recovery', () => {
+
+  it('retries when the latest attempt was also refused', { skip: process.platform !== 'linux' || !hasJq }, () => {
+    const result = runStep({ FAKE_CUR: FALLBACK, FAKE_REFUSED_ON_RERUN: '1' });
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, '');
+    assert.deepEqual(result.reruns, ['502', '504']);
+  });
 
   it('reads billing annotations only for failed jobs without a runner', { skip: process.platform !== 'linux' || !hasJq }, () => {
     for (const [annotation, verdict] of [
