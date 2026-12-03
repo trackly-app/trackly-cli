@@ -121,8 +121,13 @@ case "$args" in
     exit 0 ;;
   *"actions/runs/502/jobs?per_page=100"*)
     [[ "$FAKE_JOBS_FAIL" == 502 ]] && { echo "gh: HTTP 500" >&2; exit 1; }
-    if [[ "$FAKE_REFUSED_ON_RERUN" == 1 ]]; then
-      echo '{"jobs":[{"conclusion":"failure","runner_name":"","run_attempt":2}]}' | jq -r "$5"
+    if [[ -n "$FAKE_REFUSED_ON_RERUN" ]]; then
+      jq -cn --arg conclusion "$FAKE_REFUSED_ON_RERUN" '
+        {jobs: [
+          {conclusion: $conclusion, runner_name: "", run_attempt: 2},
+          {conclusion: $conclusion, runner_name: "RunsOn", run_attempt: 2}
+        ]}
+      ' | jq -r "$5"
     else
       echo 6
     fi ;;
@@ -193,10 +198,13 @@ const JQ_FILTER = '.workflow_runs[] | [((.workflow_id|tostring) + ":" + (.head_r
 describe('ci-runner-autopilot refused-run recovery', () => {
 
   it('retries when the latest attempt was also refused', { skip: process.platform !== 'linux' || !hasJq }, () => {
-    const result = runStep({ FAKE_CUR: FALLBACK, FAKE_REFUSED_ON_RERUN: '1' });
-    assert.equal(result.status, 0);
-    assert.equal(result.stderr, '');
-    assert.deepEqual(result.reruns, ['502', '504']);
+    for (const conclusion of ['failure', 'startup_failure']) {
+      const result = runStep({ FAKE_CUR: FALLBACK, FAKE_REFUSED_ON_RERUN: conclusion });
+      assert.equal(result.status, 0);
+      assert.equal(result.stderr, '');
+      assert.deepEqual(result.reruns, ['502', '504']);
+      assert.match(result.stdout, /run 502: 1 runner-refused job/);
+    }
   });
 
   it('reads billing annotations only for failed jobs without a runner', { skip: process.platform !== 'linux' || !hasJq }, () => {
