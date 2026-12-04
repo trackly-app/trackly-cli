@@ -217,13 +217,13 @@ Then use natural language in any of these clients:
 
 `trackly_search_jobs` supports multiple roles and regions, US states and Canadian
 provinces, internship education levels, favorite companies, posting windows,
-annual USD salary floors, incremental sync, work arrangement, sponsorship and
-pipeline status. [Exact values and examples](docs/trackly-tools.md#available-tools).
+annual and hourly USD pay ranges, listed-pay filtering, incremental sync, work
+arrangement, sponsorship and pipeline status. [Exact values and examples](docs/trackly-tools.md#available-tools).
 Search returns 20 jobs by default; request up to 100 and use `offset` to page.
 
 For sponsorship, “exclude no” keeps yes **and not mentioned**. Use `exclude_no`;
 `only_yes` excludes jobs with unknown sponsorship. Ask the user when intent is
-ambiguous. Salary floors also keep unknown and non-comparable salaries visible.
+ambiguous. Pay ranges keep unknown and non-comparable salaries visible by default.
 Unsupported industry/specialization/literal-search controls are rejected.
 
 For a local server without a global package install, run `npx -y trackly-cli mcp`.
