@@ -361,8 +361,8 @@ const GENERATED_FEED_ARG_DESCRIPTIONS = {
   qIn: 'Where q matches: title (title and company, the default) or all (also the description).',
   salaryCeilingUsd: 'Maximum annual USD pay: hides jobs whose listed annual USD range starts above this amount. Jobs with no stated pay, hourly or non-USD pay stay.',
   salaryUnlisted: 'hide keeps only jobs that list pay (any amount, period or currency). include (default) also keeps jobs with no listed pay.',
-  salaryHourlyFloorUsd: 'Minimum hourly USD pay in whole dollars: keeps hourly USD jobs whose listed range reaches this. Annual pay is never converted; annual, unknown and non-USD pay stay.',
-  salaryHourlyCeilingUsd: 'Maximum hourly USD pay in whole dollars: hides hourly USD jobs whose listed range starts above this. Annual pay is never converted; annual, unknown and non-USD pay stay.',
+  salaryHourlyFloorUsd: 'Minimum hourly USD pay in whole dollars: keeps hourly USD jobs whose highest positive stored bound reaches this. Annual, unknown and non-USD pay stay.',
+  salaryHourlyCeilingUsd: 'Maximum hourly USD pay in whole dollars: hides hourly USD jobs whose lowest positive stored bound is above this. Annual, unknown and non-USD pay stay.',
 };
 
 function feedArgType(entry) {

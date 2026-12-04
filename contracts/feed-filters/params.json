@@ -281,6 +281,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "salary",
       "baseCache": false
     },
@@ -295,6 +296,7 @@
       "encoding": "single",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "0",
       "section": "salary",
       "baseCache": false
     },
@@ -309,6 +311,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "salary",
       "baseCache": false
     },
@@ -323,6 +326,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "salary",
       "baseCache": false
     },
@@ -339,6 +343,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "salary",
       "baseCache": false
     },

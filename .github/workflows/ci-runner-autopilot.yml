@@ -1,29 +1,21 @@
-# CI runner autopilot — fully autonomous quota failover AND recovery.
-#
-# Replaces the manual Sep-1 flip-back and any human quota watching. Hourly:
-# a trivial probe job asks for a GitHub-hosted runner; a decide job pinned to
-# the always-available RunsOn ephemeral runner reconciles the CI_RUNNER_LINUX
-# repo variable with the probe's outcome:
-#
-#   hosted refused  + var unset -> SET var (failover) + rerun recent failed
-#                                    runs so in-flight PRs recover + alert
-#   hosted healthy  + var set   -> final rerun sweep, then DELETE var (CI
-#                                    returns to hosted) + alert; a sweep that
-#                                    leaves runs behind keeps the var set
-#   otherwise                   -> no-op
-#
-# The decide job never runs on hosted, so the autopilot keeps working during
-# exactly the billing block it exists to handle (2026-08-23 incident: hosted
-# jobs refused with "recent account payments have failed" while self-hosted
-# class jobs kept running). Probe cost: hosted jobs bill rounded up to whole
-# minutes, so hourly = ~720 hosted minutes/month (~1.4% of the 50k included)
-# when healthy, and nothing when blocked (refused jobs never start). Flip direction
-# is fail-safe: a transient probe failure moves CI onto RunsOn, which works.
+# RunsOn is the permanent Linux CI runner. Reconcile the repository variable
+# to its approved label and sweep recent refused PR runs on each hourly tick.
+# Selected workflow failures also trigger recovery when GitHub's check-run
+# annotations confirm a billing refusal. The workflow runs on ephemeral
+# RunsOn, uses no triggering workflow files, and only reruns PR checks.
 name: ci-runner-autopilot
 
 on:
   schedule:
     - cron: '17 * * * *'
+  workflow_run:
+    # Use exact workflow names. Only the first failure triggers the recovery sweep.
+    workflows:
+      - 'CI'
+      - 'Docs Drift Check'
+      - 'Claude Code Review'
+      - 'Auto Release'
+    types: [completed]
   workflow_dispatch:
     inputs:
       selftest:
@@ -33,6 +25,7 @@ on:
 
 permissions:
   actions: write
+  checks: read
   contents: read
 
 concurrency:
@@ -40,32 +33,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  hosted-probe:
-    # No continue-on-error: with it, needs.hosted-probe.result reports
-    # 'success' even on failure (documented), which would blind the decide
-    # job. A refused probe makes this run red — honest signal during a block.
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - name: Prove a GitHub-hosted runner is obtainable
-        run: echo "hosted runner allocated on $(uname -a)"
-
   decide:
-    needs: [hosted-probe]
-    if: always()
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.ref_name == github.event.repository.default_branch &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.run_attempt == 1 &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'startup_failure'))))
     # Pinned to RunsOn (never the variable): the autopilot must be able to act
     # precisely when hosted is refused. RunsOn stack: AWS 042215120949.
     runs-on: runs-on=trackly-autopilot/runner=2cpu-linux-x64
-    # 10m: the flip-back sweep may rerun up to 50 runs (and classify the rest
-    # read-only) before the variable DELETE; a timeout there fails the step
-    # with the fallback still set, so the next tick sweeps again.
     timeout-minutes: 10
     env:
       # github.token serves every Actions API call (run listing + reruns need
-      # Actions read/write, which it has). Variable create/delete needs more
+      # Actions read/write, which it has). Variable writes need more
       # (403 'Resource not accessible by integration', run 32764894707), so
       # ONLY the variable operations use VARS_TOKEN — a fine-grained PAT
-      # scoped to Variables RW on the four routed repos (least privilege;
+      # scoped to repository Variables read/write (least privilege;
       # falls back to github.token, whose variable writes fail loudly).
       GH_TOKEN: ${{ github.token }}
       VARS_TOKEN: ${{ secrets.AUTOPILOT_VARIABLES_TOKEN || github.token }}
@@ -82,10 +67,35 @@ jobs:
           GH_TOKEN="$VARS_TOKEN" gh api -X DELETE "repos/${{ github.repository }}/actions/variables/CI_AUTOPILOT_SELFTEST"
           [ "$got" = "ok-${{ github.run_id }}" ] && echo "SELFTEST PASS: VARS_TOKEN can create/read/delete repo variables"
 
-      - name: Reconcile CI_RUNNER_LINUX with hosted health
+      - name: Check the failed run for a GitHub-hosted billing refusal
+        id: billing
+        if: github.event_name == 'workflow_run'
+        env:
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id }}
+          FAILED_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
         run: |
           set -euo pipefail
-          PROBE="${{ needs.hosted-probe.result }}"
+          [[ "$FAILED_RUN_ID" =~ ^[0-9]+$ && "$FAILED_ATTEMPT" =~ ^[0-9]+$ ]]
+          checks="$(gh api --paginate \
+            "repos/$GITHUB_REPOSITORY/actions/runs/$FAILED_RUN_ID/attempts/$FAILED_ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[] | select((.conclusion == "failure" or .conclusion == "startup_failure") and (.runner_name // "") == "") | .check_run_url | split("/") | last')"
+          while IFS= read -r check; do
+            [ -n "$check" ] || continue
+            [[ "$check" =~ ^[0-9]+$ ]]
+            matches="$(gh api --paginate "repos/$GITHUB_REPOSITORY/check-runs/$check/annotations?per_page=100" \
+              --jq '.[] | select(.annotation_level == "failure") | (.message // "" | ascii_downcase) | select(contains("the job was not started because") and (contains("recent account payments have failed") or contains("your spending limit needs to be increased")))' < /dev/null)"
+            if [ -n "$matches" ]; then
+              echo "::warning::run $FAILED_RUN_ID hit GitHub-hosted billing. Correct the workflow routing if it still selects hosted."
+              echo "refused=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done <<< "$checks"
+          echo "refused=false" >> "$GITHUB_OUTPUT"
+
+      - name: Reconcile CI_RUNNER_LINUX with RunsOn
+        if: github.event_name != 'workflow_run' || steps.billing.outputs.refused == 'true'
+        run: |
+          set -euo pipefail
           # 404 means genuinely unset; any other failure (bad/expired token,
           # API error) must fail the run loudly — misreading it as unset could
           # silently suppress recovery (variable stays set, no red signal).
@@ -101,7 +111,7 @@ jobs:
             echo "::error::CI_RUNNER_LINUX read failed (not a 404): $CUR_RAW"
             exit 1
           fi
-          echo "probe=$PROBE current_variable=$CUR"
+          echo "CI_RUNNER_LINUX current=$CUR"
           notify() {
             if [ -n "${SLACK_WEBHOOK_CRITICAL:-}" ]; then
               curl -sf --max-time 10 -X POST -H 'Content-Type: application/json' \
@@ -110,21 +120,9 @@ jobs:
             fi
           }
           rerun_refused_pr_runs() {
-            # Recover in-flight PRs whose hosted jobs were refused a runner.
-            # Runs on EVERY tick while the fallback is active (not just the
-            # transition), so stragglers that failed around the flip are still
-            # picked up. A failed run is retried only when it is the newest run
-            # of any status for its workflow+branch: PR workflows that use
-            # cancel-in-progress concurrency (e.g. claude-review) could
-            # otherwise have a newer run cancelled by the rerun. Excludes
-            # push/schedule workflows (a partially failed production deploy
-            # must never be auto-retried) and real test failures.
-            # Pass "final" for the one-shot flip-back sweep: no later tick will
-            # sweep again, so it gets a larger cap and fails red when anything
-            # was left unrecovered.
-            local final="${1:-}"
+            # Sweep on every eligible run. A newer run wins even when still
+            # queued, which stops an old retry from cancelling it.
             local cap=10
-            [ "$final" = final ] && cap=50
             local incomplete=0 scan_gap="" now edge reruns candidates picked refused w from to page rows
             # 6h lookback: with 10 reruns per hourly tick, a large outage tail
             # must not age out of the window before it is reached.
@@ -152,10 +150,7 @@ jobs:
             # newest first, with no error, and a busy 6h window already holds
             # about 830 PR runs. So list the lookback in six one-hour windows
             # (inclusive bounds; a run on a boundary is listed twice and the
-            # grouping below keeps one). Only a one-hour listing that reaches
-            # 1000 rows can have lost runs: that is a scan gap, alerted in its
-            # own words, and it fails the final sweep closed (the fallback
-            # stays until a sweep sees the whole lookback).
+            # grouping below keeps one). A one-hour listing at the API cap may have lost runs and raises an alert.
             candidates=""
             for w in 6 5 4 3 2 1; do
               from="$(date -u -d "@$((now - w * 3600))" +%Y-%m-%dT%H:%M:%SZ)"
@@ -163,7 +158,7 @@ jobs:
               if ! page="$(gh api --paginate "repos/${{ github.repository }}/actions/runs?event=pull_request&per_page=100&created=$from..$to" \
                 --jq '.workflow_runs[] | [((.workflow_id|tostring) + ":" + (.head_repository.full_name // "")), .head_branch, .created_at, (.id|tostring), (.conclusion // "pending")] | @tsv')"; then
                 echo "::error::could not list pull_request runs for refused-run recovery"
-                notify "refused-run recovery FAILED: could not list pull_request runs (probe run ${{ github.run_id }}); refused PR checks were NOT rerun"
+                notify "refused-run recovery FAILED: could not list pull_request runs (run ${{ github.run_id }}); refused PR checks were NOT rerun"
                 return 1
               fi
               rows="$(printf '%s\n' "$page" | grep -c . || true)"
@@ -176,19 +171,16 @@ jobs:
             # Fields: workflow_id:head repository, head_branch, created_at, run
             # id, conclusion. This repo is public, so two fork PRs can share a
             # branch name (e.g. main); the head repository keeps them apart.
-            # Fork PR jobs always run on GitHub-hosted runners (the routing in
-            # ci.yml, docs-drift.yml and claude-code-review.yml), so mid-outage a
-            # fork rerun would be refused again; forks rerun only on the final
-            # sweep, once hosted runners are back.
+            # Fork runs are outside this repository recovery path.
             # Newest first within each workflow+branch (run id breaks ties in
             # the same second); keep that newest run only when it failed (a
             # newer queued or running run wins). Then process oldest-first so
             # the victims closest to the lookback cutoff are rerun first.
             if ! picked="$(printf '%s\n' "$candidates" | sort -t "$(printf '\t')" -k1,1 -k2,2 -k3,3r -k4,4nr \
-              | awk -F '\t' -v own=":${{ github.repository }}" -v final="$final" 'NF == 5 && !seen[$1 FS $2]++ && ($5 == "failure" || $5 == "startup_failure") && (final == "final" || substr($1, length($1) - length(own) + 1) == own) { print $3 "\t" $4 }' \
+              | awk -F '\t' -v own=":${{ github.repository }}" 'NF == 5 && !seen[$1 FS $2]++ && ($5 == "failure" || $5 == "startup_failure") && substr($1, length($1) - length(own) + 1) == own { print $3 "\t" $4 }' \
               | sort -t "$(printf '\t')" -k1,1 -k2,2n)"; then
               echo "::error::could not select refused-run candidates"
-              notify "refused-run recovery FAILED: could not select candidates (probe run ${{ github.run_id }}); refused PR checks were NOT rerun"
+              notify "refused-run recovery FAILED: could not select candidates (run ${{ github.run_id }}); refused PR checks were NOT rerun"
               return 1
             fi
             local capped=0 expiring=0 created rid
@@ -197,8 +189,8 @@ jobs:
                 # Every page of jobs counts: jq counts refused jobs per page and
                 # awk sums the pages, so a refused job past the first 100 is not
                 # mistaken for a real failure (pipefail keeps a failed read loud).
-                if ! refused="$(gh api --paginate "repos/${{ github.repository }}/actions/runs/$rid/jobs?per_page=100" \
-                  --jq '[.jobs[] | select(.conclusion=="failure") | select((.runner_name // "") == "")] | length' < /dev/null \
+                if ! refused="$(gh api --paginate "repos/${{ github.repository }}/actions/runs/$rid/jobs?per_page=100&filter=latest" \
+                  --jq '[.jobs[] | select(.conclusion=="failure" or .conclusion=="startup_failure") | select((.runner_name // "") == "")] | length' < /dev/null \
                   | awk '{ n += $1 } END { print n + 0 }')"; then
                   echo "::warning::run $rid: could not read its jobs; skipping it this tick"
                   incomplete=$((incomplete + 1))
@@ -225,13 +217,7 @@ jobs:
               done <<< "$picked"
             if [ "$capped" -gt 0 ]; then
               echo "rerun cap reached ($cap); $capped refused run(s) left for the next tick"
-              # A capped backlog drains on later ticks, so mid-outage it alerts
-              # only for runs about to age out of the lookback; the one-shot
-              # final sweep alerts on all of them. Lookup and rerun failures
-              # always alert.
-              if [ "$final" = final ]; then
-                incomplete=$((incomplete + capped))
-              elif [ "$expiring" -gt 0 ]; then
+              if [ "$expiring" -gt 0 ]; then
                 echo "::warning::$expiring capped refused run(s) may age out of the lookback before the next tick"
                 incomplete=$((incomplete + expiring))
               fi
@@ -240,35 +226,17 @@ jobs:
               local summary="$incomplete candidate(s) not recovered"
               if [ -n "$scan_gap" ]; then summary="$summary; $scan_gap"; fi
               echo "::warning::refused-run recovery incomplete: $summary this tick"
-              notify "refused-run recovery INCOMPLETE: $summary (probe run ${{ github.run_id }})"
-              if [ "$final" = final ]; then
-                echo "::error::final flip-back sweep left refused runs unrecovered or unscanned; CI_RUNNER_LINUX stays on RunsOn and the next tick sweeps again"
-                return 1
-              fi
+              notify "refused-run recovery INCOMPLETE: $summary (run ${{ github.run_id }})"
             fi
           }
-          if [ "$PROBE" != "success" ] && [ "$CUR" = "__unset__" ]; then
-            echo "Hosted runners refused and no fallback active -> failing over to RunsOn"
-            GH_TOKEN="$VARS_TOKEN" gh api -X POST "repos/${{ github.repository }}/actions/variables" \
-              -f name=CI_RUNNER_LINUX -f value="$FALLBACK_LABEL" \
-              || GH_TOKEN="$VARS_TOKEN" gh api -X PATCH "repos/${{ github.repository }}/actions/variables/CI_RUNNER_LINUX" \
-                   -f name=CI_RUNNER_LINUX -f value="$FALLBACK_LABEL"
-            notify "hosted runners UNAVAILABLE -> CI failed over to RunsOn ephemeral automatically (probe run ${{ github.run_id }})"
-            rerun_refused_pr_runs
-          elif [ "$PROBE" = "success" ] && [ "$CUR" != "__unset__" ]; then
-            echo "Hosted runners healthy and fallback active -> final sweep, then flipping back to hosted"
-            # Final sweep BEFORE the DELETE: the set variable is the only state
-            # that makes a later tick sweep again. Called bare, so under set -e a
-            # sweep that leaves refused runs behind fails the step here and keeps
-            # the fallback; the next tick (healthy, fallback set) sweeps again.
-            # Outage-tail victims rerun on RunsOn, which is still healthy.
-            rerun_refused_pr_runs final
-            GH_TOKEN="$VARS_TOKEN" gh api -X DELETE "repos/${{ github.repository }}/actions/variables/CI_RUNNER_LINUX"
-            notify "hosted runners healthy again -> CI flipped back to GitHub-hosted automatically (probe run ${{ github.run_id }})"
-          else
-            echo "No variable action: state already matches hosted health."
-            if [ "$PROBE" != "success" ] && [ "$CUR" != "__unset__" ]; then
-              # Outage ongoing: keep sweeping for straggler runner-refused PRs.
-              rerun_refused_pr_runs
+          if [ "$CUR" != "$FALLBACK_LABEL" ]; then
+            echo "::warning::CI_RUNNER_LINUX is missing or differs from the approved RunsOn label"
+            notify "CI_RUNNER_LINUX is missing or misrouted; reconciling to RunsOn (run ${{ github.run_id }})"
+            if [ "$CUR" = "__unset__" ]; then
+              GH_TOKEN="$VARS_TOKEN" gh api -X POST "repos/${{ github.repository }}/actions/variables"                 -f name=CI_RUNNER_LINUX -f value="$FALLBACK_LABEL"
+            else
+              GH_TOKEN="$VARS_TOKEN" gh api -X PATCH "repos/${{ github.repository }}/actions/variables/CI_RUNNER_LINUX"                 -f name=CI_RUNNER_LINUX -f value="$FALLBACK_LABEL"
             fi
+            echo "CI_RUNNER_LINUX reconciled to $FALLBACK_LABEL"
           fi
+          rerun_refused_pr_runs
