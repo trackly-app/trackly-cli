@@ -14,15 +14,15 @@ Connector URL: `https://mcp.usetrackly.app/api/plugin/trackly/claude/mcp`
 
 **Description:**
 
-Trackly watches employers' career pages and shows you new openings that match your preferences. With the Trackly connector, Claude can:
+Trackly watches employers' career pages and shows you new openings that match your preferences. It helps when you are looking for a job or an internship, checking whether Trackly monitors an employer, or keeping track of what you applied to. With the Trackly connector, Claude can:
 
-- search current openings and companies Trackly monitors, and read your job preferences;
+- search current openings and internships at companies Trackly monitors by role, company, location, remote work or what a posting states about visa sponsorship (many postings state nothing), and read your job preferences;
 - show your saved Trackly application profile and what it still needs, and save answers you confirm;
 - keep your Tracker board current: add a job you applied to, move it to a new stage, add notes and undo a change;
 - ask Trackly to monitor a company it does not track yet;
 - with the Trackly Apply (local) skill and Claude in Chrome, fill an application you approved in your own browser and stop before Submit. You always submit it yourself.
 
-Trackly never submits an application, never contacts an employer site from its servers, and reports equal-opportunity and identity-document answers only as answered, declined or blank. An account is required; Trackly is free and available in the United States.
+Through this connector you submit every application yourself: it never submits one for you and never contacts an employer site from Trackly's servers. It reports equal-opportunity and identity-document answers only as answered, declined or blank. An account is required. Scout, Trackly's free plan, is free for everyone. Available in the United States.
 
 **Example prompts:**
 
