@@ -345,10 +345,10 @@ function projectPreferenceResponse(result, experienceFilterV2Available = null) {
   };
 }
 
-// Descriptions of the feed filters that have no hand-written argument above: each registry param (contracts/feed-filters)
-// without a published local argument is generated from its registry entry, under its mcpArg or wire name. A registry
-// param that has neither fails test/feed-filters-contract.test.js, so a new filter cannot ship unexplained.
+// Descriptions of the feed filters without a hand-written argument: each is generated from its registry entry, under its
+// mcpArg or wire name. A registry param with neither fails test/feed-filters-contract.test.js.
 const GENERATED_FEED_ARG_DESCRIPTIONS = {
+  autoApplyAvailable: 'true keeps only postings Trackly Apply (cloud) can take. It filters the results and does not request anything. false or omitted applies no filter.',
   sector: 'Company sectors (industries), any of. Unknown values are rejected.',
   seniority: 'Seniority levels, any of. Derived from the title and the parsed description; jobs with no derivable level are hidden.',
   skills: 'Skills a job must name in its parsed required or preferred skills, whole-word and case-insensitive; at most 10 skills. Jobs with no parsed skills never match. See skillsMode.',
@@ -429,7 +429,7 @@ function createServer() {
       ),
       limit: z.number().int().min(1).max(100).optional().describe('Page size, integer 1-100; MCP default 20 for concise agent results. Request up to the full API limit of 100 when needed.'),
       offset: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER).optional().describe('Pagination offset, non-negative integer. Keep filters and sort unchanged when paging; live catalog changes can move rows.'),
-      keywords: z.string().max(500).optional().describe('Legacy keyword search. Title/company/location matches are supported; description recall depends on the backend provider. Not a guaranteed full-catalog literal/phrase/exclusion search.'),
+      keywords: z.string().max(500).optional().describe('Keyword search. Plain words use the first 8 words of at least 2 characters; each must appear in the job title, location or company name, and semantic matches from the job text are also included. Shorter words and later words are ignored. Terms with a double quote, a leading minus, brackets or a field prefix (title:, company:, desc:) are sent as q (whole-word matching) and ANDed with the plain words; a lowercase or between two words makes them one (a OR b) group. Text with a top-level uppercase OR, or sent with qIn "all", goes whole to q. q takes at most 12 terms and 200 characters, and unbalanced syntax is rejected, never widened.'),
     }).strict() },
     wrapTool(async (params) => {
       if (params.function !== undefined && params.jobFunctions !== undefined) {

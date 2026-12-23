@@ -1521,10 +1521,14 @@ ${color('bold', 'Filter values:')}
   --ca-provinces   Canadian province or territory codes, or REMOTE (comma-separated)
   --internship-levels
                    undergraduate, graduate, mba, not_specified (comma-separated)
+                   --function, --us-states, --ca-provinces and --internship-levels also take
+                   all, which ignores your saved choice for that filter.
   --favorite-companies-only
                    Flag (no value). Only jobs at companies you marked as favorites.
   --hide-hidden-companies
                    Flag (no value). Drop jobs at companies you hid.
+  --auto-apply-available
+                   Flag (no value). Only jobs Trackly Apply (cloud) can take; requests nothing.
   --posted-within-days
                    1, 3, 7, 14, 30; 0 turns off your saved window
   --salary-floor-usd
@@ -1549,7 +1553,8 @@ ${color('bold', 'Filter values:')}
                    0 to 100. Jobs with no score yet stay.
   --q              Keyword query with "phrases", -negation, OR, (brackets) and title:/company:/desc:
                    prefixes; --q-in title (default) or all (also the description).
-                   --keywords text that uses that grammar is sent as --q.
+                   In --keywords, terms that use that grammar are sent as --q and the other words
+                   stay a plain search; a lowercase or between two words means either one.
 
 ${color('bold', 'MCP Setup:')}
   Claude Code: claude mcp add --scope user trackly -- trackly mcp
