@@ -3,6 +3,20 @@
   "version": 1,
   "params": [
     {
+      "param": "autoApplyAvailable",
+      "values": {
+        "kind": "bool",
+        "trueValue": "true"
+      },
+      "multiple": false,
+      "encoding": "single",
+      "scope": "request",
+      "omitted": "unfiltered",
+      "clearValue": null,
+      "section": "auto-apply",
+      "baseCache": false
+    },
+    {
       "param": "caProvinces",
       "values": {
         "kind": "enum",
@@ -27,6 +41,7 @@
       "encoding": "csv",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "",
       "section": "location",
       "baseCache": true
     },
@@ -44,6 +59,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "experience",
       "baseCache": false
     },
@@ -57,6 +73,7 @@
       "encoding": "single",
       "scope": "feedFilters",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "companies",
       "baseCache": false
     },
@@ -70,6 +87,7 @@
       "encoding": "single",
       "scope": "request",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "hidden-companies",
       "baseCache": false
     },
@@ -88,6 +106,7 @@
       "encoding": "csv",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "",
       "section": "job-type",
       "baseCache": true
     },
@@ -116,6 +135,7 @@
       "encoding": "csv",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "",
       "section": "job-categories",
       "baseCache": true,
       "mcpArg": "function"
@@ -134,6 +154,7 @@
       "encoding": "single",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "all",
       "section": "job-type",
       "baseCache": true
     },
@@ -160,6 +181,7 @@
       "encoding": "csv",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "all",
       "section": "location",
       "baseCache": true
     },
@@ -174,6 +196,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "experience",
       "baseCache": false
     },
@@ -188,6 +211,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "experience",
       "baseCache": false
     },
@@ -202,6 +226,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "min-match-score",
       "baseCache": false
     },
@@ -221,6 +246,7 @@
       "encoding": "single",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "0",
       "section": "posted-within",
       "baseCache": false
     },
@@ -234,6 +260,7 @@
       "encoding": "single",
       "scope": "request",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "keywords",
       "baseCache": false
     },
@@ -250,6 +277,7 @@
       "encoding": "single",
       "scope": "request",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "keywords",
       "baseCache": true,
       "wireDefault": "title"
@@ -268,6 +296,7 @@
       "encoding": "csv",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "corporate,frontline,contract",
       "section": "role-type",
       "baseCache": true
     },
@@ -357,6 +386,7 @@
       "encoding": "single",
       "scope": "request",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "keywords",
       "baseCache": false,
       "mcpArg": "keywords"
@@ -386,6 +416,7 @@
       "encoding": "csv",
       "scope": "feedFilters",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "industry",
       "baseCache": false,
       "mcpArg": "sectors"
@@ -408,6 +439,7 @@
       "encoding": "csv",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "seniority",
       "baseCache": false
     },
@@ -424,6 +456,7 @@
       "encoding": "csv",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "skills",
       "baseCache": false,
       "maxItems": 10
@@ -441,6 +474,7 @@
       "encoding": "single",
       "scope": "device",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "skills",
       "baseCache": true,
       "wireDefault": "any"
@@ -458,6 +492,7 @@
       "encoding": "single",
       "scope": "request",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "visa",
       "baseCache": false
     },
@@ -525,6 +560,7 @@
       "encoding": "csv",
       "scope": "profile",
       "omitted": "saved",
+      "clearValue": "",
       "section": "location",
       "baseCache": true
     },
@@ -543,11 +579,15 @@
       "encoding": "csv",
       "scope": "request",
       "omitted": "unfiltered",
+      "clearValue": null,
       "section": "work-arrangement",
       "baseCache": false
     }
   ],
   "serverOnly": {
+    "city": {
+      "reason": "Exact city label, an explicit-only search facet exposed by Ask and MCP."
+    },
     "companyId": {
       "reason": "Scopes the list to one company page; membership, not a filter a user sets in the filter drawer."
     },

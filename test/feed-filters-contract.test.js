@@ -17,7 +17,7 @@ const { FEED_FILTER_PARAMS, buildFeedFilterQuery, cliFlag, mcpArg, selectionFrom
 const cli = require('../bin/trackly');
 
 const ROOT = path.join(__dirname, '..');
-const { cases } = JSON.parse(fs.readFileSync(path.join(ROOT, 'contracts/feed-filters/fixtures.json'), 'utf8'));
+const { cases, clearCases } = JSON.parse(fs.readFileSync(path.join(ROOT, 'contracts/feed-filters/fixtures.json'), 'utf8'));
 
 const decode = (queryString) => [...new URLSearchParams(queryString)].sort(([a], [b]) => a.localeCompare(b));
 const sortedPairs = (pairs) => [...pairs].sort(([a], [b]) => a.localeCompare(b));
@@ -36,6 +36,37 @@ test('every fixture selection builds the fixture query through the real builder'
   }
 });
 
+test('every clear case builds its query: a saved choice is cleared with the registry clearValue', () => {
+  assert.ok(clearCases.length > 0);
+  for (const { name, selection, query } of clearCases) {
+    assert.deepEqual(decode(buildFeedFilterQuery(selection).toString()), sortedPairs(query), name);
+    assert.deepEqual(decode(buildFeedFilterQuery(selectionFromFlags(flagsFor(selection))).toString()), sortedPairs(query), `${name} (flags)`);
+  }
+});
+
+test('only an explicit clear is sent empty, and only for a filter that is cleared that way', () => {
+  assert.deepEqual(selectionFromFlags({ 'us-states': 'all' }), { usStates: [] });
+  for (const bad of ['', ' ', ',', 'all,CA']) assert.throws(() => selectionFromFlags({ 'us-states': bad }), /--us-states/, JSON.stringify(bad));
+  assert.throws(() => selectionFromFlags({ sector: 'all' }), /Invalid --sector value "all"/);
+  assert.throws(() => buildFeedFilterQuery({ usStates: [' '] }), /at least one value/);
+  assert.throws(() => buildFeedFilterQuery({ skills: [] }), /at least one value/);
+  assert.throws(() => buildFeedFilterQuery({ roleTypes: [] }), /at least one value/);
+  assert.equal(buildFeedFilterQuery({}).toString(), '');
+});
+
+test('search text the fixtures leave out routes as on the web app', () => {
+  const route = (search, more) => Object.fromEntries(buildFeedFilterQuery({ search, ...more }));
+  assert.deepEqual(route('sales or marketing or ops'), { q: '(sales OR marketing OR ops)' });
+  assert.deepEqual(route('sales OR marketing remote'), { q: 'sales OR marketing remote' });
+  assert.deepEqual(route('analyst (finance'), { q: 'analyst (finance' }, 'unbalanced text goes whole, so the server rejects all of it');
+  assert.deepEqual(route('analyst (finance or tech)'), { search: 'analyst', q: '(finance OR tech)' });
+  assert.deepEqual(route('sales Or marketing'), { q: '(sales OR marketing)' });
+  assert.deepEqual(route('analyst (or finance)'), { search: 'analyst', q: '(or finance)' });
+  assert.deepEqual(route('analyst (finance or)'), { search: 'analyst', q: '(finance or)' });
+  assert.deepEqual(route('analyst finance) lead'), { q: 'analyst finance) lead' });
+  assert.deepEqual(route('analyst "x y"', { q: 'title:lead' }), { search: 'analyst "x y"', q: 'title:lead' }, 'an explicit q wins');
+});
+
 test('every registry param is covered by a fixture', () => {
   const used = new Set(cases.flatMap(({ selection }) => Object.keys(selection)));
   for (const { param } of FEED_FILTER_PARAMS) assert.ok(used.has(param), `no fixture selects ${param}`);
@@ -46,7 +77,6 @@ test('the builder fails closed on a value outside the registry domain', () => {
   assert.throws(() => buildFeedFilterQuery({ minMatchScore: 101 }), /minMatchScore/);
   assert.throws(() => buildFeedFilterQuery({ skills: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'] }), /at most 10/);
   assert.throws(() => buildFeedFilterQuery({ skills: ['bad|char'] }), /skills/);
-  assert.throws(() => buildFeedFilterQuery({ usStates: [] }), /at least one value/);
 });
 
 // A command line carrying each fixture's selection, the way a user would type it.
@@ -55,7 +85,7 @@ function flagsFor(selection) {
   for (const entry of FEED_FILTER_PARAMS) {
     const value = selection[entry.param];
     if (value === undefined || value === false) continue; // a flag that is off is not typed
-    args[cliFlag(entry)] = entry.values.kind === 'bool' ? true : Array.isArray(value) ? value.join(',') : String(value);
+    args[cliFlag(entry)] = entry.values.kind === 'bool' ? true : Array.isArray(value) ? value.join(',') || 'all' : String(value);
   }
   return args;
 }

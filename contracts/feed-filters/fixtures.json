@@ -120,6 +120,47 @@
       ]
     },
     {
+      "name": "salary-range-and-unlisted",
+      "why": "Annual salary range: the floor, then the ceiling (device-only, never saved), then salaryUnlisted=hide for 'Display jobs without a specified salary' switched off. An omitted salaryUnlisted means include.",
+      "selection": {
+        "salaryFloorUsd": 150000,
+        "salaryCeilingUsd": 200000,
+        "salaryUnlisted": "hide"
+      },
+      "query": [
+        [
+          "salaryFloorUsd",
+          "150000"
+        ],
+        [
+          "salaryCeilingUsd",
+          "200000"
+        ],
+        [
+          "salaryUnlisted",
+          "hide"
+        ]
+      ]
+    },
+    {
+      "name": "salary-hourly-range",
+      "why": "Optional hourly range (work item 20): whole USD per hour, device-only, compared only with hourly USD pay (never converted). Sent after the annual pair, before salaryUnlisted.",
+      "selection": {
+        "salaryHourlyFloorUsd": 25,
+        "salaryHourlyCeilingUsd": 40
+      },
+      "query": [
+        [
+          "salaryHourlyFloorUsd",
+          "25"
+        ],
+        [
+          "salaryHourlyCeilingUsd",
+          "40"
+        ]
+      ]
+    },
+    {
       "name": "request-work-arrangements",
       "why": "workArrangements is request-only and csv; web sends the slugs, in_person with an underscore.",
       "selection": {
@@ -170,11 +211,25 @@
       ]
     },
     {
+      "name": "auto-apply-on",
+      "why": "autoApplyAvailable is sent only as the string true.",
+      "selection": {
+        "autoApplyAvailable": true
+      },
+      "query": [
+        [
+          "autoApplyAvailable",
+          "true"
+        ]
+      ]
+    },
+    {
       "name": "flags-off-are-omitted",
       "why": "A boolean that is off is absent from the wire, not sent as false.",
       "selection": {
         "favoriteCompaniesOnly": false,
-        "hideHiddenCompanies": false
+        "hideHiddenCompanies": false,
+        "autoApplyAvailable": false
       },
       "query": []
     },
@@ -305,7 +360,7 @@
     },
     {
       "name": "search-quotes-and-space",
-      "why": "Search-box text that uses the keyword grammar (a double quote, a leading minus, OR, brackets or a field prefix, or any text with description search on) is sent trimmed as q, never as search. TracklyWeb usesKeywordGrammar (src/lib/search-operators.ts) decides this, and every client must route the same way.",
+      "why": "Search-box text that uses the keyword grammar (a double quote, a leading minus, OR, brackets or a field prefix, or any text with description search on) with no plain words beside it is sent trimmed as q alone. TracklyWeb routeSearchText (src/lib/search-operators.ts) decides this, and every client must route the same way.",
       "selection": {
         "search": "  \"product manager\"  "
       },
@@ -349,34 +404,38 @@
     },
     {
       "name": "keyword-query-non-ascii-negation",
-      "why": "q with a leading minus negation and non-ASCII text. qIn title is the server default and is never sent; clients send qIn only as all.",
+      "why": "q with a leading minus negation and non-ASCII text, every term an operator so web's term routing (routeSearchText) also sends it whole as q. qIn title is the server default and is never sent; clients send qIn only as all.",
       "selection": {
-        "q": "café -intern",
+        "q": "\"café\" -intern",
         "qIn": "title"
       },
       "query": [
         [
           "q",
-          "café -intern"
+          "\"café\" -intern"
         ]
       ]
     },
     {
       "name": "search-grammar-exclusion",
-      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb usesKeywordGrammar in src/lib/search-operators.ts, case from search-operators.test.ts). A leading minus on a word excludes it.",
+      "why": "Search-box text routes by term (TracklyWeb routeSearchText in src/lib/search-operators.ts): plain top-level words go to search and operator terms go to q, and the feed ANDs the two, so adding an exclusion or a phrase never changes how the other words match (KW-01, KW-02). A leading minus on a word excludes it.",
       "selection": {
         "search": "security -manager"
       },
       "query": [
         [
+          "search",
+          "security"
+        ],
+        [
           "q",
-          "security -manager"
+          "-manager"
         ]
       ]
     },
     {
       "name": "search-grammar-or",
-      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb usesKeywordGrammar in src/lib/search-operators.ts, case from search-operators.test.ts). An uppercase OR joins alternatives.",
+      "why": "Search-box text that uses the keyword grammar with no plain words beside it is sent as q alone (TracklyWeb routeSearchText in src/lib/search-operators.ts, case from search-operators.test.ts). An uppercase OR joins alternatives.",
       "selection": {
         "search": "payments OR billing"
       },
@@ -389,7 +448,7 @@
     },
     {
       "name": "search-grammar-brackets",
-      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb usesKeywordGrammar in src/lib/search-operators.ts, case from search-operators.test.ts). Brackets group terms (web's test uses (a b); the server drops one-letter terms, so the fixture uses words).",
+      "why": "Search-box text that uses the keyword grammar with no plain words beside it is sent as q alone (TracklyWeb routeSearchText in src/lib/search-operators.ts, case from search-operators.test.ts). Brackets group terms (web's test uses (a b); the server drops one-letter terms, so the fixture uses words).",
       "selection": {
         "search": "(risk fraud)"
       },
@@ -402,20 +461,24 @@
     },
     {
       "name": "search-grammar-negated-group",
-      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb usesKeywordGrammar in src/lib/search-operators.ts, case from search-operators.test.ts). A minus just before a bracket negates the group.",
+      "why": "Search-box text routes by term (TracklyWeb routeSearchText in src/lib/search-operators.ts): plain top-level words go to search and operator terms go to q, and the feed ANDs the two, so adding an exclusion or a phrase never changes how the other words match (KW-01, KW-02). A minus just before a bracket negates the group, which travels whole in q.",
       "selection": {
         "search": "security -(intern manager)"
       },
       "query": [
         [
+          "search",
+          "security"
+        ],
+        [
           "q",
-          "security -(intern manager)"
+          "-(intern manager)"
         ]
       ]
     },
     {
       "name": "search-grammar-field-prefix",
-      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb usesKeywordGrammar in src/lib/search-operators.ts, case from search-operators.test.ts). A company: prefix scopes the term to a field.",
+      "why": "Search-box text that uses the keyword grammar with no plain words beside it is sent as q alone (TracklyWeb routeSearchText in src/lib/search-operators.ts, case from search-operators.test.ts). A company: prefix scopes the term to a field.",
       "selection": {
         "search": "company:okta"
       },
@@ -428,7 +491,7 @@
     },
     {
       "name": "search-grammar-field-prefix-case",
-      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb usesKeywordGrammar in src/lib/search-operators.ts, case from search-operators.test.ts). The field prefix is matched without regard to case.",
+      "why": "Search-box text that uses the keyword grammar with no plain words beside it is sent as q alone (TracklyWeb routeSearchText in src/lib/search-operators.ts, case from search-operators.test.ts). The field prefix is matched without regard to case.",
       "selection": {
         "search": "Desc:python"
       },
@@ -441,7 +504,7 @@
     },
     {
       "name": "search-plain-lone-minus",
-      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb usesKeywordGrammar, case from search-operators.test.ts or its tokenizer). A lone minus is not an exclusion.",
+      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb routeSearchText, case from search-operators.test.ts or its tokenizer). A lone minus is not an exclusion.",
       "selection": {
         "search": "-"
       },
@@ -454,7 +517,7 @@
     },
     {
       "name": "search-plain-lowercase-or",
-      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb usesKeywordGrammar, case from search-operators.test.ts or its tokenizer). Only uppercase OR is the operator.",
+      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb routeSearchText). A lone lowercase or is a word.",
       "selection": {
         "search": "or"
       },
@@ -467,7 +530,7 @@
     },
     {
       "name": "search-plain-leading-lowercase-or",
-      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb usesKeywordGrammar, case from search-operators.test.ts or its tokenizer). Lowercase or at the start is a word.",
+      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb routeSearchText). Lowercase or at the start, with no term before it, is a word.",
       "selection": {
         "search": "or billing"
       },
@@ -480,7 +543,7 @@
     },
     {
       "name": "search-plain-hyphenated-word",
-      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb usesKeywordGrammar, case from search-operators.test.ts or its tokenizer). A hyphen inside a word is part of the word.",
+      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb routeSearchText, case from search-operators.test.ts or its tokenizer). A hyphen inside a word is part of the word.",
       "selection": {
         "search": "e-commerce"
       },
@@ -493,7 +556,7 @@
     },
     {
       "name": "search-plain-trailing-hyphen",
-      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb usesKeywordGrammar, case from search-operators.test.ts or its tokenizer). A hyphen at the end of a word is not an exclusion of the next word.",
+      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb routeSearchText, case from search-operators.test.ts or its tokenizer). A hyphen at the end of a word is not an exclusion of the next word.",
       "selection": {
         "search": "a- b"
       },
@@ -506,7 +569,7 @@
     },
     {
       "name": "search-plain-spaced-minus",
-      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb usesKeywordGrammar, case from search-operators.test.ts or its tokenizer). A minus with spaces around it is not an exclusion.",
+      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb routeSearchText, case from search-operators.test.ts or its tokenizer). A minus with spaces around it is not an exclusion.",
       "selection": {
         "search": "a - b"
       },
@@ -514,6 +577,45 @@
         [
           "search",
           "a - b"
+        ]
+      ]
+    },
+    {
+      "name": "search-grammar-combined-operators",
+      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb routeSearchText in src/lib/search-operators.ts; routed by close-ai routeSearchText in src/mcp/search-feed-params.ts). A field prefix and a leading-minus exclusion in one string still route to q as the whole text (TRA-945).",
+      "selection": {
+        "search": "company:okta -manager"
+      },
+      "query": [
+        [
+          "q",
+          "company:okta -manager"
+        ]
+      ]
+    },
+    {
+      "name": "search-plain-unknown-prefix",
+      "why": "Near-miss text that is NOT keyword grammar stays plain: it is sent as search, never q (TracklyWeb routeSearchText; routed by close-ai routeSearchText in src/mcp/search-feed-params.ts). Only the title:, company: and desc: prefixes are field prefixes; an unrecognised foo: prefix is plain text (TRA-945).",
+      "selection": {
+        "search": "foo:bar"
+      },
+      "query": [
+        [
+          "search",
+          "foo:bar"
+        ]
+      ]
+    },
+    {
+      "name": "search-grammar-field-prefix-uppercase-title",
+      "why": "Search-box text that uses the keyword grammar is sent as q, never as search (TracklyWeb routeSearchText in src/lib/search-operators.ts; routed by close-ai routeSearchText in src/mcp/search-feed-params.ts). The field prefix is matched without regard to case for every prefix, not only Desc: (TRA-945).",
+      "selection": {
+        "search": "TITLE:engineer"
+      },
+      "query": [
+        [
+          "q",
+          "TITLE:engineer"
         ]
       ]
     },
@@ -536,44 +638,141 @@
       ]
     },
     {
-      "name": "salary-range-and-unlisted",
-      "why": "Annual salary range: the floor, then the ceiling (device-only, never saved), then salaryUnlisted=hide for 'Display jobs without a specified salary' switched off. An omitted salaryUnlisted means include.",
+      "name": "search-split-phrase",
+      "why": "Search-box text routes by term (TracklyWeb routeSearchText in src/lib/search-operators.ts): plain top-level words go to search and operator terms go to q, and the feed ANDs the two, so adding an exclusion or a phrase never changes how the other words match (KW-01, KW-02). A quoted phrase goes to q; the plain words keep the ranked search (substring, location and Search matches).",
       "selection": {
-        "salaryFloorUsd": 150000,
-        "salaryCeilingUsd": 200000,
-        "salaryUnlisted": "hide"
+        "search": "data analyst \"machine learning\""
       },
       "query": [
         [
-          "salaryFloorUsd",
-          "150000"
+          "search",
+          "data analyst"
         ],
         [
-          "salaryCeilingUsd",
-          "200000"
-        ],
-        [
-          "salaryUnlisted",
-          "hide"
+          "q",
+          "\"machine learning\""
         ]
       ]
     },
     {
-      "name": "salary-hourly-range",
-      "why": "Optional hourly range (work item 20): whole USD per hour, device-only, compared only with hourly USD pay (never converted). Sent after the annual pair, before salaryUnlisted.",
+      "name": "search-split-field-prefix-and-exclusion",
+      "why": "Search-box text routes by term (TracklyWeb routeSearchText in src/lib/search-operators.ts): plain top-level words go to search and operator terms go to q, and the feed ANDs the two, so adding an exclusion or a phrase never changes how the other words match (KW-01, KW-02). Field-prefixed and excluded terms go to q together, in the order typed.",
       "selection": {
-        "salaryHourlyFloorUsd": 25,
-        "salaryHourlyCeilingUsd": 40
+        "search": "product manager remote -senior company:okta"
       },
       "query": [
         [
-          "salaryHourlyFloorUsd",
-          "25"
+          "search",
+          "product manager remote"
         ],
         [
-          "salaryHourlyCeilingUsd",
-          "40"
+          "q",
+          "-senior company:okta"
         ]
+      ]
+    },
+    {
+      "name": "search-split-include-group",
+      "why": "Search-box text routes by term (TracklyWeb routeSearchText in src/lib/search-operators.ts): plain top-level words go to search and operator terms go to q, and the feed ANDs the two, so adding an exclusion or a phrase never changes how the other words match (KW-01, KW-02). A bracketed group (the web drawer's Include any of) travels whole in q.",
+      "selection": {
+        "search": "analyst (finance OR \"data center\")"
+      },
+      "query": [
+        [
+          "search",
+          "analyst"
+        ],
+        [
+          "q",
+          "(finance OR \"data center\")"
+        ]
+      ]
+    },
+    {
+      "name": "search-lowercase-or-between-terms",
+      "why": "A lowercase or between two terms makes them one bracketed group (a OR b), so the alternatives bind only to each other and every other word keeps its own routing (KW-18). The group goes to q.",
+      "selection": {
+        "search": "sales or marketing"
+      },
+      "query": [
+        [
+          "q",
+          "(sales OR marketing)"
+        ]
+      ]
+    },
+    {
+      "name": "search-lowercase-or-beside-operator",
+      "why": "A lowercase or between two terms makes them one bracketed group (a OR b), so the alternatives bind only to each other and every other word keeps its own routing (KW-18). A quoted phrase can be one of the alternatives.",
+      "selection": {
+        "search": "\"data center\" or cloud"
+      },
+      "query": [
+        [
+          "q",
+          "(\"data center\" OR cloud)"
+        ]
+      ]
+    },
+    {
+      "name": "search-lowercase-or-description-scope",
+      "why": "Description search sends the whole text as q, with a lowercase or between terms already grouped, so turning description search on never flips alternatives into an AND.",
+      "selection": {
+        "search": "sales or marketing",
+        "qIn": "all"
+      },
+      "query": [
+        [
+          "q",
+          "(sales OR marketing)"
+        ],
+        [
+          "qIn",
+          "all"
+        ]
+      ]
+    },
+    {
+      "name": "search-lowercase-or-with-other-words",
+      "why": "A lowercase or between two terms makes them one bracketed group (a OR b), so the alternatives bind only to each other and every other word keeps its own routing (KW-18). Here remote stays on the ranked search (location matches included) while the group goes to q.",
+      "selection": {
+        "search": "sales or marketing remote"
+      },
+      "query": [
+        [
+          "search",
+          "remote"
+        ],
+        [
+          "q",
+          "(sales OR marketing)"
+        ]
+      ]
+    }
+  ],
+  "clearCases": [
+    {
+      "name": "profile-lists-explicit-empty",
+      "why": "A saved list the user emptied goes out present and empty (the param's clearValue); leaving it out would bring the saved list back.",
+      "selection": { "jobFunction": [], "usStates": [], "caProvinces": [], "internshipLevels": [] },
+      "query": [["jobFunction", ""], ["usStates", ""], ["caProvinces", ""], ["internshipLevels", ""]]
+    },
+    {
+      "name": "profile-choices-explicit-clear",
+      "why": "A saved choice that cannot be sent empty is cleared with its clearValue: all of a kind, or 0 for no window and no floor.",
+      "selection": {
+        "jobModality": "all",
+        "locationFilter": ["all"],
+        "roleTypes": ["corporate", "frontline", "contract"],
+        "postedWithinDays": 0,
+        "salaryFloorUsd": 0
+      },
+      "query": [
+        ["jobModality", "all"],
+        ["locationFilter", "all"],
+        ["roleTypes", "corporate,frontline,contract"],
+        ["postedWithinDays", "0"],
+        ["salaryFloorUsd", "0"]
       ]
     }
   ]

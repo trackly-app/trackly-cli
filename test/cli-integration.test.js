@@ -454,8 +454,16 @@ test('jobs sends the contract filters, lists joined and flags as true', async (t
   assert.equal(q.get('favoriteCompaniesOnly'), 'true');
   assert.equal(q.get('usStates'), 'CA,NY,REMOTE');
   assert.equal(q.get('minMatchScore'), '70');
-  assert.equal(q.get('q'), 'R&D "data"', 'keyword text with a quote goes out as q');
-  assert.equal(q.get('search'), null);
+  assert.equal(q.get('q'), '"data"', 'a quoted term goes out as q');
+  assert.equal(q.get('search'), 'R&D', 'the plain words stay a search');
+});
+
+test('jobs says which keywords the server ignored, on stderr', async (t) => {
+  const { requests, result } = await runAgainstMock(t, ['jobs', '--json', '--keywords', 'r or c'],
+    () => ({ status: 200, json: { jobs: [], ignoredTerms: ['r', 'c'] } }));
+  assert.equal(query(requests).get('q'), '(r OR c)');
+  assert.match(result.stderr, /Keywords not used in the search.*: r, c/);
+  assert.deepEqual(JSON.parse(result.stdout), []);
 });
 
 test('jobs rejects --remote combined with a state, province or region before making a request', async (t) => {
