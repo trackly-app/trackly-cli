@@ -115,7 +115,7 @@ steps, so they are not standalone actions. Tool names never change.
   - `keywords`: keyword search, maximum 500 characters. Plain words match the title, company or location, plus semantic matches from the job text. Terms with quotes, a leading `-`, brackets or `title:`/`company:`/`desc:` are sent as `q` and combined with the plain words by AND: `security -manager` searches `security` and excludes `manager`. A lowercase `or` between two words means either one. Text with an uppercase `OR` outside brackets, or any text with `qIn: "all"`, is sent whole as `q`. An explicit `q` turns this routing off.
   - `companyId`: positive integer from company search.
   - `limit`: integer `1`–`100`, MCP default `20`; `offset`: non-negative safe integer, default `0`. Keep all filters and sort unchanged while paging. The live catalog may change between calls.
-  - Unsupported keys are rejected before HTTP, including when usage analytics is enabled. Industry, specialization and literal-search controls are not exposed until their backend contract is deployed.
+  - Unsupported keys are rejected before HTTP, including when usage analytics is enabled.
 
 Example: `{"jobFunctions":["finance","partnerships"],"region":["us","europe"],"sponsorship":"exclude_no","postedWithinDays":7,"limit":20}`.
 The local package and hosted service have separate release lifecycles. Refresh the client's tool discovery after upgrading or reconnecting and use only parameters its current schema advertises.

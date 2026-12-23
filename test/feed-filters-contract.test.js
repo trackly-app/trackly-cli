@@ -60,6 +60,10 @@ test('search text the fixtures leave out routes as on the web app', () => {
   assert.deepEqual(route('sales OR marketing remote'), { q: 'sales OR marketing remote' });
   assert.deepEqual(route('analyst (finance'), { q: 'analyst (finance' }, 'unbalanced text goes whole, so the server rejects all of it');
   assert.deepEqual(route('analyst (finance or tech)'), { search: 'analyst', q: '(finance OR tech)' });
+  assert.deepEqual(route('sales Or marketing'), { q: '(sales OR marketing)' });
+  assert.deepEqual(route('analyst (or finance)'), { search: 'analyst', q: '(or finance)' });
+  assert.deepEqual(route('analyst (finance or)'), { search: 'analyst', q: '(finance or)' });
+  assert.deepEqual(route('analyst finance) lead'), { q: 'analyst finance) lead' });
   assert.deepEqual(route('analyst "x y"', { q: 'title:lead' }), { search: 'analyst "x y"', q: 'title:lead' }, 'an explicit q wins');
 });
 

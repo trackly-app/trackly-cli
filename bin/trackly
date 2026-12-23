@@ -648,6 +648,10 @@ async function cmdJobs(args) {
   try {
     const result = await apiRequest('GET', `/api/jobscout/jobs${qs ? '?' + qs : ''}`);
     outputJobs(result.jobs || result.data || []);
+    // A dropped keyword widens the results, so say it; stderr keeps JSON output clean.
+    if (Array.isArray(result.ignoredTerms) && result.ignoredTerms.length > 0) {
+      console.error(color('dim', `Keywords not used in the search (too short, or after the first 8 words): ${result.ignoredTerms.join(', ')}`));
+    }
     if (!isJSON() && result.total) {
       console.log(color('dim', `Showing ${(result.jobs || result.data || []).length} of ${result.total} jobs`));
     }
@@ -1555,6 +1559,8 @@ ${color('bold', 'Filter values:')}
                    prefixes; --q-in title (default) or all (also the description).
                    In --keywords, terms that use that grammar are sent as --q and the other words
                    stay a plain search; a lowercase or between two words means either one.
+                   Text with an uppercase OR outside brackets is sent whole as --q.
+                   Write --keywords=-word when the text starts with a minus.
 
 ${color('bold', 'MCP Setup:')}
   Claude Code: claude mcp add --scope user trackly -- trackly mcp

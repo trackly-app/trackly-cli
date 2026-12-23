@@ -224,7 +224,7 @@ Search returns 20 jobs by default; request up to 100 and use `offset` to page.
 For sponsorship, “exclude no” keeps yes **and not mentioned**. Use `exclude_no`;
 `only_yes` excludes jobs with unknown sponsorship. Ask the user when intent is
 ambiguous. Pay ranges keep unknown and non-comparable salaries visible by default.
-Unsupported industry/specialization/literal-search controls are rejected.
+Unsupported arguments are rejected.
 
 For a local server without a global package install, run `npx -y trackly-cli mcp`.
 For Codex, use `codex mcp add trackly -- npx -y trackly-cli mcp`; Cursor and
