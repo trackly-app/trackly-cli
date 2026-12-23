@@ -260,7 +260,8 @@
         "kind": "enum",
         "values": [
           "corporate",
-          "frontline"
+          "frontline",
+          "contract"
         ]
       },
       "multiple": true,

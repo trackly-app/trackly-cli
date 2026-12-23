@@ -87,7 +87,8 @@ const JOB_MODALITIES = registryValues('jobModality');
 // Independent from geography and employment type.
 const WORK_ARRANGEMENTS = registryValues('workArrangements');
 // Role type filter. corporate is the default; frontline is store, warehouse, food service, driving, security,
-// skilled trades and care aides. Omitted uses the student's saved preference.
+// skilled trades and care aides; contract is 1099, freelance, AI-training and paid-consultant gigs. Omitted uses the
+// student's saved preference.
 const ROLE_TYPES = registryValues('roleTypes');
 const US_STATES = registryValues('usStates');
 const CA_PROVINCES = registryValues('caProvinces');
@@ -415,8 +416,8 @@ function createServer() {
       workArrangements: z.array(z.enum(WORK_ARRANGEMENTS)).min(1).max(4).optional().describe(
         'Work arrangement filter, independent from geography and employment type. Values: remote, hybrid, in_person, unspecified. Multiple values use OR semantics.'
       ),
-      roleTypes: z.array(z.enum(ROLE_TYPES)).min(1).max(2).optional().describe(
-        "Role type filter: corporate (default), frontline (store, warehouse, food service, driving, security, skilled trades, care aides), or both. Omitted uses the student's saved preference. Applies to status new and all; pipeline views (applied_confirmed, check_later, not_interested) are never filtered by role type."
+      roleTypes: z.array(z.enum(ROLE_TYPES)).min(1).max(3).optional().describe(
+        "Role type filter: corporate (default), frontline (store, warehouse, food service, driving, security, skilled trades, care aides), contract (contract and freelance gigs: 1099, freelance, AI-training and paid-consultant gigs), or any combination; a job that is both frontline and a gig needs both. Omitted uses the student's saved preference. Applies to status new and all; pipeline views (applied_confirmed, check_later, not_interested) are never filtered by role type."
       ),
       remote: z.boolean().optional().describe('Filter to global remote-only jobs (maps to usStates=REMOTE). Do not combine with region/locationFilter or geographic child arrays. For remote work within a region, use workArrangements=["remote"] with region instead.'),
       status: z.enum(STATUS_VALUES).optional().describe(

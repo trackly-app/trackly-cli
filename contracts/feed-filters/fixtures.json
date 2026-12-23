@@ -86,6 +86,22 @@
       ]
     },
     {
+      "name": "profile-role-types-with-contract",
+      "why": "Contract & freelance joins the role types in canonical order: corporate, frontline, contract.",
+      "selection": {
+        "roleTypes": [
+          "corporate",
+          "contract"
+        ]
+      },
+      "query": [
+        [
+          "roleTypes",
+          "corporate,contract"
+        ]
+      ]
+    },
+    {
       "name": "profile-recency-and-salary",
       "why": "Integer filters: postedWithinDays is one of the allowed windows, salaryFloorUsd a plain integer, no thousands separator.",
       "selection": {

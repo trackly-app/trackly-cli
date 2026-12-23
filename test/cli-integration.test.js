@@ -476,10 +476,10 @@ test('jobs rejects --remote combined with a state, province or region before mak
 });
 
 test('jobs maps --role-types to the roleTypes query parameter', async (t) => {
-  const { requests, result } = await runAgainstMock(t, ['jobs', '--role-types', 'corporate,frontline,corporate'], () => ({ status: 200, json: { jobs: [] } }));
+  const { requests, result } = await runAgainstMock(t, ['jobs', '--role-types', 'corporate,frontline,contract,corporate'], () => ({ status: 200, json: { jobs: [] } }));
   assert.equal(result.code, 0, result.stderr);
   const url = new URL(requests[0].url, 'http://localhost');
-  assert.equal(url.searchParams.get('roleTypes'), 'corporate,frontline');
+  assert.equal(url.searchParams.get('roleTypes'), 'corporate,frontline,contract');
 });
 
 test('jobs rejects invalid role-types values before making a request', async (t) => {
