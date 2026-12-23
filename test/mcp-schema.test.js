@@ -616,10 +616,10 @@ test('MCP WORK_ARRANGEMENTS matches the backend filter contract', () => {
   // Serialization of workArrangements is asserted on the wire by the in-memory client test below.
   assert.match(
     SERVER_SRC,
-    /roleTypes:\s*z\.array\(z\.enum\(ROLE_TYPES\)\)\.min\(1\)\.max\(2\)/,
+    /roleTypes:\s*z\.array\(z\.enum\(ROLE_TYPES\)\)\.min\(1\)\.max\(3\)/,
     'trackly_search_jobs must expose a typed roleTypes array',
   );
-  assert.deepEqual(registryValues('roleTypes'), ['corporate', 'frontline']);
+  assert.deepEqual(registryValues('roleTypes'), ['corporate', 'frontline', 'contract']);
 });
 
 test('MCP STATUS_VALUES exposes only canonical public pipeline states', () => {
@@ -966,7 +966,7 @@ test('search exposes established granular filters and sends each criterion witho
     jobFunctions: ['finance', 'partnerships'], region: ['us', 'canada'],
     usStates: ['CA', 'NY'], caProvinces: ['ON', 'BC', 'REMOTE'],
     internshipLevels: ['mba', 'graduate'], jobModality: 'all',
-    workArrangements: ['hybrid', 'unspecified'], roleTypes: ['corporate', 'frontline'], favoriteCompaniesOnly: false,
+    workArrangements: ['hybrid', 'unspecified'], roleTypes: ['corporate', 'frontline', 'contract'], favoriteCompaniesOnly: false,
     postedWithinDays: 7, salaryFloorUsd: 120000, since: '2026-10-18T12:00:00-07:00',
     sponsorship: 'exclude_no', sort: 'newest', limit: 50, offset: 0, keywords: 'analyst',
   };
@@ -977,7 +977,7 @@ test('search exposes established granular filters and sends each criterion witho
   assert.deepEqual(Object.fromEntries(requests[0].searchParams), {
     jobFunction: 'finance,partnerships', region: 'us,canada', usStates: 'CA,NY',
     caProvinces: 'ON,BC,REMOTE', internshipLevels: 'mba,graduate', jobModality: 'all',
-    workArrangements: 'hybrid,unspecified', roleTypes: 'corporate,frontline',
+    workArrangements: 'hybrid,unspecified', roleTypes: 'corporate,frontline,contract',
     postedWithinDays: '7', salaryFloorUsd: '120000', since: criteria.since,
     sponsorship: 'exclude_no', status: 'new', sort: 'newest', limit: '50', offset: '0', search: 'analyst',
   });
@@ -998,7 +998,7 @@ test('search exposes established granular filters and sends each criterion witho
   const invalidCases = [
     { unsupportedFocus: 'private-value' }, { jobFunctions: [] }, { usStates: ['XX'] },
     { caProvinces: ['CA'] }, { internshipLevels: ['phd'] }, { postedWithinDays: 2 },
-    { roleTypes: [] }, { roleTypes: ['retail'] }, { roleTypes: ['corporate', 'frontline', 'corporate'] },
+    { roleTypes: [] }, { roleTypes: ['retail'] }, { roleTypes: ['corporate', 'frontline', 'contract', 'corporate'] },
     { salaryFloorUsd: -1 }, { limit: 0 }, { limit: 1.5 }, { limit: 101 }, { offset: -1 }, { offset: 0.5 },
     { since: 'yesterday' }, { function: 'product', jobFunctions: ['data'] },
     { region: ['us'], locationFilter: 'europe' }, { remote: true, usStates: ['CA'] },
