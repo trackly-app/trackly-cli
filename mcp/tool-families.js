@@ -8,11 +8,12 @@
 //
 // Tool names, input schemas, scopes and output shapes never change here. Only the
 // title ("<Family> · <Action>") and the description tag ("[<Family>] ") come from
-// this file, applied once at registration by the McpServer subclass below, so the
+// this file, and the side-effect hints from tool-annotations.js. All are applied once at registration by the McpServer subclass below, so the
 // registration call sites (and the verifier that parses them by position) keep
 // their exact shape and their tag-free description literals.
 
 const { McpServer: SdkMcpServer } = require('@modelcontextprotocol/sdk/server/mcp.js');
+const { TOOL_ANNOTATIONS } = require('./tool-annotations');
 
 const TITLE_SEPARATOR = ' · ';
 const TITLE_MAX_LENGTH = 64;
@@ -211,15 +212,15 @@ function plainDescription(name, description) {
 function labelRegisteredTool(name, registered) {
   const title = toolTitle(name);
   registered.title = title;
-  registered.annotations = { ...(registered.annotations || {}), title };
+  registered.annotations = { ...TOOL_ANNOTATIONS[name], ...(registered.annotations || {}), title };
   registered.description = labelDescription(name, registered.description);
   return registered;
 }
 
 /**
- * The SDK server, with family titles and tags applied as each tool registers.
- * A tool without a registry entry fails at registration, so a new tool cannot
- * ship unlabeled.
+ * The SDK server, with family titles, tags and side-effect hints applied as each tool registers.
+ * A tool without a family entry fails at registration, so a new tool cannot
+ * ship unlabeled; test/tool-annotations.test.js fails for one without hints.
  */
 class McpServer extends SdkMcpServer {
   tool(name, ...rest) {
