@@ -128,7 +128,7 @@ All requests hit `https://closeai.mba` (configurable via `~/.trackly/config.json
 - `POST /api/jobscout/waypoint/applications/:id/events` -- Record a stage change or note (`trackly_update_tracker_stage`, `trackly_add_tracker_note`)
 - `POST /api/jobscout/waypoint/applications/:id/events/:eventId/retract` -- Retract one event (`trackly_retract_tracker_event`)
 - `GET /api/jobscout/waypoint/sources` -- Probe that tells a switched-off Tracker (`tracker_unavailable`) from a missing entry (`not_found`)
-- `POST /api/jobscout/apply/assist-requests` -- Request Trackly Apply (cloud) (jobId, acknowledged, optional resumeId; always `acknowledged: true`, the user's consent for staff to use every profile answer, sensitive ones included) (`trackly auto-apply <jobId>`, `trackly_auto_apply`)
+- `POST /api/jobscout/apply/assist-requests` -- Request Trackly Apply (cloud) (jobId, acknowledged, optional resumeId; always `acknowledged: true`, the user's consent for Trackly, with its software or a team member, to use every profile answer, sensitive ones included) (`trackly auto-apply <jobId>`, `trackly_auto_apply`)
 - `GET /api/jobscout/apply/assist-requests` -- List the user's Trackly Apply (cloud) requests, optionally `?jobIds=` (`trackly auto-apply --status`, `trackly_auto_apply_status`)
 - `GET /api/jobscout/apply/queue` -- Get the user's approved application queue (`trackly_get_apply_queue`)
 - `GET /api/jobscout/application-profile` -- Get the versioned application profile (`trackly_get_application_profile`)
