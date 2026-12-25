@@ -227,6 +227,8 @@ test('docs/trackly-tools.md groups every tool under its family', () => {
   const start = docs.indexOf('### Available Tools');
   const region = docs.slice(start, docs.indexOf('\n### ', start + 1));
   assertFamilyGrouping(sections(region, '#### ', /^- \*\*([a-z_]+)\*\*/), 'docs/trackly-tools.md');
+  assert.ok(region.includes("the request is the user's consent for Trackly, with its software or a team member, to use those answers."),
+    'trackly_auto_apply consent wording');
 });
 
 test('descriptionPrefix is the tag plus the family sentence', () => {
