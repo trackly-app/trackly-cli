@@ -19,7 +19,7 @@ jobs:
        github.event.pull_request.author_association == 'MEMBER' ||
        github.event.pull_request.author_association == 'COLLABORATOR')
     # Diagnostic execution records stay on a fresh RunsOn VM.
-    runs-on: runs-on=trackly-fallback/runner=2cpu-linux-x64
+    runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
       # No checkout, package installation, model call, credential mutation, or artifacts.
@@ -79,7 +79,7 @@ jobs:
        github.event.pull_request.author_association == 'MEMBER' ||
        github.event.pull_request.author_association == 'COLLABORATOR')
     # Diagnostic execution records stay on a fresh RunsOn VM.
-    runs-on: runs-on=trackly-fallback/runner=2cpu-linux-x64
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read

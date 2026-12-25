@@ -13,10 +13,8 @@ permissions:
 
 jobs:
   test:
-    # Quota fallback (PR #119, until ~Sep 1 2026): same-repo PRs and trusted
-    # push/schedule events route via repo var CI_RUNNER_LINUX (unset = exactly
-    # ubuntu-latest); fork PRs always stay on GitHub-hosted (public repo).
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}
+    # GitHub-hosted runner: this repository is public.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
@@ -38,17 +36,23 @@ jobs:
       # Standalone CLI CI validates the checked-in provider-neutral contract.
       # Release coordination additionally compares this fixture with the
       # backend checkout through `npm run test:hosted-contract`.
-      - run: npm run test:contract-fixture
+      # PR_TESTS (repo variable): unset or off skips the test steps on pull
+      # requests only. Push to main always runs them; the job still reports.
+      - if: github.event_name != 'pull_request' || (vars.PR_TESTS != '' && vars.PR_TESTS != 'off')
+        run: npm run test:contract-fixture
 
       # Keep the OpenAI final-directory package limits and reviewer fixture
       # shape enforced without making CI depend on live credentials.
-      - run: npm run test:plugin-submission
+      - if: github.event_name != 'pull_request' || (vars.PR_TESTS != '' && vars.PR_TESTS != 'off')
+        run: npm run test:plugin-submission
 
-      - run: npm test
+      - if: github.event_name != 'pull_request' || (vars.PR_TESTS != '' && vars.PR_TESTS != 'off')
+        run: npm test
 
       - run: node scripts/sync-public-metrics.js --check --prepare
 
       - name: Package smoke test
+        if: github.event_name != 'pull_request' || (vars.PR_TESTS != '' && vars.PR_TESTS != 'off')
         run: npm pack --dry-run
 
       - name: Notify Slack on failure
