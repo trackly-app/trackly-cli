@@ -18,7 +18,7 @@ jobs:
       (github.event.pull_request.author_association == 'OWNER' ||
        github.event.pull_request.author_association == 'MEMBER' ||
        github.event.pull_request.author_association == 'COLLABORATOR')
-    # Diagnostic execution records stay on a fresh RunsOn VM.
+    # Diagnostic execution records stay on a fresh hosted VM.
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -78,7 +78,7 @@ jobs:
       (github.event.pull_request.author_association == 'OWNER' ||
        github.event.pull_request.author_association == 'MEMBER' ||
        github.event.pull_request.author_association == 'COLLABORATOR')
-    # Diagnostic execution records stay on a fresh RunsOn VM.
+    # Diagnostic execution records stay on a fresh hosted VM.
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

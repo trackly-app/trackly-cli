@@ -52,7 +52,16 @@ test("the test job still reports when PR_TESTS is unset: only its test steps car
   }
 });
 
-test("the credentialed review keeps its fork gate", () => {
-  const jobs = YAML.parse(readWorkflow("claude-code-review.yml")).jobs;
-  assert.ok(jobs["claude-review"].if.includes("github.event.pull_request.head.repo.full_name == github.repository"));
+test("the credentialed jobs keep their fork gate", () => {
+  const credentialed = {
+    "claude-code-review.yml": ["claude-review"],
+    "claude-provider-diagnostic.yml": ["model-status", "provider-status"],
+  };
+  for (const [file, names] of Object.entries(credentialed)) {
+    const { jobs } = YAML.parse(readWorkflow(file));
+    if (file === "claude-provider-diagnostic.yml") assert.deepEqual(Object.keys(jobs).sort(), names, `${file}: gate every job`);
+    for (const name of names) {
+      assert.ok(jobs[name].if?.includes("github.event.pull_request.head.repo.full_name == github.repository"), `${file} job ${name}`);
+    }
+  }
 });
