@@ -461,7 +461,11 @@ Trackly so it can be debugged and improved; there is no account-level opt-out.
 They exclude résumé text, profile answers, demographic or work-authorization
 answers, and application notes. Client attribution uses a fixed family label;
 errors use categories, and search text is retained only as length. Raw queries
-and conversation text are excluded.
+and conversation text are excluded. When an event is sent, the MCP server saves
+one random id in `~/.trackly/analytics-id`, so repeat starts on a computer are
+not counted as new people. It holds nothing about you or the computer, and
+signing in or out replaces it. With `TRACKLY_API_KEY` set, each start uses its own
+id instead.
 
 **How do I use Claude Code for job hunting?**
 
