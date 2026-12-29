@@ -4,6 +4,7 @@
 const {
   DEFAULT_BASE_URL,
   apiRequest,
+  clearAnalyticsId,
   createTracklyAccessError,
   getApiKey,
   getAuthMethod,
@@ -460,6 +461,7 @@ async function cmdLogin({ openUrl = openExternalUrl } = {}) {
             const hadApiKey = Boolean(config.apiKey);
             delete config.apiKey;
             saveConfig({ ...config, token, refreshToken, baseUrl });
+            clearAnalyticsId();
             res.writeHead(200, { 'Content-Type': 'text/html', 'Referrer-Policy': 'no-referrer' });
             res.end(`<!DOCTYPE html>
 <html lang="en">
@@ -1226,6 +1228,7 @@ async function cmdConfig(args) {
 
   let config = loadConfig();
   let updated = false;
+  let newSignIn = false;
 
   if (args['clear-api-key']) {
     await removeCredentials({ scope: 'apiKey' });
@@ -1250,6 +1253,7 @@ async function cmdConfig(args) {
       console.log(color('yellow', 'Warning: API key does not start with trk_ prefix. Saving as legacy/JWT key.'));
     }
     const hadToken = Boolean(config.token);
+    newSignIn = hadToken || config.apiKey !== keyValue;
     config.apiKey = keyValue;
     delete config.token;
     delete config.refreshToken;
@@ -1272,6 +1276,7 @@ async function cmdConfig(args) {
 
   if (updated) {
     saveConfig(config);
+    if (newSignIn) clearAnalyticsId();
     console.log();
   }
 

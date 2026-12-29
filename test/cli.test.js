@@ -7,6 +7,7 @@ const http = require('node:http');
 const os = require('node:os');
 const path = require('path');
 const { spawnSync } = require('node:child_process');
+const { installAnalyticsId } = require('../lib/analytics-id');
 
 const cli = require('../bin/trackly');
 const pkg = require('../package.json');
@@ -132,6 +133,7 @@ test('non-interactive OAuth login returns structured success and keeps the fallb
     console.error = originalError;
   });
 
+  installAnalyticsId(configDir, 'unused');
   await cli.cmdLogin({
     openUrl(loginUrl) {
       const authorizeUrl = new URL(loginUrl);
@@ -147,6 +149,7 @@ test('non-interactive OAuth login returns structured success and keeps the fallb
 
   assert.equal(stdoutWrites.length, 1);
   assert.deepEqual(JSON.parse(stdoutWrites[0]), { success: true, authMethod: 'oauth' });
+  assert.deepEqual(fs.readdirSync(configDir), ['config.json'], 'a new sign-in drops the saved analytics id');
   assert.doesNotMatch(stdoutWrites[0], /test-access-token|test-refresh-token/);
   assert.match(stderrWrites.join('\n'), /Open this URL in your browser/);
   assert.match(stderrWrites.join('\n'), /\/auth\/google\/cli\?/);

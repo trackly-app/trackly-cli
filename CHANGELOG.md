@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `trackly jobs --role-types` and the MCP `roleTypes` argument accept `contract`: 1099, freelance, AI-training and paid-consultant gigs, hidden unless chosen.
 
 ### Fixed
+- The local MCP server sends usage analytics under one random id per install (`~/.trackly/analytics-id`), instead of a new one at every start, which counted each start as a new person. Signing in or out replaces the id, and a key in `TRACKLY_API_KEY` still gets a new one at every start. Nothing is saved for an account that opted out.
 - `trackly jobs` rejects integer flag text that is not a canonical decimal (`030`, `+5`, `-5`) instead of rewriting it, matching the shared feed-filter contract (close-ai 624b5c5ff).
 - Every local MCP tool now states its side effects (`readOnlyHint`, `openWorldHint`, and for tools that write, `destructiveHint` and `idempotentHint`), so a client can tell a search from a change. Before, 60 of 67 tools said nothing. Tools that look like reads but can write are not marked read-only: `trackly_get_job` can score a job and save the score, `trackly_get_active_apply_batch` closes finished batches, and `trackly_diagnose_local_path` writes and removes a test file. Tools that replace, clear, end or delete something are marked destructive, including `trackly_update_status`, `trackly_clear_apply_access_deferment`, `trackly_prepare_resume`, `trackly_verify_prepared_resume` and the two that record an application outcome. (#159)
 

@@ -3,8 +3,10 @@
 const { createHash, randomUUID } = require('node:crypto');
 const { z } = require('zod');
 const { version: PACKAGE_VERSION } = require('../package.json');
+const { installAnalyticsId } = require('../lib/analytics-id');
 const {
   ensureSecureUrl,
+  getConfigPaths,
   getRequestHeaders,
   hasAuth,
   normalizeEndpoint,
@@ -784,11 +786,15 @@ function createBackendRelay(options = {}) {
         if (authContext && !isCurrentAuthenticatedContext(authContext.key)) return;
         const url = normalizeEndpoint(endpoint);
         ensureSecureUrl(url, 'MCP analytics');
+        // Only now is the event sure to be sent: an account that opted out leaves no id file.
+        const body = options.resolveDistinctId
+          ? { ...event, distinctId: options.resolveDistinctId(event.distinctId) }
+          : event;
         const response = await fetchImpl(url, {
           method: 'POST',
           headers: authContext?.headers
             || getRequestHeaders(true, MCP_ANALYTICS_USER_AGENT),
-          body: JSON.stringify(event),
+          body: JSON.stringify(body),
           signal: AbortSignal.timeout(RELAY_TIMEOUT_MS),
         });
         // A capture response is analytics-only. Cancel the unread body so
@@ -825,7 +831,13 @@ function configureMcpAnalytics(server, options = {}) {
   try {
     const sdk = (options.loadSdk || (() => require('@posthog/mcp')))();
     const anonymousDistinctId = `mcp-anon-${randomUUID()}`;
-    relay = (options.createRelay || createBackendRelay)({ fetch: options.fetch });
+    relay = (options.createRelay || createBackendRelay)({
+      fetch: options.fetch,
+      // A key from the environment can belong to another account than the saved sign-in and changes without a
+      // sign-in to reset the id on, so it keeps one id per start.
+      resolveDistinctId: (fallback) => (process.env.TRACKLY_API_KEY?.trim()
+        ? fallback : installAnalyticsId(getConfigPaths().dir, fallback)),
+    });
     const eventProperties = runtimeEventProperties(env);
     const { $mcp_source: _mcpSource, ...sdkEventProperties } = eventProperties;
     addOptionalContextToTools(server);
