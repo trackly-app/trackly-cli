@@ -11211,5 +11211,5 @@ module.exports = {
 };
 
 if (require.main === module) {
-  verifyHostedContract();
+  verifyHostedContract({ backendDir: '' });
 }

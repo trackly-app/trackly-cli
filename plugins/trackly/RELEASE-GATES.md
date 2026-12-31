@@ -165,6 +165,29 @@ submits it later, outside the call and outside the host browser.
 | `trackly_reconcile_manual_submission` | Apply step · Record a manual submission | false | false | Records a submission the user made themselves. Never submits forms. |
 | `trackly_stop_apply` | Trackly Apply (local) · Stop | false | true | Moves the execution to a terminal stopped state. Continuing requires a new execution. |
 
+### Hosted tool check
+
+`npm run test:hosted-contract` compares what users get: the tool names, input
+schemas, read-only and destructive hints and plugin scopes of the five hosted
+tool lists. close-ai records those lists from the running servers under
+`src/mcp/__tests__/fixtures/`, so moved source files do not affect the check.
+[`hosted-tools.json`](hosted-tools.json) is the reviewed record, and
+`notInPackage` names each hosted tool that this package does not list.
+
+The check does not cover (Alan, 2026-12-31: compare the tools):
+
+- close-ai's sign-in, token, entitlement, rate-limit, resume and Apply handler
+  source. close-ai's own tests and reviews cover that code.
+- The scope of each `/api/mcp` tool. The recorded list has no scopes.
+
+After a reviewed change on close-ai `main`, run the check with `-- --update` and
+review the diff of the record.
+
+`npm run test:candidate-contract` still compares source text and fails on current
+close-ai.
+
+### Historical source fixture
+
 The fixture-pinned `mutationAnnotationContract` in
 `scripts/verify-hosted-contract.js` mirrors the runtime pinned in
 `hosted-contract-fixture.json`. The fixture is recaptured from the deployed
@@ -184,7 +207,7 @@ The backend helper's signature is
 non-destructive, which matches the Destructive column above, and idempotent (retries replay by idempotency key; the table does not list idempotency). The helper
 `readOnlyAnnotations` emits read-only, non-destructive and idempotent.
 
-Accepted backend rule (Alan, 2026-10-24): in `audit` and `enforce` modes, verified machine credentials skip the request-level invite gate (close-ai #2789). The Berkeley-only check for CLI and MCP sign-in is decided earlier, at Google sign-in (`googleTracklyOAuthDecision` in close-ai `src/config/passport.ts`, keyed on the `cli:`/`mcp:` OAuth state), and this gate does not pin it. These credentials are hosted MCP OAuth, MCP bearer tokens, non-extension API keys and `client_platform: 'trackly-cli'` JWTs. `client_platform` is a signed claim that the server sets when it mints the token; no header or User-Agent counts as proof. `assertMachineAccessSemantics` in `scripts/verify-hosted-contract.js` pins the request-level rule exactly, so any change to it fails the coordinated gate.
+Accepted backend rule (Alan, 2026-10-24): in `audit` and `enforce` modes, verified machine credentials skip the request-level invite gate (close-ai #2789). The Berkeley-only check for CLI and MCP sign-in is decided earlier, at Google sign-in (`googleTracklyOAuthDecision` in close-ai `src/config/passport.ts`, keyed on the `cli:`/`mcp:` OAuth state), and this gate does not pin it. These credentials are hosted MCP OAuth, MCP bearer tokens, non-extension API keys and `client_platform: 'trackly-cli'` JWTs. `client_platform` is a signed claim that the server sets when it mints the token; no header or User-Agent counts as proof. No check in this repository compares this rule with current close-ai source.
 
 ### Directory catalogs after close-ai #3604
 
@@ -195,12 +218,8 @@ catalogs. The table above describes this package's classic 23-tool surface
 (close-ai #3604 left the 21 tools byte-identical, and #3536 added the two
 Trackly Apply (cloud) tools, which Claude excludes): the registration helper
 returns before registering any name outside `contracts/trackly-plugin-tools.json`
-on the classic surface. The coordinated gate pins that guard as exact AST and
-pins each of the eleven directory-only registrations (profile read and setup
-status, companies list, company request, experience limits, Apply queue and the
-five Tracker tools) by name, annotations, descriptor bytes and handler bytes.
-Their scopes come from `src/mcp/directory-surface-registry.ts`, which is now a
-deployable path and whole-byte locked, as `plugin-scopes.ts` is.
+on the classic surface. The hosted tool check records
+the tools of each catalog with their hints, scopes and input schemas.
 
 Directory listing material lives beside this package and is checked by
 `npm run test:plugin-submission`:
@@ -225,8 +244,8 @@ repository signs in to a portal or submits a listing.
 ## Product verification
 
 - Require an unauthenticated HTTP 200 response from `https://usetrackly.app/plugins/trackly` and verify its logo, support, privacy, and terms links before submission.
-- Run `npm run test:hosted-contract` without `TRACKLY_BACKEND_DIR` and require the checked-in hosted-tool contract fixture to pass in the standalone CLI checkout.
-- Separately run `TRACKLY_BACKEND_DIR=/absolute/path/to/backend-candidate npm run test:hosted-contract` against the exact backend release candidate and require the executable plugin catalog to match the locked 23-tool allowlist (contract 1.1.0).
+- Run `npm run test:hosted-contract` without `TRACKLY_BACKEND_DIR` and require the checked-in record to match the tool lists in this package. Run `npm run test:contract-fixture` for the historical source fixture.
+- Separately run `TRACKLY_BACKEND_DIR=/absolute/path/to/close-ai TRACKLY_BACKEND_SHA=<deployed build_sha> npm run test:hosted-contract` and require it to pass. It reads the commit from Git, so the checkout can be on any branch; fetch `origin` first. The commit must be on close-ai `main`.
 - Run `TRACKLY_BACKEND_DIR=/absolute/path/to/backend-candidate npm run test:review-auth-contract` against the exact deployed reviewer-auth runtime and require its dedicated identity, credential, migration, token-lifecycle, and plugin-resource bindings to pass. This is independent of the fixture-pinned Trackly Apply provenance gate above; do not require both checks to use the same historical backend checkout.
 - Execute all six internal positive and all three negative `listing/submission-tests.json` fixtures with the synthetic reviewer account. The OpenAI portal accepts exactly five positive cases: submit only the five IDs listed in `reviewEnvironment.portalPositiveCaseIds`, plus all three negative cases. Preserve the result shapes, tool sequence, exact-resume approval and attachment evidence (or explicit manual fallback), and forbidden-action evidence for the submission packet.
 - Use the reviewer-facing briefs in `listing/submission-tests.json` when copying
