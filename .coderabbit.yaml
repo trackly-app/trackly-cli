@@ -8,7 +8,7 @@ reviews:
         - Breaking changes (removed commands, changed output format) = MAJOR version bump
         - New features (new commands, new flags) = MINOR version bump
         - Bug fixes = PATCH version bump
-        Node 18+ required. Dependencies must be minimal (MCP SDK + Zod only).
+        Node `^20.20.0 || >=22.22.0` (package.json `engines`). Keep dependencies minimal.
         Config stored at ~/.trackly/config.json (700 permissions — user-only access).
         HTTPS enforced for all API calls. Localhost HTTP allowed for development only.
         HTTP timeout: 30s default. Token refresh via /api/auth/refresh endpoint.
