@@ -2,8 +2,7 @@
 
 // Trackly Apply (cloud) MCP tools: trackly_auto_apply and trackly_auto_apply_status, mirrored
 // from the hosted MCP (close-ai #3536, src/mcp/auto-apply.ts and src/mcp/server.ts). createServer
-// registers both directly, so the release-time hosted-contract check sees them statically and at
-// runtime. Same names, arguments and request bodies as the hosted tools.
+// registers both directly. Same names, arguments and request bodies as the hosted tools.
 
 const { z } = require('zod');
 const {

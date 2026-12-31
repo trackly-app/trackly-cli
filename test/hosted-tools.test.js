@@ -78,7 +78,7 @@ test('the check accepts another order of keys, tools and scopes', (t) => {
   lists.hosted.reverse();
   lists.hosted[0].inputSchema = { required: ['limit'], properties: { limit: { type: 'number' } }, type: 'object' };
   lists.openai[0]._meta.securitySchemes[0].scopes.reverse();
-  assert.equal(repo.run(repo.commit(lists)).hosted, 2);
+  assert.equal(repo.run(repo.commit(lists)).counts.hosted, 2);
 });
 
 test('the check refuses a missing, empty, malformed or ambiguous list', (t) => {
@@ -93,7 +93,19 @@ test('the check refuses a missing, empty, malformed or ambiguous list', (t) => {
     assert.throws(() => repo.run(repo.commit({ ...baseLists(), hosted: value })), expected);
   }
   assert.throws(() => repo.run(repo.commit({ ...baseLists(), openai: [tool('a', { _meta: {} }), tool('b')] })),
-    /openai: a has no scopes/);
+    /openai: a must have exactly one oauth2 security scheme/);
+});
+
+test('the check refuses a tool that can be called without sign-in', (t) => {
+  const repo = recorded(t);
+  const scopes = ['jobs:read', 'tracking:read'];
+  for (const securitySchemes of [
+    [{ type: 'oauth2', scopes }, { type: 'noauth' }],
+    [{ type: 'noauth', scopes }],
+  ]) {
+    assert.throws(() => repo.run(repo.commit({ ...baseLists(), classic: [tool('a', { _meta: { securitySchemes } }), tool('b')] })),
+      /classic: a must have exactly one oauth2 security scheme/);
+  }
 });
 
 test('the check refuses a commit that is not a full SHA on origin/main', (t) => {
@@ -117,6 +129,9 @@ test('an update writes the same bytes again and keeps the reviewed exceptions', 
   assert.equal(fs.readFileSync(repo.recordPath, 'utf8'), first);
   assert.deepEqual(JSON.parse(first).notInPackage, ['b']);
   assert.equal(JSON.parse(first).commit, sha);
+  const lists = baseLists();
+  lists.hosted[0].inputSchema.required = [];
+  assert.deepEqual(repo.run(repo.commit(lists), true).changes, ['hosted: a changed: inputSchemaSha256']);
 });
 
 test('the checked-in record matches the tool lists that this package ships', () => {
@@ -138,6 +153,8 @@ test('a tool outside the package lists needs a named exception', (t) => {
   assert.throws(() => checkRecord({ recordPath }), /hosted: trackly_update_tracker_from_email is not in this package/);
   write((r) => { r.notInPackage.push('trackly_search_jobs'); });
   assert.throws(() => checkRecord({ recordPath }), /trackly_search_jobs is an exception but/);
+  write((r) => { r.servers.classic.trackly_update_tracker_from_email = r.servers.classic.trackly_get_job; });
+  assert.throws(() => checkRecord({ recordPath }), /classic: trackly_update_tracker_from_email is not in this package/);
   write((r) => { delete r.servers.classic.trackly_get_job; });
   assert.throws(() => checkRecord({ recordPath }), /classic: trackly_get_job is missing/);
   write((r) => { r.servers.openai.trackly_search_jobs.scopes = []; });

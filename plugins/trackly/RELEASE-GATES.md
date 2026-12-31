@@ -167,10 +167,11 @@ submits it later, outside the call and outside the host browser.
 
 ### Hosted tool check
 
-`npm run test:hosted-contract` compares what users get: the tool names, input
-schemas, read-only and destructive hints and plugin scopes of the five hosted
-tool lists. close-ai records those lists from the running servers under
-`src/mcp/__tests__/fixtures/`, so moved source files do not affect the check.
+`npm run test:hosted-contract` compares the tool names, input schemas,
+read-only and destructive hints and plugin scopes of five hosted tool lists.
+close-ai's tests record those lists under `src/mcp/__tests__/fixtures/`, so
+moved source files do not affect the check. The commit's record is compared, not
+the deployed server.
 [`hosted-tools.json`](hosted-tools.json) is the reviewed record, and
 `notInPackage` names each hosted tool that this package does not list.
 
@@ -179,9 +180,13 @@ The check does not cover (Alan, 2026-12-31: compare the tools):
 - close-ai's sign-in, token, entitlement, rate-limit, resume and Apply handler
   source. close-ai's own tests and reviews cover that code.
 - The scope of each `/api/mcp` tool. The recorded list has no scopes.
+- Titles, descriptions, output schemas, the other hints and widget metadata.
+- The Muse tool list.
+- Local MCP against hosted input schemas. `npm run test:contract-fixture` covers
+  the local Apply tools against the packaged contract.
 
-After a reviewed change on close-ai `main`, run the check with `-- --update` and
-review the diff of the record.
+After a reviewed change on close-ai `main`, run the check with `-- --update`. It
+prints each added, removed or changed tool; review those tools with the diff.
 
 `npm run test:candidate-contract` still compares source text and fails on current
 close-ai.

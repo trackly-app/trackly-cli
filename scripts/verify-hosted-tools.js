@@ -34,13 +34,15 @@ function summarize(server, tools) {
     assert.ok(typeof name === 'string' && name, `${server}: a tool has no name`);
     assert.ok(!entries.has(name), `${server}: ${name} is listed twice`);
     assert.ok(inputSchema && typeof inputSchema === 'object', `${server}: ${name} has no input schema`);
-    const scopes = (_meta.securitySchemes || []).flatMap((scheme) => scheme.scopes || []).sort();
-    assert.ok(server === 'hosted' || scopes.length, `${server}: ${name} has no scopes`);
+    const schemes = _meta.securitySchemes || [];
+    assert.ok((server === 'hosted' && !schemes.length)
+      || (schemes.length === 1 && schemes[0].type === 'oauth2' && schemes[0].scopes?.length),
+    `${server}: ${name} must have exactly one oauth2 security scheme with scopes`);
     entries.set(name, {
       inputSchemaSha256: crypto.createHash('sha256').update(JSON.stringify(sortKeys(inputSchema))).digest('hex'),
       readOnlyHint: annotations.readOnlyHint ?? null,
       destructiveHint: annotations.destructiveHint ?? null,
-      scopes: scopes.length ? scopes : null,
+      scopes: schemes.length ? [...schemes[0].scopes].sort() : null,
     });
   }
   return Object.fromEntries([...entries].sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -75,15 +77,15 @@ function verifyHostedTools({ backendDir, backendSha, recordPath = RECORD_PATH, u
   const servers = Object.fromEntries(SERVERS.map((server) => [
     server, summarize(server, JSON.parse(git('show', `${backendSha}:${TOOL_LISTS[server]}`))),
   ]));
+  const recorded = update && !fs.existsSync(recordPath) ? { notInPackage: [], servers: {} } : readJson(recordPath);
+  const changes = SERVERS.flatMap((server) => differences(server, recorded.servers[server], servers[server]));
   if (update) {
-    const notInPackage = fs.existsSync(recordPath) ? readJson(recordPath).notInPackage : [];
+    const { notInPackage } = recorded;
     fs.writeFileSync(recordPath, `${JSON.stringify({ commit: backendSha, notInPackage, servers }, null, 2)}\n`);
   } else {
-    const recorded = readJson(recordPath).servers;
-    const found = SERVERS.flatMap((server) => differences(server, recorded[server], servers[server]));
-    assert.ok(!found.length, `The hosted tools differ from ${recordPath}:\n${found.join('\n')}`);
+    assert.ok(!changes.length, `The hosted tools differ from ${recordPath}:\n${changes.join('\n')}`);
   }
-  return count(servers);
+  return { counts: count(servers), changes };
 }
 
 function checkRecord({ recordPath = RECORD_PATH } = {}) {
@@ -103,7 +105,7 @@ function checkRecord({ recordPath = RECORD_PATH } = {}) {
     const names = new Set(shipped[server].map(({ name }) => name));
     for (const name of Object.keys(servers[server])) {
       if (names.has(name)) continue;
-      assert.ok(notInPackage.includes(name), `${server}: ${name} is not in this package and has no exception`);
+      assert.ok(server === 'hosted' && notInPackage.includes(name), `${server}: ${name} is not in this package and has no exception`);
       outside.add(name);
     }
     for (const tool of shipped[server]) {
@@ -127,7 +129,11 @@ if (require.main === module) {
   try {
     const update = process.argv.includes('--update');
     assert.ok(backendDir || (!backendSha && !update), 'TRACKLY_BACKEND_DIR must be the close-ai checkout');
-    if (backendDir) console.log(`Hosted tools at ${backendSha}:`, verifyHostedTools({ backendDir, backendSha, update }));
+    if (backendDir) {
+      const { counts, changes } = verifyHostedTools({ backendDir, backendSha, update });
+      console.log(`Hosted tools at ${backendSha}:`, counts);
+      for (const change of changes) console.log(change);
+    }
     console.log('Hosted tools record matches this package:', checkRecord());
   } catch (error) {
     console.error(error.message);

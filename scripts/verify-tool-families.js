@@ -5,8 +5,7 @@
 // literal shapes `defineFamily('<id>', '<label>', { ... })` and
 // `name: family('<id>', '<action>'),`, so it is read from its AST, never executed.
 //
-// Used by test/tool-families.test.js (when TRACKLY_BACKEND_DIR is set) and by
-// the backend mode of scripts/verify-hosted-contract.js.
+// Used by test/tool-families.test.js (when TRACKLY_BACKEND_DIR is set).
 //
 //   TRACKLY_BACKEND_DIR=/path/to/close-ai node scripts/verify-tool-families.js
 

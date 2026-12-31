@@ -97,7 +97,7 @@ This check belongs in the release evidence. What it covers and what it does not 
 ### Unmerged Apply contract candidates
 
 Run `TRACKLY_BACKEND_DIR=/path/to/clean/backend TRACKLY_BACKEND_SHA=<full-40-character-commit> npm run test:candidate-contract`
-against the exact independently reviewed backend commit (clean checkout required; any other HEAD is rejected). It verifies current shared contracts, executable tool schemas and coordinated checkpoint helpers. It does not replace `test:hosted-contract`. It compares source text and fails on current close-ai, whose files have moved. The checked-in historical fixture keeps its captured Apply version: never relabel it as evidence for a newer deployment. A candidate pass is neither release approval nor proof of production deployment.
+against the exact independently reviewed backend commit (clean checkout required; any other HEAD is rejected). It verifies current shared contracts, executable tool schemas and coordinated checkpoint helpers. This candidate check compares source text and fails on current close-ai, whose files have moved; it does not replace `test:hosted-contract`. The checked-in historical fixture keeps its captured Apply version: never relabel it as evidence for a newer deployment. A candidate pass is neither release approval nor proof of production deployment.
 
 ## Key Patterns
 

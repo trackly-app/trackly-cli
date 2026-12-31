@@ -16,9 +16,9 @@ browser readiness as separate states.
 - When tools or schemas change, run the test:hosted-contract npm script with
   TRACKLY_BACKEND_DIR set to a close-ai checkout and TRACKLY_BACKEND_SHA set to
   the close-ai commit that serves the release.
-  Verify complete tool names and input schemas, including the reviewed differences
-  between local MCP, hosted MCP and the plugin facade. Equal tool counts alone
-  do not establish parity; distinct facade allowlists must remain intact.
+  Review the differences between local MCP, hosted MCP and the plugin servers by
+  hand: the script does not compare local schemas with hosted ones. Equal tool
+  counts alone do not establish parity; distinct allowlists must remain intact.
 - Coordinate the CLI and backend owners and update cloud installer pins and their
   captured tool-contract fixtures through the normal reviewed PR workflow.
 
