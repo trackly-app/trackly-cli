@@ -30,19 +30,21 @@ function summarize(server, tools) {
   assert.ok(Array.isArray(tools), `${server}: the tool list is not an array`);
   assert.ok(tools.length, `${server}: the tool list is empty`);
   const entries = new Map();
-  for (const { name, inputSchema, annotations = {}, _meta = {} } of tools) {
+  for (const { name, inputSchema, securitySchemes, annotations = {}, _meta = {} } of tools) {
     assert.ok(typeof name === 'string' && name, `${server}: a tool has no name`);
     assert.ok(!entries.has(name), `${server}: ${name} is listed twice`);
     assert.ok(inputSchema && typeof inputSchema === 'object', `${server}: ${name} has no input schema`);
-    const schemes = _meta.securitySchemes || [];
-    assert.ok((server === 'hosted' && !schemes.length)
-      || (schemes.length === 1 && schemes[0].type === 'oauth2' && schemes[0].scopes?.length),
+    assert.equal(securitySchemes, undefined, `${server}: ${name} has security schemes outside _meta`);
+    const schemes = _meta.securitySchemes;
+    const [scheme] = Array.isArray(schemes) && schemes.length === 1 ? schemes : [];
+    assert.ok((server === 'hosted' && schemes === undefined)
+      || (scheme?.type === 'oauth2' && scheme.scopes?.length && Object.keys(scheme).length === 2),
     `${server}: ${name} must have exactly one oauth2 security scheme with scopes`);
     entries.set(name, {
       inputSchemaSha256: crypto.createHash('sha256').update(JSON.stringify(sortKeys(inputSchema))).digest('hex'),
       readOnlyHint: annotations.readOnlyHint ?? null,
       destructiveHint: annotations.destructiveHint ?? null,
-      scopes: schemes.length ? [...schemes[0].scopes].sort() : null,
+      scopes: scheme ? [...scheme.scopes].sort() : null,
     });
   }
   return Object.fromEntries([...entries].sort(([a], [b]) => (a < b ? -1 : 1)));

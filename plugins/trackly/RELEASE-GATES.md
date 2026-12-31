@@ -180,7 +180,8 @@ The check does not cover (Alan, 2026-12-31: compare the tools):
 - close-ai's sign-in, token, entitlement, rate-limit, resume and Apply handler
   source. close-ai's own tests and reviews cover that code.
 - The scope of each `/api/mcp` tool. The recorded list has no scopes.
-- Titles, descriptions, output schemas, the other hints and widget metadata.
+- Titles, descriptions, output schemas, the other hints, `execution` and widget
+  metadata.
 - The Muse tool list.
 - Local MCP against hosted input schemas. `npm run test:contract-fixture` covers
   the local Apply tools against the packaged contract.

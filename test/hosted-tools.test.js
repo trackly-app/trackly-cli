@@ -96,15 +96,23 @@ test('the check refuses a missing, empty, malformed or ambiguous list', (t) => {
     /openai: a must have exactly one oauth2 security scheme/);
 });
 
-test('the check refuses a tool that can be called without sign-in', (t) => {
+test('the check refuses any sign-in entry other than one oauth2 scheme', (t) => {
   const repo = recorded(t);
   const scopes = ['jobs:read', 'tracking:read'];
   for (const securitySchemes of [
     [{ type: 'oauth2', scopes }, { type: 'noauth' }],
     [{ type: 'noauth', scopes }],
+    [{ type: 'oauth2', scopes, optional: true }],
+    { type: 'noauth' },
   ]) {
-    assert.throws(() => repo.run(repo.commit({ ...baseLists(), classic: [tool('a', { _meta: { securitySchemes } }), tool('b')] })),
-      /classic: a must have exactly one oauth2 security scheme/);
+    for (const server of ['classic', 'hosted']) {
+      assert.throws(() => repo.run(repo.commit({ ...baseLists(), [server]: [tool('a', { _meta: { securitySchemes } }), tool('b')] })),
+        new RegExp(`${server}: a must have exactly one oauth2 security scheme`));
+    }
+  }
+  for (const server of ['classic', 'hosted']) {
+    const lists = { ...baseLists(), [server]: [tool('a', { securitySchemes: [{ type: 'noauth' }] }), tool('b')] };
+    assert.throws(() => repo.run(repo.commit(lists)), new RegExp(`${server}: a has security schemes outside _meta`));
   }
 });
 
