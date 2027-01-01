@@ -2,7 +2,7 @@
 'use strict';
 // Classify why a claude-code-action review attempt failed, from its execution
 // file: did the Claude API refuse BOTH accounts for a usage limit? Same rule as
-// TracklyWeb uses (14a407bf0).
+// TracklyWeb (14a407bf0).
 //
 // Usage: node classify-review-attempts.js <primary-execution-file> <fallback-execution-file>
 // Prints three lines and always exits 0:
