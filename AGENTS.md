@@ -86,18 +86,13 @@ Record unavailable or stale surfaces as incomplete; never treat another agent's 
 
 ### Coordinated Trackly Apply release gate
 
-Standalone CI validates the checked-in hosted-tool contract fixture with `npm run test:contract-fixture`. Before merging any release that changes tools or their schemas, also compare the hosted tools with the close-ai commit that serves the release (a full SHA on close-ai `main`; fetch `origin` first):
+Standalone CI checks this package against its recorded contract with `npm run test:contract-fixture`. Before merging any release that changes tools or their schemas, also compare the hosted tools with the close-ai commit that serves the release (a full SHA on close-ai `main`; fetch `origin` first):
 
 ```bash
 TRACKLY_BACKEND_DIR=/absolute/path/to/close-ai TRACKLY_BACKEND_SHA=<full-40-character-commit> TRACKLY_BACKEND_TOOL_LISTS=<paths> npm run test:hosted-contract
 ```
 
 This check belongs in the release evidence. What it covers and what it does not is in `plugins/trackly/RELEASE-GATES.md`, "Hosted tool check". Standalone CI must not depend on a sibling private checkout that does not exist on its runner.
-
-### Unmerged Apply contract candidates
-
-Run `TRACKLY_BACKEND_DIR=/path/to/clean/backend TRACKLY_BACKEND_SHA=<full-40-character-commit> npm run test:candidate-contract`
-against the exact independently reviewed backend commit (clean checkout required; any other HEAD is rejected). It verifies current shared contracts, executable tool schemas and coordinated checkpoint helpers. This candidate check compares source text and fails on current close-ai, whose files have moved; it does not replace `test:hosted-contract`. The checked-in historical fixture keeps its captured Apply version: never relabel it as evidence for a newer deployment. A candidate pass is neither release approval nor proof of production deployment.
 
 ## Key Patterns
 

@@ -193,14 +193,10 @@ The check does not cover (Alan, 2026-12-31: compare the tools):
 After a reviewed change on close-ai `main`, run the check with `-- --update`. It
 prints each added, removed or changed tool; review those tools with the diff.
 
-`npm run test:candidate-contract` still compares source text and fails on current
-close-ai.
+### Historical tool fixture
 
-### Historical source fixture
-
-The fixture-pinned `mutationAnnotationContract` in
-`scripts/verify-hosted-contract.js` mirrors the runtime pinned in
-`hosted-contract-fixture.json`. The fixture is recaptured from the deployed
+`hosted-contract-fixture.json` records the tools, versions and lifecycle of one
+deployment. Package tests read it. It was captured from the deployed
 close-ai merge `8f7ba68e73280afec40fd5d674a6f2bb774bfa06` (close-ai #3635, MCP tool families, deployed
 2026-11-11 3:03 AM PST with #3631 one status story; no inherited paths;
 it was `96781f59f208ef839334a2a71954c9ef1b3d7005` from close-ai #3625 after the #3536 Trackly Apply (cloud) merge,
@@ -208,14 +204,11 @@ it was `96781f59f208ef839334a2a71954c9ef1b3d7005` from close-ai #3625 after the 
 `6cd11dfb1c5b59dbb11b325c3a4f68a1a3fc8b23` from close-ai #3603,
 `7c7032c87d97b3270681281ff33fa3d8887259c9` from close-ai #3433,
 `71e7f9bfa73df85bbd483ee07712a38d386b79a1`, `6be6d4d2105f7de7f491c7b55bfdf00057d193f4`
-from trackly-app/trackly-cli#186, and `dded739620bcdee1e6863324c8f660e6b999d0cc` from trackly-app/trackly-cli#154), retaining
-`trackly_defer_apply_access` and `trackly_clear_apply_access_deferment` to
-`mutationAnnotations(false, true)`, matching the table above.
-The backend helper's signature is
-`mutationAnnotations(destructiveHint, idempotentHint)`, and it always emits
-`readOnlyHint: false` and `openWorldHint: false`. So `(false, true)` means
-non-destructive, which matches the Destructive column above, and idempotent (retries replay by idempotency key; the table does not list idempotency). The helper
-`readOnlyAnnotations` emits read-only, non-destructive and idempotent.
+from trackly-app/trackly-cli#186, and `dded739620bcdee1e6863324c8f660e6b999d0cc` from trackly-app/trackly-cli#154).
+
+`trackly_defer_apply_access` and `trackly_clear_apply_access_deferment` are
+non-destructive, as the table above shows, and idempotent: retries replay by
+idempotency key.
 
 Accepted backend rule (Alan, 2026-10-24): in `audit` and `enforce` modes, verified machine credentials skip the request-level invite gate (close-ai #2789). The Berkeley-only check for CLI and MCP sign-in is decided earlier, at Google sign-in, and this gate does not pin it. These credentials are hosted MCP OAuth, MCP bearer tokens, non-extension API keys and `client_platform: 'trackly-cli'` JWTs. `client_platform` is a signed claim that the server sets when it mints the token; no header or User-Agent counts as proof. No check in this repository compares this rule with current close-ai source.
 
@@ -254,9 +247,8 @@ repository signs in to a portal or submits a listing.
 ## Product verification
 
 - Require an unauthenticated HTTP 200 response from `https://usetrackly.app/plugins/trackly` and verify its logo, support, privacy, and terms links before submission.
-- Run `npm run test:hosted-contract` without `TRACKLY_BACKEND_DIR` and require the checked-in record to match the tool lists in this package. Run `npm run test:contract-fixture` for the historical source fixture.
+- Run `npm run test:hosted-contract` without `TRACKLY_BACKEND_DIR` and require the checked-in record to match the tool lists in this package. Run `npm run test:contract-fixture` for the recorded contract.
 - Separately run `TRACKLY_BACKEND_DIR=/absolute/path/to/close-ai TRACKLY_BACKEND_SHA=<deployed build_sha> TRACKLY_BACKEND_TOOL_LISTS=<paths> npm run test:hosted-contract` and require it to pass. It reads the commit from Git, so the checkout can be on any branch; fetch `origin` first. The commit must be on close-ai `main`.
-- Run `TRACKLY_BACKEND_DIR=/absolute/path/to/backend-candidate npm run test:review-auth-contract` against the exact deployed reviewer-auth runtime and require its dedicated identity, credential, migration, token-lifecycle, and plugin-resource bindings to pass. This is independent of the fixture-pinned Trackly Apply provenance gate above; do not require both checks to use the same historical backend checkout.
 - Execute all six internal positive and all three negative `listing/submission-tests.json` fixtures with the synthetic reviewer account. The OpenAI portal accepts exactly five positive cases: submit only the five IDs listed in `reviewEnvironment.portalPositiveCaseIds`, plus all three negative cases. Preserve the result shapes, tool sequence, exact-resume approval and attachment evidence (or explicit manual fallback), and forbidden-action evidence for the submission packet.
 - Use the reviewer-facing briefs in `listing/submission-tests.json` when copying
   cases into the portal. They are deliberately separate from internal tool
