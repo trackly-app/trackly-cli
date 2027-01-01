@@ -227,7 +227,7 @@ Apply tools for accounts on `TRACKLY_CLAUDE_APPLY_ALLOWLIST`) directory
 catalogs. The table above describes this package's classic 23-tool surface
 (close-ai #3604 left the 21 tools byte-identical, and #3536 added the two
 Trackly Apply (cloud) tools, which Claude excludes): the registration helper
-returns before registering any name outside `contracts/trackly-plugin-tools.json`
+returns before registering any name outside the classic plugin contract
 on the classic surface. The hosted tool check records
 the tools of each catalog with their hints, scopes and input schemas.
 
