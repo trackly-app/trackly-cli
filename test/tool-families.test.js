@@ -143,10 +143,7 @@ test('the shared status story: applied also records the Tracker entry', () => {
 });
 
 test('registration call sites keep their shape and tag-free source descriptions', () => {
-  // scripts/verify-hosted-contract.js reads registrations by argument position and compares
-  // the source description literals with the hosted ones (whose helper keeps
-  // trackly_certify_apply_batch_truth at five arguments). Labels come from the McpServer
-  // subclass, so no call site changes: registerTool keeps (name, config, handler).
+  // Labels come from the McpServer subclass, so call sites carry no tags.
   for (const file of ['server.js', 'apply-tools.js']) {
     const source = fs.readFileSync(path.join(ROOT, 'mcp', file), 'utf8');
     const ast = babelParser.parse(source, { sourceType: 'unambiguous' });

@@ -52,7 +52,7 @@ test('the checkpoint helpers match the digests in the Apply contract', () => {
   assert.ok(names.length);
   for (const name of names) {
     assert.equal(helperDigest(source, name), contract.schemaDigests[name], name);
-    const changed = source.replace(definition(source, name), (text) => text.replace('{', '{ void 0;'));
+    const changed = source.replace(definition(source, name), (text) => text.replace('z.', 'other.'));
     assert.notEqual(helperDigest(changed, name), contract.schemaDigests[name], `${name} changed`);
   }
 });
