@@ -50,7 +50,7 @@ const TOOL_FAMILIES = Object.freeze([
     sentence: 'Called by the Trackly Apply skill during a run, using IDs from earlier steps, not as a standalone action.',
   }),
   defineFamily('apply_cloud', 'Trackly Apply (cloud)', {
-    sentence: 'Trackly applies for you; nothing runs on your computer.',
+    sentence: 'A Trackly team member checks and submits the application; nothing runs on your computer.',
   }),
   defineFamily('chat', 'Chat'),
   defineFamily('feedback', 'Feedback'),

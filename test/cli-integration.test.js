@@ -81,8 +81,8 @@ test('auto-apply requests Trackly Apply (cloud) with acknowledgement and optiona
       assert.deepEqual(JSON.parse(requests[0].body), { jobId: 42, acknowledged: true, ...(resumeId ? { resumeId } : {}) });
       if (env === HUMAN_ENV) {
         assert.match(result.stdout, /Trackly Apply \(cloud\) request request-1: queued/);
-        assert.match(result.stdout, /Trackly will apply and notify you/);
-      } else assert.deepEqual(JSON.parse(result.stdout), { ...response, message: 'Trackly will apply and notify you.' });
+        assert.match(result.stdout, /A Trackly team member checks and submits this application, and Trackly notifies you when it is done\./);
+      } else assert.deepEqual(JSON.parse(result.stdout), { ...response, message: 'A Trackly team member checks and submits this application, and Trackly notifies you when it is done.' });
     }
   }
 });
@@ -117,7 +117,7 @@ test('malformed auto-apply responses never report success or retry the mutation'
       assert.equal(result.code, 1);
       const message = env === HUMAN_ENV ? result.stderr : JSON.parse(result.stdout).message;
       assert.match(message, /Invalid Trackly Apply \(cloud\) response.*Check your request status/);
-      assert.doesNotMatch(result.stdout + result.stderr, /TypeError|Trackly will apply/);
+      assert.doesNotMatch(result.stdout + result.stderr, /TypeError|A Trackly team member checks/);
       assert.equal(requests.length, 1);
     }
   }
@@ -195,7 +195,7 @@ test('apply with no job ID explains Trackly Apply (local), Trackly Apply (cloud)
     }
     const text = env === HUMAN_ENV ? result.stdout : Object.values(JSON.parse(result.stdout).ways).join('\n');
     assert.match(text, /Trackly Apply \(local\).*your browser on your computer.*stops before Submit.*trackly agent setup/);
-    assert.match(text, /Trackly Apply \(cloud\): .*trackly auto-apply <jobId>.*Trackly applies for you.*nothing runs on your computer/);
+    assert.match(text, /Trackly Apply \(cloud\): .*trackly auto-apply <jobId>.*a Trackly team member checks and submits the application.*nothing runs on your computer/);
     assert.match(text, /Mark applied: .*trackly mark-applied <jobId>/);
     assert.doesNotMatch(text, /cloud auto-apply/i, 'old wording is gone');
     if (env !== HUMAN_ENV) {
@@ -210,14 +210,14 @@ test('help lists all three ways to apply, and auto-apply --help describes Trackl
   assert.match(help.stdout, /apply\s+How to apply with Trackly: Trackly Apply \(local\), Trackly Apply \(cloud\), mark applied/);
   assert.match(help.stdout, /mark-applied <id>\s+Record a job you applied to yourself/);
   assert.match(help.stdout, /apply <id>\s+Same as mark-applied/);
-  assert.match(help.stdout, /auto-apply <id>\s+Request Trackly Apply \(cloud\): Trackly applies for you/);
+  assert.match(help.stdout, /auto-apply <id>\s+Request Trackly Apply \(cloud\): a Trackly team member checks and submits it/);
   assert.match(help.stdout, /auto-apply --status\s+List your Trackly Apply \(cloud\) requests/);
   assert.doesNotMatch(help.stdout, /cloud auto-apply/i);
   for (const flag of ['--help', '-h']) {
     const commandHelp = await runCli(['auto-apply', flag]);
     assert.equal(commandHelp.code, 0, commandHelp.stderr);
     assert.match(commandHelp.stdout, /^trackly auto-apply: Trackly Apply \(cloud\)/);
-    assert.match(commandHelp.stdout, /Trackly applies to the employer for you/);
+    assert.match(commandHelp.stdout, /a Trackly team member checks and submits the application/);
     assert.match(commandHelp.stdout, /Nothing runs on your computer/);
     assert.match(commandHelp.stdout, /trackly auto-apply <jobId> \[--resume-id <id>\]/);
     assert.match(commandHelp.stdout, /trackly auto-apply --status/);
@@ -308,7 +308,7 @@ test('uncertain auto-apply enqueues require status checks without retrying', asy
       assert.equal(requests.length, 1);
       const message = env === HUMAN_ENV ? result.stderr : JSON.parse(result.stdout).message;
       assert.match(message, /Check your request status with trackly auto-apply --status before requesting again/);
-      assert.doesNotMatch(result.stdout + result.stderr, /Trackly will apply/);
+      assert.doesNotMatch(result.stdout + result.stderr, /A Trackly team member checks/);
       if (env !== HUMAN_ENV) {
         assert.equal(result.stderr, '');
         assert.equal(JSON.parse(result.stdout).retryable, false);

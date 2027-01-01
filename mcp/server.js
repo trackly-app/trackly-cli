@@ -779,8 +779,8 @@ function createServer() {
     wrapTool(async ({ companyIds }) => apiRequest('POST', '/api/jobscout/companies/favorites/bulk-remove',
       { companyIds }, false, false, MCP_USER_AGENT), 'Failed to unfavorite companies'));
 
-  // Trackly Apply (cloud), mirrored from the hosted MCP (close-ai #3536). Trackly applies for the
-  // user; nothing runs on the user's computer. Requests always send acknowledged: true.
+  // Trackly Apply (cloud), mirrored from the hosted MCP (close-ai #3536). A Trackly team member
+  // checks and submits it; nothing runs on the user's computer. Requests always send acknowledged: true.
   const cloudAutoApply = createCloudAutoApplyHandlers(
     (method, path, body) => apiRequest(method, path, body ?? null, false, false, MCP_USER_AGENT),
   );

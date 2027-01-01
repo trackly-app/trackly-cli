@@ -24,9 +24,9 @@ test('the published MCP catalog lists both Trackly Apply (cloud) tools and the o
     assert.match(updateStatus.description, /^\[Job status\] Record a job's status on the user's job list: applied, saved or dismissed\. Applied is for an application the user submitted themselves\. It also records the job on the Tracker/);
     // The description names Trackly Apply (local) and Trackly Apply (cloud) side by side.
     const description = plainDescription('trackly_auto_apply', byName.trackly_auto_apply.description);
-    assert.match(byName.trackly_auto_apply.description, /^\[Trackly Apply \(cloud\)\] Trackly applies for you; nothing runs on your computer\. /);
+    assert.match(byName.trackly_auto_apply.description, /^\[Trackly Apply \(cloud\)\] A Trackly team member checks and submits the application; nothing runs on your computer\. /);
     assert.equal(description, AUTO_APPLY_DESCRIPTION);
-    assert.match(description, /^Requests Trackly Apply \(cloud\) for one Trackly job: Trackly applies to the employer for the user/);
+    assert.match(description, /^Requests Trackly Apply \(cloud\) for one Trackly job: a Trackly team member checks and submits the application with the account's default resume/);
     assert.match(description, /every saved application profile answer, sensitive ones included/);
     assert.match(description, /Nothing runs on the user's computer/);
     assert.match(description, /Trackly Apply \(local\), where the user's own AI agent fills the application in the user's browser and stops before Submit/);
@@ -88,7 +88,7 @@ test('auto-apply uses the strict public MCP shape and server-owned results', asy
       // The hosted projection: the request identity, company and title, and status.
       assert.deepEqual(payload, {
         request: { id: 'request-1', jobId: 42, company: null, jobTitle: null, status: 'queued' },
-        message: 'Trackly will submit this application and notify you when it is done. trackly_auto_apply_status or the Trackly web app shows its status.',
+        message: 'A Trackly team member checks and submits this application, and Trackly notifies you when it is done. trackly_auto_apply_status or the Trackly web app shows its status.',
       });
       // Company and title pass through; any other server field is not projected.
       fixture = { status: 201, body: { request: { id: 'request-2', jobId: 42, status: 'queued', company: 'Acme',
