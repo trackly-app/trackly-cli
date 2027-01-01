@@ -15,11 +15,9 @@ const NOT_CLEAN_YET = new Set([
   'scripts/verify-candidate-contract.js',
   'scripts/verify-hosted-contract.js',
   'scripts/verify-hosted-resume-contract.js',
-  'scripts/verify-job-contract.js',
   'scripts/verify-review-auth-contract.js',
   'test/apply-contract.test.js',
   'test/candidate-contract.test.js',
-  'test/job-contract.test.js',
   'test/plugin-package.test.js',
 ]);
 
