@@ -299,6 +299,23 @@ test('the registry path comes from the environment, and a missing or wrong path 
   }
 });
 
+test('the hosted contract script passes the registry path on', () => {
+  const script = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'verify-hosted-contract.js'), 'utf8');
+  const call = script.match(/require\('\.\/verify-tool-families'\)\.verifyBackendDir\(.*\)/)[0];
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'trackly-families-'));
+  const before = process.env.TRACKLY_BACKEND_TOOL_FAMILIES;
+  try {
+    fs.writeFileSync(path.join(dir, 'registry.txt'), syntheticBackendSource());
+    process.env.TRACKLY_BACKEND_TOOL_FAMILIES = 'registry.txt';
+    const run = new Function('require', 'backendRoot', `return ${call};`);
+    assert.deepEqual(run(() => ({ verifyBackendDir }), dir), []);
+  } finally {
+    if (before === undefined) delete process.env.TRACKLY_BACKEND_TOOL_FAMILIES;
+    else process.env.TRACKLY_BACKEND_TOOL_FAMILIES = before;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('npm families equal the close-ai registry (backend mode)', {
   skip: process.env.TRACKLY_BACKEND_DIR && process.env.TRACKLY_BACKEND_TOOL_FAMILIES
     ? false : 'set TRACKLY_BACKEND_DIR to a close-ai checkout and TRACKLY_BACKEND_TOOL_FAMILIES to the registry path in it',
