@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { execFileSync, spawnSync } = require('node:child_process');
+const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -171,11 +171,4 @@ test('a tool outside the package lists needs a named exception', (t) => {
   assert.throws(() => checkRecord({ recordPath }), /classic: trackly_get_job is missing/);
   write((r) => { r.servers.openai.trackly_search_jobs.scopes = []; });
   assert.throws(() => checkRecord({ recordPath }), /openai: trackly_search_jobs scopes differ/);
-});
-
-test('the old source verifier runs only its offline check from the command line', () => {
-  const result = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'verify-hosted-contract.js')], {
-    encoding: 'utf8', env: { ...process.env, TRACKLY_BACKEND_DIR: path.join(ROOT, 'no-such-backend') },
-  });
-  assert.equal(result.status, 0, result.stderr);
 });

@@ -12,13 +12,6 @@ const PRIVATE = /[\w}*-]\.[mc]?tsx?\b|\/__tests__\/|-tools-list\.json|trackly-pl
 const NOT_CLEAN_YET = new Set([
   'contracts/feed-filters/fixtures.json',
   'contracts/feed-filters/params.json',
-  'scripts/verify-candidate-contract.js',
-  'scripts/verify-hosted-contract.js',
-  'scripts/verify-hosted-resume-contract.js',
-  'scripts/verify-review-auth-contract.js',
-  'test/apply-contract.test.js',
-  'test/candidate-contract.test.js',
-  'test/plugin-package.test.js',
 ]);
 
 test('no file names a private source path or links into a private repository', () => {
