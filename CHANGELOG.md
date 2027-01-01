@@ -12,7 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `trackly jobs` and the local `trackly_search_jobs` offer every feed filter of the shared contract (`contracts/feed-filters/`, synced from close-ai): industry (`--sector`, MCP `sectors`), seniority, skills with `--skills-mode`, minimum and maximum years of experience, `--experience-unknown`, minimum match score, hidden companies (`--hide-hidden-companies`), and keyword queries with `--q` and `--q-in`. The CLI also gets `--us-states`, `--ca-provinces`, `--internship-levels`, `--favorite-companies-only`, `--posted-within-days` and `--salary-floor-usd`, which the MCP already had.
 - Both build the query in one place (`lib/jobs-feed-query.js`), the way TracklyWeb sends it: terms in the keyword text that use quotes, `-`, brackets or `title:`/`company:`/`desc:` go out as `q`, the other words stay a plain `search`, text with an uppercase `OR` outside brackets goes whole as `q`, and `c++` or `R&D` arrive intact. A flag or argument that is off (`favoriteCompaniesOnly: false`) is no longer sent.
-- Removed "Never invent industry, specialization, exclusion or literal-search controls" from the `trackly_search_jobs` description.
 - A lowercase `or` between two words in keyword text means either one: `sales or marketing remote` finds remote jobs in sales or marketing. `trackly jobs` says so when the server ignored a keyword, such as a single letter.
 - `trackly jobs --auto-apply-available` and the MCP `autoApplyAvailable` argument keep only jobs Trackly Apply (cloud) can take. The filter requests nothing.
 - `trackly jobs` takes `all` for `--function`, `--us-states`, `--ca-provinces` and `--internship-levels`, which ignores the saved choice for that filter.
@@ -22,7 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Trackly Apply (cloud) is described as on the hosted server: a Trackly team member checks and submits the application.
 - `--salary-floor-usd` and the MCP `salaryFloorUsd` match a pay range that reaches the floor: a $140,000-$200,000 job passes a $150,000 floor.
-- When the Trackly Apply (cloud) applications included with an account are used up, the local MCP says so and gives the day more open. It shows no upgrade link.
+- When the Trackly Apply (cloud) applications that a school or promotion gives an account are used up, the CLI and the local MCP say so and, when known, give the day more open. That message shows no upgrade link. Plan limits read as before.
+- Removed "Never invent industry, specialization, exclusion or literal-search controls" from the `trackly_search_jobs` description.
 
 ### Fixed
 - The local MCP server sends usage analytics under one random id per install (`~/.trackly/analytics-id`), instead of a new one at every start, which counted each start as a new person. Signing in or out replaces the id, and a key in `TRACKLY_API_KEY` still gets a new one at every start. Nothing is saved for an account that opted out.

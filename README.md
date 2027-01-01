@@ -44,7 +44,7 @@ Trackly offers three different ways to handle an application. They are never mix
 | | What happens | How |
 |---|---|---|
 | **Trackly Apply (local)** | Your own AI agent (Claude in Chrome, Codex or computer use) fills the application in your browser on your computer and stops before Submit. You submit. | `trackly agent setup` installs the Trackly Apply (local) skill and MCP; then ask your agent to use Trackly Apply (local). |
-| **Trackly Apply (cloud)** | You only request it. A Trackly team member checks and submits the application with your default resume (or `--resume-id`) and every saved profile answer, sensitive ones included, and notifies you; nothing runs on your computer. US Greenhouse, Lever and Ashby postings; each request counts toward your Trackly Apply (cloud) allowance. | `trackly auto-apply <jobId>`; check progress with `trackly auto-apply --status`. Agents use the MCP tools `trackly_auto_apply` and `trackly_auto_apply_status`. |
+| **Trackly Apply (cloud)** | You only request it. A Trackly team member checks and submits the application with your default resume (or `--resume-id`) and every saved profile answer, sensitive ones included. Trackly notifies you; nothing runs on your computer. US Greenhouse, Lever and Ashby postings; each request counts toward your Trackly Apply (cloud) allowance. | `trackly auto-apply <jobId>`; check progress with `trackly auto-apply --status`. Agents use the MCP tools `trackly_auto_apply` and `trackly_auto_apply_status`. |
 | **Mark applied** | You applied on your own and record it. The job also goes on your Tracker board. | `trackly mark-applied <jobId>` (`trackly apply <jobId>` does the same, for existing scripts). |
 
 `trackly apply` with no job ID prints this summary.

@@ -931,7 +931,7 @@ const AUTO_APPLY_HELP = `${color('bold', 'trackly auto-apply')}: Trackly Apply (
 
   You only request it; a Trackly team member checks and submits the application with your
   default resume (or --resume-id) and every saved application profile answer, sensitive ones
-  included, then notifies you. Nothing runs on your computer. Supported for US postings on
+  included. Then Trackly notifies you. Nothing runs on your computer. Supported for US postings on
   Greenhouse, Lever and Ashby job boards. Each request counts toward your Trackly Apply (cloud) allowance.
 
 ${color('bold', 'Usage:')}
