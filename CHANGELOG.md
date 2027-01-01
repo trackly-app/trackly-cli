@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Trackly Apply (cloud) is described as on the hosted server: a Trackly team member checks and submits the application.
 - `--salary-floor-usd` and the MCP `salaryFloorUsd` match a pay range that reaches the floor: a $140,000-$200,000 job passes a $150,000 floor.
-- When the Trackly Apply (cloud) applications that a school or promotion gives an account are used up, the CLI and the local MCP say so and, when known, give the day more open. That message shows no upgrade link. Plan limits read as before.
+- When the applications that a school or promotion gives an account are used up, the CLI and the local MCP say so and, when known, give the day more open. That message shows no upgrade link. Plan limits read as before.
 - Removed "Never invent industry, specialization, exclusion or literal-search controls" from the `trackly_search_jobs` description.
 
 ### Fixed

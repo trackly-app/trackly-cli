@@ -986,7 +986,7 @@ async function cmdApply(args) {
     const body = args.status ? null : { jobId, acknowledged: true, ...(resumeId === undefined ? {} : { resumeId }) };
     const result = await apiRequest(args.status ? 'GET' : 'POST', endpoint, body);
     validateAssistResponse(result, args.status ? { list: true } : { jobId });
-    if (isJSON()) return printJson(args.status ? result : { ...result, message: 'Trackly will apply and notify you.' });
+    if (isJSON()) return printJson(args.status ? result : { ...result, message: 'A Trackly team member checks and submits this application, and Trackly notifies you when it is done.' });
     if (args.status) {
       const requests = result.requests || [];
       if (!requests.length) console.log('No Trackly Apply (cloud) requests.');
@@ -996,7 +996,7 @@ async function cmdApply(args) {
       }
     } else {
       console.log(`Trackly Apply (cloud) request ${result.request.id}: ${result.request.status}.`);
-      console.log('Trackly will apply and notify you. Check progress with trackly auto-apply --status.');
+      console.log('A Trackly team member checks and submits this application, and Trackly notifies you when it is done. Check progress with trackly auto-apply --status.');
     }
   } catch (error) {
     if (error?.status === 404) {
