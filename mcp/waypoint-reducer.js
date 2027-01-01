@@ -111,7 +111,7 @@ function formatDateInZone(date, zone) {
   return `${year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
 }
 
-// ── Payload read schemas ────────────────────────────────────────────── ────
+// ── Payload read schemas ─────────────────────────────────────────────────────
 
 const TIME_PART = /^T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?/;
 const EXPLICIT_ZONE = /(Z|[+-]\d{2}:?\d{2})$/i;
@@ -162,7 +162,7 @@ function buildReadPayloadSchemas() {
 
 const PAYLOAD_SCHEMAS = buildReadPayloadSchemas();
 
-// ── Reducer ───────────── ────────────────────────────────────────────────────
+// ── Reducer ─────────────────────────────────────────────────────────────────
 
 /** 0-7 for contacted..offer; every terminal stage is 8. */
 function stageRank(stage) {
