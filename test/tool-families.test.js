@@ -231,7 +231,7 @@ test('docs/trackly-tools.md groups every tool under its family', () => {
 
 test('descriptionPrefix is the tag plus the family sentence', () => {
   assert.equal(descriptionPrefix('trackly_get_job'), '[Jobs] ');
-  assert.equal(descriptionPrefix('trackly_auto_apply'), '[Trackly Apply (cloud)] Trackly applies for you; nothing runs on your computer. ');
+  assert.equal(descriptionPrefix('trackly_auto_apply'), '[Trackly Apply (cloud)] A Trackly team member checks and submits the application; nothing runs on your computer. ');
   assert.equal(descriptionPrefix('trackly_claim_apply_batch'), `${PROTOCOL_TAG}${PROTOCOL_SENTENCE} `);
 });
 
@@ -275,7 +275,7 @@ test('the close-ai registry comparison passes on a match and names every drift',
   const drifted = compareWithBackend(source
     .replace('trackly_bind_apply_surface: family("apply_step", "Bind browser tab")', 'trackly_bind_apply_surface: family("apply_step", "Bind tab")')
     .replace('  trackly_chat: family("chat", "Ask Trackly"),\n', '  trackly_chat: family("chat", "Ask Trackly"),\n  trackly_new_hosted_tool: family("jobs", "New"),\n')
-    .replace('sentence: "Trackly applies for you; nothing runs on your computer."', 'sentence: "Trackly applies for you."'));
+    .replace('sentence: "A Trackly team member checks and submits the application; nothing runs on your computer."', 'sentence: "Trackly submits."'));
   assert.ok(drifted.some((error) => error.includes('trackly_bind_apply_surface: npm apply_step "Bind browser tab", close-ai apply_step "Bind tab"')), drifted.join('\n'));
   assert.ok(drifted.some((error) => error.includes("trackly_new_hosted_tool is in close-ai's registry but not in mcp/tool-families.js")), drifted.join('\n'));
   assert.ok(drifted.some((error) => error.startsWith('families differ')), drifted.join('\n'));

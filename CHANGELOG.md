@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `trackly jobs` takes `--salary-ceiling-usd`, `--salary-unlisted`, `--salary-hourly-floor-usd` and `--salary-hourly-ceiling-usd`, and the local MCP takes the same filters. Hourly pay is never converted to annual pay.
 
 ### Changed
+- Trackly Apply (cloud) is described as on the hosted server: a Trackly team member checks and submits the application.
 - `--salary-floor-usd` and the MCP `salaryFloorUsd` match a pay range that reaches the floor: a $140,000-$200,000 job passes a $150,000 floor.
 - When the Trackly Apply (cloud) applications included with an account are used up, the local MCP says so and gives the day more open. It shows no upgrade link.
 

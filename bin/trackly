@@ -923,14 +923,14 @@ async function cmdUpdateStatus(id, action, command = ACTION_TO_COMMAND[action] |
  */
 const APPLY_GUIDE = Object.freeze({
   tracklyApply: 'Trackly Apply (local): your own AI agent (Claude in Chrome, Codex or computer use) fills the application in your browser on your computer and stops before Submit; you submit. Set it up with `trackly agent setup`.',
-  cloudAutoApply: 'Trackly Apply (cloud): you only request it with `trackly auto-apply <jobId>`; Trackly applies for you and nothing runs on your computer.',
+  cloudAutoApply: 'Trackly Apply (cloud): you only request it with `trackly auto-apply <jobId>`; a Trackly team member checks and submits the application, and nothing runs on your computer.',
   markApplied: 'Mark applied: you applied on your own; record it with `trackly mark-applied <jobId>` (`trackly apply <jobId>` does the same). It also puts the job on your Tracker board.',
 });
 
 const AUTO_APPLY_HELP = `${color('bold', 'trackly auto-apply')}: Trackly Apply (cloud)
 
-  You only request it; Trackly applies to the employer for you with your default resume (or
-  --resume-id) and every saved application profile answer, sensitive ones included, then notifies
+  You only request it; a Trackly team member checks and submits the application with your
+  default resume (or --resume-id) and every saved application profile answer, sensitive ones included, then notifies
   you. Nothing runs on your computer. Supported for US postings on Greenhouse, Lever and Ashby job
   boards. Each request counts toward your Trackly Apply (cloud) allowance.
 
@@ -1468,7 +1468,7 @@ ${color('bold', 'Commands:')}
   ${color('cyan', 'apply')}                How to apply with Trackly: Trackly Apply (local), Trackly Apply (cloud), mark applied
   ${color('cyan', 'mark-applied <id>')}    Record a job you applied to yourself
   ${color('cyan', 'apply <id>')}           Same as mark-applied (kept for existing scripts)
-  ${color('cyan', 'auto-apply <id>')}      Request Trackly Apply (cloud): Trackly applies for you (optional --resume-id)
+  ${color('cyan', 'auto-apply <id>')}      Request Trackly Apply (cloud): a Trackly team member checks and submits it (optional --resume-id)
   ${color('cyan', 'auto-apply --status')}  List your Trackly Apply (cloud) requests
   ${color('cyan', 'save <id>')}            Save a job
   ${color('cyan', 'dismiss <id>')}         Dismiss a job

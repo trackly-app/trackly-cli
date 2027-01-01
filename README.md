@@ -44,7 +44,7 @@ Trackly offers three different ways to handle an application. They are never mix
 | | What happens | How |
 |---|---|---|
 | **Trackly Apply (local)** | Your own AI agent (Claude in Chrome, Codex or computer use) fills the application in your browser on your computer and stops before Submit. You submit. | `trackly agent setup` installs the Trackly Apply (local) skill and MCP; then ask your agent to use Trackly Apply (local). |
-| **Trackly Apply (cloud)** | You only request it. Trackly applies to the employer for you with your default resume (or `--resume-id`) and every saved profile answer, sensitive ones included, and notifies you; nothing runs on your computer. US Greenhouse, Lever and Ashby postings; each request counts toward your Trackly Apply (cloud) allowance. | `trackly auto-apply <jobId>`; check progress with `trackly auto-apply --status`. Agents use the MCP tools `trackly_auto_apply` and `trackly_auto_apply_status`. |
+| **Trackly Apply (cloud)** | You only request it. A Trackly team member checks and submits the application with your default resume (or `--resume-id`) and every saved profile answer, sensitive ones included, and notifies you; nothing runs on your computer. US Greenhouse, Lever and Ashby postings; each request counts toward your Trackly Apply (cloud) allowance. | `trackly auto-apply <jobId>`; check progress with `trackly auto-apply --status`. Agents use the MCP tools `trackly_auto_apply` and `trackly_auto_apply_status`. |
 | **Mark applied** | You applied on your own and record it. The job also goes on your Tracker board. | `trackly mark-applied <jobId>` (`trackly apply <jobId>` does the same, for existing scripts). |
 
 `trackly apply` with no job ID prints this summary.
@@ -78,7 +78,7 @@ trackly preferences experience clear # Turn role-specific experience filtering o
 trackly apply                         # How to apply with Trackly (Trackly Apply (local), Trackly Apply (cloud), mark applied)
 trackly mark-applied 1234             # Record a job you applied to yourself
 trackly apply 1234                    # Same as mark-applied (kept for existing scripts)
-trackly auto-apply 1234               # Request Trackly Apply (cloud): Trackly applies for you
+trackly auto-apply 1234               # Request Trackly Apply (cloud): a Trackly team member checks and submits it
 trackly auto-apply --status           # List your Trackly Apply (cloud) requests
 trackly auto-apply --help             # What Trackly Apply (cloud) does, next to the other two ways
 trackly save 1234                     # Save a job
