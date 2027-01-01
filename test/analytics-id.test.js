@@ -102,11 +102,10 @@ test('analytics disabled by the environment sends nothing and leaves no id file'
   assert.deepEqual(fs.readdirSync(dir), []);
 }));
 
-test('a config folder that cannot be used falls back to a random id for that start', async () => {
-  const dir = createTempConfigDir();
-  const notAFolder = path.join(dir, 'file');
-  fs.writeFileSync(notAFolder, '');
-  await withEnv({ TRACKLY_CONFIG_DIR: notAFolder, TRACKLY_API_KEY: undefined, TRACKLY_BASE_URL: 'https://closeai.mba' }, async () => {
+test('a config folder that cannot be written falls back to a random id for that start', () => inConfigDir(async (dir) => {
+  const { writeFileSync } = fs;
+  fs.writeFileSync = () => { throw Object.assign(new Error('EROFS'), { code: 'EROFS' }); };
+  try {
     const first = await start();
     await first.capture();
     const second = await start();
@@ -114,8 +113,20 @@ test('a config folder that cannot be used falls back to a random id for that sta
     assert.equal(first.sent[1].distinctId, first.sent[0].distinctId);
     assert.match(second.sent[0].distinctId, ID);
     assert.notEqual(second.sent[0].distinctId, first.sent[0].distinctId);
+  } finally {
+    fs.writeFileSync = writeFileSync;
+  }
+  assert.deepEqual(fs.readdirSync(dir), []);
+}));
+
+// Windows reports a missing file here (ENOENT), so there the relay sees no config instead of an unreadable one.
+test('a config folder that is a file sends nothing', { skip: process.platform === 'win32' }, () => inConfigDir(async (dir) => {
+  const notAFolder = path.join(dir, 'file');
+  fs.writeFileSync(notAFolder, '');
+  await withEnv({ TRACKLY_CONFIG_DIR: notAFolder }, async () => {
+    assert.deepEqual((await start()).sent, []);
   });
-});
+}));
 
 test('an unreadable or read-only id file falls back and is left alone', () => inConfigDir((dir, file) => {
   for (const [method, code] of [['readFileSync', 'EACCES'], ['writeFileSync', 'EROFS'], ['linkSync', 'EPERM']]) {
