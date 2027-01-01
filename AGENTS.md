@@ -35,7 +35,7 @@ lib/formatters.js    # Terminal output: color(), outputJobs(), outputCompanies()
 mcp/server.js        # MCP server entrypoint and search/network tools, launched via `trackly mcp`
 mcp/apply-tools.js   # Trackly Apply MCP schemas, validators, and tool registration
 mcp/cloud-auto-apply.js # Trackly Apply (cloud) MCP schemas and handlers (trackly_auto_apply, trackly_auto_apply_status), mirrored from the hosted MCP
-mcp/tool-families.js # Tool family registry (titles and description tags), mirrored from close-ai src/mcp/tool-families.ts
+mcp/tool-families.js # Tool family registry (titles and description tags), mirrored from close-ai
 mcp/tool-annotations.js # Side-effect hints (read-only, destructive, idempotent, open-world) for each MCP tool that does not set them at registration
 mcp/tracker-tools.js # Tracker (Waypoint) MCP tool schemas and handlers, mirrored from the hosted MCP
 mcp/waypoint-reducer.js # Port of the backend Tracker reducer that decides an entry's current stage
@@ -89,7 +89,7 @@ Record unavailable or stale surfaces as incomplete; never treat another agent's 
 Standalone CI validates the checked-in hosted-tool contract fixture with `npm run test:contract-fixture`. Before merging any release that changes tools or their schemas, also compare the hosted tools with the close-ai commit that serves the release (a full SHA on close-ai `main`; fetch `origin` first):
 
 ```bash
-TRACKLY_BACKEND_DIR=/absolute/path/to/close-ai TRACKLY_BACKEND_SHA=<full-40-character-commit> npm run test:hosted-contract
+TRACKLY_BACKEND_DIR=/absolute/path/to/close-ai TRACKLY_BACKEND_SHA=<full-40-character-commit> TRACKLY_BACKEND_TOOL_LISTS=<paths> npm run test:hosted-contract
 ```
 
 This check belongs in the release evidence. What it covers and what it does not is in `plugins/trackly/RELEASE-GATES.md`, "Hosted tool check". Standalone CI must not depend on a sibling private checkout that does not exist on its runner.

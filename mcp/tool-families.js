@@ -1,7 +1,7 @@
 'use strict';
 
-// Trackly MCP tool families (close-ai #3619). This is a copy of close-ai
-// src/mcp/tool-families.ts, plus the four tools only the npm server lists
+// Trackly MCP tool families (close-ai #3619). This is a copy of
+// close-ai's registry, plus the four tools only the npm server lists
 // (LOCAL_ONLY_TOOL_NAMES). test/tool-families.test.js compares the two for every
 // shared name when TRACKLY_BACKEND_DIR points at a close-ai checkout.
 //

@@ -1,7 +1,7 @@
 'use strict';
 
 // Compares the npm family registry (mcp/tool-families.js) with close-ai's
-// src/mcp/tool-families.ts (close-ai #3619, KTD11). The close-ai file keeps the
+// own registry (close-ai #3619, KTD11). The close-ai file keeps the
 // literal shapes `defineFamily('<id>', '<label>', { ... })` and
 // `name: family('<id>', '<action>'),`, so it is read from its AST, never executed.
 //

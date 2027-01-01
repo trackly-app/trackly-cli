@@ -8,15 +8,7 @@ const path = require('node:path');
 
 const PLUGIN_ROOT = path.join(__dirname, '..', 'plugins', 'trackly');
 const RECORD_PATH = path.join(PLUGIN_ROOT, 'hosted-tools.json');
-const FIXTURES = 'src/mcp/__tests__/fixtures';
-const TOOL_LISTS = {
-  hosted: `${FIXTURES}/hosted-golden/tools.json`,
-  classic: `${FIXTURES}/surface-golden/legacy-tools-list.json`,
-  openai: `${FIXTURES}/surface-golden/openai-tools-list.json`,
-  claude: `${FIXTURES}/surface-golden/claude-tools-list.json`,
-  claudeApply: `${FIXTURES}/surface-golden/claude-apply-allowlisted-tools-list.json`,
-};
-const SERVERS = Object.keys(TOOL_LISTS);
+const SERVERS = ['hosted', 'classic', 'openai', 'claude', 'claudeApply'];
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
@@ -66,8 +58,17 @@ function differences(server, before = {}, after) {
 
 const count = (servers) => Object.fromEntries(SERVERS.map((server) => [server, Object.keys(servers[server]).length]));
 
-function verifyHostedTools({ backendDir, backendSha, recordPath = RECORD_PATH, update = false }) {
+function parseToolLists(text = '') {
+  const pairs = text.split(',').map((pair) => pair.split('='));
+  const paths = new Map(pairs.filter(([, file]) => file));
+  assert.ok(pairs.length === SERVERS.length && SERVERS.every((server) => paths.has(server)),
+    `TRACKLY_BACKEND_TOOL_LISTS must name one path for each of ${SERVERS.join(', ')}`);
+  return paths;
+}
+
+function verifyHostedTools({ backendDir, backendSha, toolLists, recordPath = RECORD_PATH, update = false }) {
   assert.match(backendSha || '', /^[0-9a-f]{40}$/, 'TRACKLY_BACKEND_SHA must be a full 40-character commit');
+  const paths = parseToolLists(toolLists);
   const git = (...args) => execFileSync('git', ['-C', backendDir, '--no-replace-objects', ...args], {
     encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -77,7 +78,7 @@ function verifyHostedTools({ backendDir, backendSha, recordPath = RECORD_PATH, u
     throw new Error(`${backendSha} is not on origin/main of ${backendDir}`);
   }
   const servers = Object.fromEntries(SERVERS.map((server) => [
-    server, summarize(server, JSON.parse(git('show', `${backendSha}:${TOOL_LISTS[server]}`))),
+    server, summarize(server, JSON.parse(git('show', `${backendSha}:${paths.get(server)}`))),
   ]));
   const recorded = update && !fs.existsSync(recordPath) ? { notInPackage: [], servers: {} } : readJson(recordPath);
   const changes = SERVERS.flatMap((server) => differences(server, recorded.servers[server], servers[server]));
@@ -127,12 +128,14 @@ function checkRecord({ recordPath = RECORD_PATH } = {}) {
 module.exports = { verifyHostedTools, checkRecord };
 
 if (require.main === module) {
-  const { TRACKLY_BACKEND_DIR: backendDir, TRACKLY_BACKEND_SHA: backendSha } = process.env;
+  const {
+    TRACKLY_BACKEND_DIR: backendDir, TRACKLY_BACKEND_SHA: backendSha, TRACKLY_BACKEND_TOOL_LISTS: toolLists,
+  } = process.env;
   try {
     const update = process.argv.includes('--update');
     assert.ok(backendDir || (!backendSha && !update), 'TRACKLY_BACKEND_DIR must be the close-ai checkout');
     if (backendDir) {
-      const { counts, changes } = verifyHostedTools({ backendDir, backendSha, update });
+      const { counts, changes } = verifyHostedTools({ backendDir, backendSha, toolLists, update });
       console.log(`Hosted tools at ${backendSha}:`, counts);
       for (const change of changes) console.log(change);
     }

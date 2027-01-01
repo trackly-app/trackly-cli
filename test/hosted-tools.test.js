@@ -9,14 +9,9 @@ const test = require('node:test');
 const { verifyHostedTools, checkRecord } = require('../scripts/verify-hosted-tools');
 
 const ROOT = path.join(__dirname, '..');
-const FIXTURES = 'src/mcp/__tests__/fixtures';
-const FILES = {
-  hosted: `${FIXTURES}/hosted-golden/tools.json`,
-  classic: `${FIXTURES}/surface-golden/legacy-tools-list.json`,
-  openai: `${FIXTURES}/surface-golden/openai-tools-list.json`,
-  claude: `${FIXTURES}/surface-golden/claude-tools-list.json`,
-  claudeApply: `${FIXTURES}/surface-golden/claude-apply-allowlisted-tools-list.json`,
-};
+const SERVERS = ['hosted', 'classic', 'openai', 'claude', 'claudeApply'];
+const FILES = Object.fromEntries(SERVERS.map((server) => [server, `lists/${server}.json`]));
+const LISTS = SERVERS.map((server) => `${server}=${FILES[server]}`).join(',');
 const tool = (name, over = {}) => ({
   name,
   inputSchema: { type: 'object', properties: { limit: { type: 'number' } }, required: ['limit'] },
@@ -47,7 +42,7 @@ function backend(t) {
     return sha;
   };
   const recordPath = path.join(dir, 'record.json');
-  return { commit, recordPath, run: (backendSha, update) => verifyHostedTools({ backendDir: dir, backendSha, recordPath, update }) };
+  return { commit, recordPath, run: (backendSha, update, toolLists = LISTS) => verifyHostedTools({ backendDir: dir, backendSha, toolLists, recordPath, update }) };
 }
 
 function recorded(t) {
@@ -84,7 +79,7 @@ test('the check accepts another order of keys, tools and scopes', (t) => {
 test('the check refuses a missing, empty, malformed or ambiguous list', (t) => {
   const repo = recorded(t);
   for (const [value, expected] of [
-    [undefined, /hosted-golden\/tools\.json/],
+    [undefined, /lists\/hosted\.json/],
     [[], /hosted: the tool list is empty/],
     [{ tools: [] }, /hosted: the tool list is not an array/],
     [[tool('a'), tool('a')], /hosted: a is listed twice/],
@@ -123,6 +118,15 @@ test('the check refuses a commit that is not a full SHA on origin/main', (t) => 
     assert.throws(() => repo.run(bad), /full 40-character/);
   }
   assert.throws(() => repo.run(repo.commit(baseLists(), { onMain: false })), /not on origin\/main/);
+});
+
+test('the check refuses a set of list paths that is not complete', (t) => {
+  const repo = recorded(t);
+  const sha = repo.commit(baseLists());
+  for (const bad of ['', LISTS.replace(/,claudeApply=.*/, ''), LISTS.replace('openai=', 'other='), `${LISTS},hosted=lists/classic.json`,
+    LISTS.replace('lists/claude.json', '')]) {
+    assert.throws(() => repo.run(sha, false, bad), /TRACKLY_BACKEND_TOOL_LISTS must name one path for each of hosted, classic, openai, claude, claudeApply/);
+  }
 });
 
 test('an update writes the same bytes again and keeps the reviewed exceptions', (t) => {

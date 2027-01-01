@@ -15,7 +15,8 @@ browser readiness as separate states.
   hosted contract, plugin submission preflight and package smoke test.
 - When tools or schemas change, run the test:hosted-contract npm script with
   TRACKLY_BACKEND_DIR set to a close-ai checkout and TRACKLY_BACKEND_SHA set to
-  the close-ai commit that serves the release.
+  the close-ai commit that serves the release. `plugins/trackly/RELEASE-GATES.md`
+  describes the third variable, TRACKLY_BACKEND_TOOL_LISTS.
   Review the differences between local MCP, hosted MCP and the plugin servers by
   hand: the script does not compare local schemas with hosted ones. Equal tool
   counts alone do not establish parity; distinct allowlists must remain intact.
