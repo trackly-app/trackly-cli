@@ -35,7 +35,7 @@ lib/formatters.js    # Terminal output: color(), outputJobs(), outputCompanies()
 mcp/server.js        # MCP server entrypoint and search/network tools, launched via `trackly mcp`
 mcp/apply-tools.js   # Trackly Apply MCP schemas, validators, and tool registration
 mcp/cloud-auto-apply.js # Trackly Apply (cloud) MCP schemas and handlers (trackly_auto_apply, trackly_auto_apply_status), mirrored from the hosted MCP
-mcp/tool-families.js # Tool family registry (titles and description tags), mirrored from close-ai src/mcp/tool-families.ts
+mcp/tool-families.js # Tool family registry (titles and description tags), mirrored from close-ai
 mcp/tool-annotations.js # Side-effect hints (read-only, destructive, idempotent, open-world) for each MCP tool that does not set them at registration
 mcp/tracker-tools.js # Tracker (Waypoint) MCP tool schemas and handlers, mirrored from the hosted MCP
 mcp/waypoint-reducer.js # Port of the backend Tracker reducer that decides an entry's current stage
@@ -86,24 +86,24 @@ Record unavailable or stale surfaces as incomplete; never treat another agent's 
 
 ### Coordinated Trackly Apply release gate
 
-Standalone CI validates the checked-in hosted-tool contract fixture with `npm run test:contract-fixture`. Before merging any release that changes Trackly Apply schemas, also run the cross-repository comparison against the final backend candidate:
+Standalone CI validates the checked-in hosted-tool contract fixture with `npm run test:contract-fixture`. Before merging any release that changes tools or their schemas, also compare the hosted tools with the close-ai commit that serves the release (a full SHA on close-ai `main`; fetch `origin` first):
 
 ```bash
-TRACKLY_BACKEND_DIR=/absolute/path/to/backend-candidate npm run test:hosted-contract
+TRACKLY_BACKEND_DIR=/absolute/path/to/close-ai TRACKLY_BACKEND_SHA=<full-40-character-commit> TRACKLY_BACKEND_TOOL_LISTS=<paths> npm run test:hosted-contract
 ```
 
-This check belongs in the release evidence. Standalone CI must not depend on a sibling private checkout that does not exist on its runner.
+This check belongs in the release evidence. What it covers and what it does not is in `plugins/trackly/RELEASE-GATES.md`, "Hosted tool check". Standalone CI must not depend on a sibling private checkout that does not exist on its runner.
 
 ### Unmerged Apply contract candidates
 
 Run `TRACKLY_BACKEND_DIR=/path/to/clean/backend TRACKLY_BACKEND_SHA=<full-40-character-commit> npm run test:candidate-contract`
-against the exact independently reviewed backend commit (clean checkout required; any other HEAD is rejected). It verifies current shared contracts, executable tool schemas and coordinated checkpoint helpers. It does not replace `test:hosted-contract`, which stays pinned to the reviewed deployed runtime and its recorded merge. The checked-in historical fixture keeps its captured Apply version: never relabel it as evidence for a newer deployment. A candidate pass is neither release approval nor proof of production deployment.
+against the exact independently reviewed backend commit (clean checkout required; any other HEAD is rejected). It verifies current shared contracts, executable tool schemas and coordinated checkpoint helpers. This candidate check compares source text and fails on current close-ai, whose files have moved; it does not replace `test:hosted-contract`. The checked-in historical fixture keeps its captured Apply version: never relabel it as evidence for a newer deployment. A candidate pass is neither release approval nor proof of production deployment.
 
 ## Key Patterns
 
 ### MCP Server
 - Search/network tools plus the versioned Trackly Apply tool set. Hosted/local Apply schemas must remain in contract parity; `trackly_prepare_resume` is local-only behavior. The hosted facade offers private original-resume preview and exact-file approval; actual attachment depends on host capabilities, with an explicit manual fallback.
-- **Intentionally hosted-only:** `trackly_chat` is a backend agent for classic-UI surfaces, while CLI/MCP clients already are agents. `get_more_tools` is shared by hosted and local MCP as a value-free, structured capability-gap signal. The hosted-contract verifier reviews this exact asymmetry; no other hosted-only tool is allowed.
+- **Intentionally hosted-only:** `trackly_chat` is a backend agent for classic-UI surfaces, while CLI/MCP clients already are agents. `get_more_tools` is shared by hosted and local MCP as a value-free, structured capability-gap signal. `npm run test:hosted-contract` fails on any other hosted tool that `notInPackage` in `plugins/trackly/hosted-tools.json` does not name.
 - User-Agents (separate channel attribution, versions from `package.json`): MCP `trackly-mcp/<version>`, CLI `trackly-cli/<version>`.
 - Flag validation is **command-level** (`COMMAND_FLAGS` in `bin/trackly`): it rejects unknown/wrong-command flags and typos (with a "did you mean" hint), but not a flag that is valid on a sibling subcommand yet ignored by the handler (e.g. `api-key list --name foo`). Deliberate: subcommand-strict scoping risks false rejects, which are worse than a silently ignored flag.
 

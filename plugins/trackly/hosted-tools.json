@@ -1,0 +1,1415 @@
+{
+  "commit": "ab8278aa207d0da6ced0da4c2c5104837e1aa279",
+  "notInPackage": [
+    "trackly_update_tracker_from_email"
+  ],
+  "servers": {
+    "hosted": {
+      "get_more_tools": {
+        "inputSchemaSha256": "d39212e5d01b3fba096ff0a3f1d925b9e989715bed824b4061f9d349d4b1248d",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_add_tracker_note": {
+        "inputSchemaSha256": "0387af24a9a8238e5bcf68a755adb6f17648efeef7680ca12238625d234365d4",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": null
+      },
+      "trackly_advance_apply_execution": {
+        "inputSchemaSha256": "f0839ba27636ee040c5e2f78184b66ef0a65095ac35e5b3d698700c18ca7d135",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_approve_apply_batch_resume": {
+        "inputSchemaSha256": "8a151a7ec1817a596075a683fd24b69b79f56b9c651b58d06bf0e3c1fe8d6f9f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_approve_apply_execution_resume": {
+        "inputSchemaSha256": "372430baf2c8e25c4de51ba87d44b96ef6d51f3390ca428a761040bb4d1e47c9",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_ask": {
+        "inputSchemaSha256": "652f4ef4b9f64dd38f26596c553127370807bfb02585f0c05304b4ac493024f7",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_auto_apply": {
+        "inputSchemaSha256": "0028cf819bd115119a4a4aaf7d7e051e12c9e00a9eba2b6ffc62cdd6c34fd909",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": null
+      },
+      "trackly_auto_apply_status": {
+        "inputSchemaSha256": "e084154fdb8989d3d3008baf56476afc9bae73ff276315d819f9478e6cada19a",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_bind_apply_surface": {
+        "inputSchemaSha256": "fa71d0d8b4f31b3ae060a14fd0943d805c05beb0e6bcb0c6469973a814bebe55",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_cancel_apply_batch": {
+        "inputSchemaSha256": "ac0c4c3690258913e07de632033dbfb00919ebc4e5013c87fa8926ecbcf32fba",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_certify_apply_batch_truth": {
+        "inputSchemaSha256": "c9a2183d7ba7ab4f1de9974d7dda3f7628b1c0cc3f7e2e06825f718b1450f5c0",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_chat": {
+        "inputSchemaSha256": "aeadc6c483309b225a0ae174d47b7e4a0f6362447a8c6fc35daa499ab58be591",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_checkpoint_apply_batch": {
+        "inputSchemaSha256": "b80e676c1a1b7a327b78e4634ec273177a9cedab65a13c6ee7f84b1e9356b6d3",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_claim_apply_batch": {
+        "inputSchemaSha256": "c23695fa6cae6e242e4b8efbd3a9e4155b77d453c34a7478facc82f5c92aa71e",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_claim_apply_review_handoff": {
+        "inputSchemaSha256": "288589958bd4a998b120b5c590d3efdee06f6f34320a8c0786e414fb5d02c571",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_clear_apply_access_deferment": {
+        "inputSchemaSha256": "e3f138455a32deab7f8436363b6497b1e763955359837e087b01dad0c036e0d6",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_contacts_at_company": {
+        "inputSchemaSha256": "bc161d0aa103821ac8a353e3041612a7fe8615010c1f0731c33e310cd0628086",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_create_apply_batch": {
+        "inputSchemaSha256": "dbc4668f8c01692d7e3107fe8808ed04c0925f9feab481817175be7c7d14782f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_create_tracker_application": {
+        "inputSchemaSha256": "ef66b12663cd76c7a2c20950b0e5970d2bb2e385f940e7913589c30becb841cb",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": null
+      },
+      "trackly_defer_apply_access": {
+        "inputSchemaSha256": "bb3a726a804ee0052a0a32f09a6f8d7aa0670fd3f470aaa9cc23ad9926c95872",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_favorite_companies": {
+        "inputSchemaSha256": "f031a1bfcb2355fe76a4eb18e4031d8d9720b5f0c2eb249348b2ffc7480028f8",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_active_apply_batch": {
+        "inputSchemaSha256": "a9eaa0cf52716c79a68a2880ba273ea1d773474652c501ea692c293ba7b97fb0",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_active_apply_execution": {
+        "inputSchemaSha256": "ca99d3f216d27ae52f8aba6e425edc30fd38a92f4869450969f752be68a9120f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_application_profile": {
+        "inputSchemaSha256": "9443cafcc6a0ad9db397dad8a8a1126a32a4151733b0fa2cbbd386980fb3fce6",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_apply_batch": {
+        "inputSchemaSha256": "ec07b52a120c70d3428a9a2d9c6d19eba31c0f32e19122b12a607648361b6169",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_apply_evidence": {
+        "inputSchemaSha256": "fc2cbef063a36ad096423d1e2096ddff9a40a70a8bd2c8dc9d321b28e196fda5",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_apply_execution": {
+        "inputSchemaSha256": "d22ad8613b4b2c514f9ab092e65b301d9a1bb576827db6867a29cb0e6aed36bb",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_apply_execution_snapshot": {
+        "inputSchemaSha256": "fa4e1fbd25f95d88b93b9ee3719515b29a1888d9dc7628db06f560950da4453d",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_apply_protocol": {
+        "inputSchemaSha256": "ca99d3f216d27ae52f8aba6e425edc30fd38a92f4869450969f752be68a9120f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_apply_queue": {
+        "inputSchemaSha256": "5bffbcdcb087fe2268130412188028a0cc8cde8ef88d51b107174baa818f2493",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_company_workspace": {
+        "inputSchemaSha256": "9339d53ba7aa4e2b662bc8c7d2cfa9681856318a881c822c92d756dfa90ae354",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_job": {
+        "inputSchemaSha256": "96342a5bca662898247790554164f270064baa94326fc8937d66fe765e36b3d3",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_job_brief": {
+        "inputSchemaSha256": "4cff370b76649dea9f9a8a9f2e02b526fcb4e13e18c297782fed31ca773a33ab",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_preferences": {
+        "inputSchemaSha256": "ca99d3f216d27ae52f8aba6e425edc30fd38a92f4869450969f752be68a9120f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_profile_onboarding": {
+        "inputSchemaSha256": "ca99d3f216d27ae52f8aba6e425edc30fd38a92f4869450969f752be68a9120f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_get_stats": {
+        "inputSchemaSha256": "ca99d3f216d27ae52f8aba6e425edc30fd38a92f4869450969f752be68a9120f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_list_apply_access_deferments": {
+        "inputSchemaSha256": "ca99d3f216d27ae52f8aba6e425edc30fd38a92f4869450969f752be68a9120f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_list_apply_review_handoffs": {
+        "inputSchemaSha256": "d22ad8613b4b2c514f9ab092e65b301d9a1bb576827db6867a29cb0e6aed36bb",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_list_companies": {
+        "inputSchemaSha256": "ad536463d030767257e62c1df8aaa10d7b67a1b35840d753fa67bddcd7531b28",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_list_recoverable_apply_executions": {
+        "inputSchemaSha256": "ca99d3f216d27ae52f8aba6e425edc30fd38a92f4869450969f752be68a9120f",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_list_tracker_applications": {
+        "inputSchemaSha256": "ee487bd750a6669559327ab6a2b589916599bd8f9777bffadcd1e7d7a0af1cdb",
+        "readOnlyHint": true,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_prepare_resume": {
+        "inputSchemaSha256": "4a9690e558d5ec04e3a77b78040e94178b0ab7cb0ce9be20ec0d8ab5db9ae38c",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_record_application_outcome": {
+        "inputSchemaSha256": "383373d05895341dabebffd42a898b14f071303380a7bbbc1fabc64c14b90fb7",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_record_application_outcomes": {
+        "inputSchemaSha256": "c9c8fd83d0bda22ee4327a190f5ba6b7bbb93063cd2d9a82853110068a3f1f6a",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_record_apply_execution_dispositions": {
+        "inputSchemaSha256": "1fcfbe13ca74cb20e5991d1884bab6ed79fe8938bc659c8e5efb58065837a26e",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_record_apply_submission_evidence": {
+        "inputSchemaSha256": "a76e58584652faa551d5ad88ce47bd2340327eed58fcb64c5689c3f2adfc6b55",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_record_apply_surface_evidence": {
+        "inputSchemaSha256": "a7877022c665f7ac7bd515cb17059aee01d976392c2bb9eb4016c9ed93e7de30",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_recover_exact_apply_members": {
+        "inputSchemaSha256": "a9eba628ba1c262d79e4271b930fa8f476f8dd1429009e0caac33581e7077bfb",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_report_apply_observation": {
+        "inputSchemaSha256": "1f295477872eb33da3d787e2e99c7f2f0eb255f444ba5496b1dc7f393e81b7e5",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_report_apply_observations": {
+        "inputSchemaSha256": "b830d578e0869c8816e613119f98bb73f9c9b902eec4d7fb7ff6cf5f3d1f1270",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_request_company": {
+        "inputSchemaSha256": "326a8317cdaa9e55cf03b53cf30ffb77063be023941ecf5c99cc9f51a33a67ff",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_resume_parked_apply_member": {
+        "inputSchemaSha256": "cca772845ff6ed03a8f8d76912442f47a18763616407b992302f88ac18d9e78a",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_retract_tracker_event": {
+        "inputSchemaSha256": "5f1a8404d06429300f3086efa2102397b817478f258b3e59b7df5079e6e21172",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": null
+      },
+      "trackly_search_companies": {
+        "inputSchemaSha256": "c9eda0cf3e90e165c184d1566c4396e35ec82c43a781616297268ec2c1d0f7c2",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_search_jobs": {
+        "inputSchemaSha256": "9a2b078a9286a932ef78a16774afc33fe9914c6d3be4c61be13d80eb4bc90a87",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_start_apply_execution": {
+        "inputSchemaSha256": "ef3870fffe2979d5aee0bd030fddfe65b3582a1c69bbb2da4b5fd848ad29cb40",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_start_apply_run": {
+        "inputSchemaSha256": "799821eb4a5d8cf23c3122945cf3f76b013d8f394d819024a3434319a491f157",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_stop_apply_execution": {
+        "inputSchemaSha256": "59a0c0e0997ae898f6c79e8ca57d047d2432eafcdfb548de08de17a5734a6268",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_unfavorite_companies": {
+        "inputSchemaSha256": "ef3aee95a30cfcddf12104fec4438293e83c7cee9c4ce68a7598e19a0b48f615",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_update_application_profile": {
+        "inputSchemaSha256": "606354ba44300ea152580ed4eef5bb80c6ef69e98710e04dfcdf6cc6673ab9f8",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_update_experience_limits": {
+        "inputSchemaSha256": "39a5a7a6101fd35b5d9658d515be99b07cc90c74a804f95e42cd5d74b2a7aaa3",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_update_status": {
+        "inputSchemaSha256": "af9e9d8bfa9b6aff5795c25695555e05159baf2fab4f99a7d96f8ce386ee28b6",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      },
+      "trackly_update_tracker_from_email": {
+        "inputSchemaSha256": "a68b0f05f8b41fa79da21073bb34f497ffd4eb3f4a00bd1111fc8c0b577ee923",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": null
+      },
+      "trackly_update_tracker_stage": {
+        "inputSchemaSha256": "e9fb9d8c7d8920b341f449177556349ee8453e2de548c10148b2795a374ecd8b",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": null
+      },
+      "trackly_verify_prepared_resume": {
+        "inputSchemaSha256": "0edf3d5bb666492825f863711e2e070222f7ff61760187d793a803c68dd52916",
+        "readOnlyHint": null,
+        "destructiveHint": null,
+        "scopes": null
+      }
+    },
+    "classic": {
+      "trackly_auto_apply": {
+        "inputSchemaSha256": "75f37b9dd82e24b47270eb8d4bb63b4792bb13fc189a6c052b08353ababe51b6",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_auto_apply_status": {
+        "inputSchemaSha256": "4c0b9dc0b5707e0dc979ab8a284f906b86f3c39f6185d5ce2e249200a1dc85c0",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_certify_review_ready": {
+        "inputSchemaSha256": "05bbe102f582dbc0b5656537249c68e9d38d2d9c65c3d6c1ea00fd61d976f3e5",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_clear_apply_access_deferment": {
+        "inputSchemaSha256": "4cb2c85800146d7b8d37902c2ea2e2ee2089a79d3b2c100b692d5eb72dcabaac",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_defer_apply_access": {
+        "inputSchemaSha256": "c83b2723195c5884fd960dffc0b8b23aabdc543a7cdce631be0251c1fba6416e",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_get_apply_readiness": {
+        "inputSchemaSha256": "bb3956c5dcac102eb166c13548fe970bc4bf3d816f4453eb13d59fd96e7109cc",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "profile:read",
+          "sensitive:read"
+        ]
+      },
+      "trackly_get_apply_work": {
+        "inputSchemaSha256": "69fdcdd23c8c46cedba3279090f76f0f068c7991ec816fd556c241fe0a7d001d",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "apply:write",
+          "profile:read"
+        ]
+      },
+      "trackly_get_job": {
+        "inputSchemaSha256": "33013b8edfdef86f23487966c446d39c45bfe99ed8edfb4d5127ef0474cd70af",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_get_job_brief": {
+        "inputSchemaSha256": "33dae0eafd8c06d9f12f91f61f57e0848940ff773cd5219b2b3cc8ec5b1de235",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_get_preferences": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_grant_sensitive_storage_consent": {
+        "inputSchemaSha256": "c95af2aab0052a665e54f90368f0aea3394088df63bff00e539dac3d0907c241",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_lint_application_text": {
+        "inputSchemaSha256": "3fce104a9da965556efde8687d01f0a67891534040f02f3c147c27fdd2e66702",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_list_apply_access_deferments": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_prepare_resume_artifact": {
+        "inputSchemaSha256": "d8b510208d160a9ac6aa2c9954131276151d8a9a9da66de2b2603f259b198801",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_reconcile_manual_submission": {
+        "inputSchemaSha256": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_report_apply_progress": {
+        "inputSchemaSha256": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_revoke_sensitive_storage_consent": {
+        "inputSchemaSha256": "aa309315b7e192055cb0a1250c9265be44bb3ab35a9ef782bfc005b60e0719ee",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_save_application_answers": {
+        "inputSchemaSha256": "25bc823d86c23205082994d7ecbf3dd4d8b5a1ddec2ef318dbb32609b9b80657",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write"
+        ]
+      },
+      "trackly_search_companies": {
+        "inputSchemaSha256": "8d4a1425ac11bfd7618d6adfc3041f41c85c9249de8e2d3a842acd41d655ffcd",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_search_jobs": {
+        "inputSchemaSha256": "26520efc724d1445751fc7d13ab2e8a4106a4a9fea181639a8e8d1ed48507b92",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_start_or_resume_apply": {
+        "inputSchemaSha256": "422be774dc04f5022707275cd05c5c103e390ca465ff43a3eae28ff24b69f522",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "apply:write"
+        ]
+      },
+      "trackly_stop_apply": {
+        "inputSchemaSha256": "858b65fa577dd797661a587fcf25f4a2692a4d72276ae082244031fb17545466",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_update_status": {
+        "inputSchemaSha256": "409cc7099758b0b997f228e4dd5156f38e3c275bfc27bd3bbecb783bcdd9ed48",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:write"
+        ]
+      }
+    },
+    "openai": {
+      "trackly_add_tracker_note": {
+        "inputSchemaSha256": "eb57500a8811e27bf5e7ab2f8a2cd55f8515afec07f6f311c040ffc6fbd73266",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_advance_apply_execution": {
+        "inputSchemaSha256": "1f2b4b1c49319cc73b66d75f89836f8be32fe61af45d633999bcc6c27db89439",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_approve_apply_resume": {
+        "inputSchemaSha256": "6b9673ee906c7aa3fe53e341ed1cc880b198034686da6b18893d6674c4e6008a",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_auto_apply": {
+        "inputSchemaSha256": "75f37b9dd82e24b47270eb8d4bb63b4792bb13fc189a6c052b08353ababe51b6",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_auto_apply_status": {
+        "inputSchemaSha256": "4c0b9dc0b5707e0dc979ab8a284f906b86f3c39f6185d5ce2e249200a1dc85c0",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_bind_apply_surface": {
+        "inputSchemaSha256": "4263d4f8d5400f41c58feb0b51b875ad238af5d296411982b1fb51f8740b9728",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_certify_review_ready": {
+        "inputSchemaSha256": "05bbe102f582dbc0b5656537249c68e9d38d2d9c65c3d6c1ea00fd61d976f3e5",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_clear_apply_access_deferment": {
+        "inputSchemaSha256": "4cb2c85800146d7b8d37902c2ea2e2ee2089a79d3b2c100b692d5eb72dcabaac",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_create_tracker_application": {
+        "inputSchemaSha256": "91b45321761b297569b56cb3e26af5200f7ac80b95027e1786309cea49dc16f1",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write",
+          "tracking:write"
+        ]
+      },
+      "trackly_defer_apply_access": {
+        "inputSchemaSha256": "c83b2723195c5884fd960dffc0b8b23aabdc543a7cdce631be0251c1fba6416e",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_get_application_profile": {
+        "inputSchemaSha256": "4fb359a887cd81dc96989479bd8fd02674b54a1bfd55dd63c8a6a978b26c74e4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_get_apply_progress": {
+        "inputSchemaSha256": "f74c2fb25c897ed24855166c47c40716947b4dd4cf8c836a2255075d13c9200b",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "apply:write",
+          "profile:read"
+        ]
+      },
+      "trackly_get_apply_queue": {
+        "inputSchemaSha256": "e60b90be0cf50181144b97447ceeaabad9474c0ff949f22e1a2105939d99fe17",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_get_apply_readiness": {
+        "inputSchemaSha256": "bb3956c5dcac102eb166c13548fe970bc4bf3d816f4453eb13d59fd96e7109cc",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "profile:read",
+          "sensitive:read"
+        ]
+      },
+      "trackly_get_apply_snapshot": {
+        "inputSchemaSha256": "069988c9e63a3447c2eb554b357c156808591a57f4ccfc75ca0709a0ef68ff7c",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "apply:write",
+          "profile:read"
+        ]
+      },
+      "trackly_get_job": {
+        "inputSchemaSha256": "33013b8edfdef86f23487966c446d39c45bfe99ed8edfb4d5127ef0474cd70af",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_get_job_brief": {
+        "inputSchemaSha256": "33dae0eafd8c06d9f12f91f61f57e0848940ff773cd5219b2b3cc8ec5b1de235",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_get_preferences": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_get_profile_onboarding": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_grant_sensitive_storage_consent": {
+        "inputSchemaSha256": "c95af2aab0052a665e54f90368f0aea3394088df63bff00e539dac3d0907c241",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_lint_application_text": {
+        "inputSchemaSha256": "3fce104a9da965556efde8687d01f0a67891534040f02f3c147c27fdd2e66702",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_list_apply_access_deferments": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_list_companies": {
+        "inputSchemaSha256": "17a209f9d9d9d9d1ffe94fcd849a7f13ebeeda9c9359a7117cb5f437794ae521",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_list_tracker_applications": {
+        "inputSchemaSha256": "170657c78cd97a7c918857fed4719cf799d428dcbba3dc565d19e34dcef522f7",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:read"
+        ]
+      },
+      "trackly_prepare_resume_artifact": {
+        "inputSchemaSha256": "d8b510208d160a9ac6aa2c9954131276151d8a9a9da66de2b2603f259b198801",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_reconcile_manual_submission": {
+        "inputSchemaSha256": "43358e7e1207b4b3e8af2bd3c5b73e5b190f9ea87ade8b3d58d4c34394974c90",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_record_apply_dispositions": {
+        "inputSchemaSha256": "469bfa001e7d05ca19b7cc233cdfb9ecd354089647617d308d9572c4c2744f92",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_record_apply_observations": {
+        "inputSchemaSha256": "17b1e933688a23467ed366ffce9be62b2a8df73b0fc8b30a7d5639d11b601e5c",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_request_company": {
+        "inputSchemaSha256": "cc396c7a71c5ae0c57a5efd43eb020ab1119c5918ec71434554c22f161259aac",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:write"
+        ]
+      },
+      "trackly_resume_parked_apply_member": {
+        "inputSchemaSha256": "d003b890d0e8ca5eb22016a3c80c87407f2ccc6dad0c225fb70cb0a4637bb874",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_retract_tracker_event": {
+        "inputSchemaSha256": "be16b500babc67deb0b8c2f10c63377759a4ec2b74fcb26de7aa06c73bbabdb8",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_revoke_sensitive_storage_consent": {
+        "inputSchemaSha256": "aa309315b7e192055cb0a1250c9265be44bb3ab35a9ef782bfc005b60e0719ee",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_save_application_answers": {
+        "inputSchemaSha256": "25bc823d86c23205082994d7ecbf3dd4d8b5a1ddec2ef318dbb32609b9b80657",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write"
+        ]
+      },
+      "trackly_search_companies": {
+        "inputSchemaSha256": "8d4a1425ac11bfd7618d6adfc3041f41c85c9249de8e2d3a842acd41d655ffcd",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_search_jobs": {
+        "inputSchemaSha256": "26520efc724d1445751fc7d13ab2e8a4106a4a9fea181639a8e8d1ed48507b92",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_start_or_resume_apply": {
+        "inputSchemaSha256": "422be774dc04f5022707275cd05c5c103e390ca465ff43a3eae28ff24b69f522",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "apply:write"
+        ]
+      },
+      "trackly_stop_apply": {
+        "inputSchemaSha256": "858b65fa577dd797661a587fcf25f4a2692a4d72276ae082244031fb17545466",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_update_experience_limits": {
+        "inputSchemaSha256": "b087f1ec004a7e52f205f823b8c012071fb783e594d5658583e914de9c4a761f",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_update_status": {
+        "inputSchemaSha256": "409cc7099758b0b997f228e4dd5156f38e3c275bfc27bd3bbecb783bcdd9ed48",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_update_tracker_stage": {
+        "inputSchemaSha256": "08ecf8751b930677090a3ab85c23a42d31d70e2607892fba8cb7ecaaa377d56d",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      }
+    },
+    "claude": {
+      "trackly_add_tracker_note": {
+        "inputSchemaSha256": "eb57500a8811e27bf5e7ab2f8a2cd55f8515afec07f6f311c040ffc6fbd73266",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_create_tracker_application": {
+        "inputSchemaSha256": "91b45321761b297569b56cb3e26af5200f7ac80b95027e1786309cea49dc16f1",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write",
+          "tracking:write"
+        ]
+      },
+      "trackly_get_application_profile": {
+        "inputSchemaSha256": "4fb359a887cd81dc96989479bd8fd02674b54a1bfd55dd63c8a6a978b26c74e4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_get_apply_queue": {
+        "inputSchemaSha256": "e60b90be0cf50181144b97447ceeaabad9474c0ff949f22e1a2105939d99fe17",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_get_job": {
+        "inputSchemaSha256": "9066db402d19ad17fbdf24d12d1afce1ea39fc600f371be49ba54e9075ada111",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_get_job_brief": {
+        "inputSchemaSha256": "6a4371b21c6c64ba7720274f5ecc03ed38515c5edce9a9fdc281ce86b2fe92b4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_get_preferences": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_get_profile_onboarding": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_grant_sensitive_storage_consent": {
+        "inputSchemaSha256": "a7ce66eaae68fb59fee8c6fb87c9927cc150ba07f33f890568196a83642be60c",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_lint_application_text": {
+        "inputSchemaSha256": "3fce104a9da965556efde8687d01f0a67891534040f02f3c147c27fdd2e66702",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_list_companies": {
+        "inputSchemaSha256": "17a209f9d9d9d9d1ffe94fcd849a7f13ebeeda9c9359a7117cb5f437794ae521",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_list_tracker_applications": {
+        "inputSchemaSha256": "170657c78cd97a7c918857fed4719cf799d428dcbba3dc565d19e34dcef522f7",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:read"
+        ]
+      },
+      "trackly_request_company": {
+        "inputSchemaSha256": "cc396c7a71c5ae0c57a5efd43eb020ab1119c5918ec71434554c22f161259aac",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:write"
+        ]
+      },
+      "trackly_retract_tracker_event": {
+        "inputSchemaSha256": "be16b500babc67deb0b8c2f10c63377759a4ec2b74fcb26de7aa06c73bbabdb8",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_revoke_sensitive_storage_consent": {
+        "inputSchemaSha256": "71779a1aec3a8e4814d3569cf87b3e66cb9941b5e0cee1f2f4758e616857ab07",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_save_application_answers": {
+        "inputSchemaSha256": "b7d08b17e0e5d96b214c0102a4b3079c2a899d05380950169effd52c45f47da2",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write"
+        ]
+      },
+      "trackly_search_companies": {
+        "inputSchemaSha256": "8d4a1425ac11bfd7618d6adfc3041f41c85c9249de8e2d3a842acd41d655ffcd",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_search_jobs": {
+        "inputSchemaSha256": "3617607c50173acdb5d58a15560f1b5405663539195c9b3667401feac29977b4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_update_experience_limits": {
+        "inputSchemaSha256": "b087f1ec004a7e52f205f823b8c012071fb783e594d5658583e914de9c4a761f",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_update_status": {
+        "inputSchemaSha256": "409cc7099758b0b997f228e4dd5156f38e3c275bfc27bd3bbecb783bcdd9ed48",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_update_tracker_stage": {
+        "inputSchemaSha256": "08ecf8751b930677090a3ab85c23a42d31d70e2607892fba8cb7ecaaa377d56d",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      }
+    },
+    "claudeApply": {
+      "trackly_add_tracker_note": {
+        "inputSchemaSha256": "eb57500a8811e27bf5e7ab2f8a2cd55f8515afec07f6f311c040ffc6fbd73266",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_advance_apply_execution": {
+        "inputSchemaSha256": "be243f6d68adbb5de79cbabad954ef635c0cd0d0507d9957bdb85dd12a323c21",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_approve_apply_resume": {
+        "inputSchemaSha256": "6b9673ee906c7aa3fe53e341ed1cc880b198034686da6b18893d6674c4e6008a",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_bind_apply_surface": {
+        "inputSchemaSha256": "ff166ca16f4f212ee91a88355df4d8756f9239f741306a13ad5d9dc6cadfa3dc",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_certify_review_ready": {
+        "inputSchemaSha256": "05bbe102f582dbc0b5656537249c68e9d38d2d9c65c3d6c1ea00fd61d976f3e5",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_clear_apply_access_deferment": {
+        "inputSchemaSha256": "4cb2c85800146d7b8d37902c2ea2e2ee2089a79d3b2c100b692d5eb72dcabaac",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_create_tracker_application": {
+        "inputSchemaSha256": "91b45321761b297569b56cb3e26af5200f7ac80b95027e1786309cea49dc16f1",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write",
+          "tracking:write"
+        ]
+      },
+      "trackly_defer_apply_access": {
+        "inputSchemaSha256": "c83b2723195c5884fd960dffc0b8b23aabdc543a7cdce631be0251c1fba6416e",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_get_application_profile": {
+        "inputSchemaSha256": "4fb359a887cd81dc96989479bd8fd02674b54a1bfd55dd63c8a6a978b26c74e4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_get_apply_progress": {
+        "inputSchemaSha256": "f74c2fb25c897ed24855166c47c40716947b4dd4cf8c836a2255075d13c9200b",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "apply:write",
+          "profile:read"
+        ]
+      },
+      "trackly_get_apply_queue": {
+        "inputSchemaSha256": "e60b90be0cf50181144b97447ceeaabad9474c0ff949f22e1a2105939d99fe17",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_get_apply_snapshot": {
+        "inputSchemaSha256": "880dd3bc3a21150b6da7a1d37f68cdc9b5677bfcf7b598f98e6f75ff015e71ad",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read",
+          "apply:write",
+          "profile:read"
+        ]
+      },
+      "trackly_get_job": {
+        "inputSchemaSha256": "9066db402d19ad17fbdf24d12d1afce1ea39fc600f371be49ba54e9075ada111",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_get_job_brief": {
+        "inputSchemaSha256": "6a4371b21c6c64ba7720274f5ecc03ed38515c5edce9a9fdc281ce86b2fe92b4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_get_preferences": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_get_profile_onboarding": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_grant_sensitive_storage_consent": {
+        "inputSchemaSha256": "a7ce66eaae68fb59fee8c6fb87c9927cc150ba07f33f890568196a83642be60c",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_lint_application_text": {
+        "inputSchemaSha256": "3fce104a9da965556efde8687d01f0a67891534040f02f3c147c27fdd2e66702",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "profile:read"
+        ]
+      },
+      "trackly_list_apply_access_deferments": {
+        "inputSchemaSha256": "f973399805c1c233633f5196cf8e2ad40ee100b94996d711dcd030813b671bc5",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_list_companies": {
+        "inputSchemaSha256": "17a209f9d9d9d9d1ffe94fcd849a7f13ebeeda9c9359a7117cb5f437794ae521",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_list_tracker_applications": {
+        "inputSchemaSha256": "170657c78cd97a7c918857fed4719cf799d428dcbba3dc565d19e34dcef522f7",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "tracking:read"
+        ]
+      },
+      "trackly_prepare_resume_artifact": {
+        "inputSchemaSha256": "d8b510208d160a9ac6aa2c9954131276151d8a9a9da66de2b2603f259b198801",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:read"
+        ]
+      },
+      "trackly_reconcile_manual_submission": {
+        "inputSchemaSha256": "43358e7e1207b4b3e8af2bd3c5b73e5b190f9ea87ade8b3d58d4c34394974c90",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_record_apply_dispositions": {
+        "inputSchemaSha256": "469bfa001e7d05ca19b7cc233cdfb9ecd354089647617d308d9572c4c2744f92",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_record_apply_observations": {
+        "inputSchemaSha256": "17b1e933688a23467ed366ffce9be62b2a8df73b0fc8b30a7d5639d11b601e5c",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_request_company": {
+        "inputSchemaSha256": "cc396c7a71c5ae0c57a5efd43eb020ab1119c5918ec71434554c22f161259aac",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:write"
+        ]
+      },
+      "trackly_resume_parked_apply_member": {
+        "inputSchemaSha256": "8648a9badc382af525eaa84cfb6a6760a35da7904a7a6c86fc7d0e4b03099f42",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_retract_tracker_event": {
+        "inputSchemaSha256": "be16b500babc67deb0b8c2f10c63377759a4ec2b74fcb26de7aa06c73bbabdb8",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_revoke_sensitive_storage_consent": {
+        "inputSchemaSha256": "71779a1aec3a8e4814d3569cf87b3e66cb9941b5e0cee1f2f4758e616857ab07",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write",
+          "sensitive:write"
+        ]
+      },
+      "trackly_save_application_answers": {
+        "inputSchemaSha256": "b7d08b17e0e5d96b214c0102a4b3079c2a899d05380950169effd52c45f47da2",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "profile:write"
+        ]
+      },
+      "trackly_search_companies": {
+        "inputSchemaSha256": "8d4a1425ac11bfd7618d6adfc3041f41c85c9249de8e2d3a842acd41d655ffcd",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read"
+        ]
+      },
+      "trackly_search_jobs": {
+        "inputSchemaSha256": "3617607c50173acdb5d58a15560f1b5405663539195c9b3667401feac29977b4",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "scopes": [
+          "jobs:read",
+          "tracking:read"
+        ]
+      },
+      "trackly_start_or_resume_apply": {
+        "inputSchemaSha256": "c7048d3b6ec82ad4783386252aec6c1100881791b811888ea931c3d04b0c7def",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:read",
+          "apply:write"
+        ]
+      },
+      "trackly_stop_apply": {
+        "inputSchemaSha256": "858b65fa577dd797661a587fcf25f4a2692a4d72276ae082244031fb17545466",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "apply:write"
+        ]
+      },
+      "trackly_update_experience_limits": {
+        "inputSchemaSha256": "b087f1ec004a7e52f205f823b8c012071fb783e594d5658583e914de9c4a761f",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_update_status": {
+        "inputSchemaSha256": "409cc7099758b0b997f228e4dd5156f38e3c275bfc27bd3bbecb783bcdd9ed48",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      },
+      "trackly_update_tracker_stage": {
+        "inputSchemaSha256": "08ecf8751b930677090a3ab85c23a42d31d70e2607892fba8cb7ecaaa377d56d",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "scopes": [
+          "tracking:write"
+        ]
+      }
+    }
+  }
+}

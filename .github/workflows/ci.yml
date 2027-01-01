@@ -34,8 +34,8 @@ jobs:
       - run: npm run security:audit
 
       # Standalone CLI CI validates the checked-in provider-neutral contract.
-      # Release coordination additionally compares this fixture with the
-      # backend checkout through `npm run test:hosted-contract`.
+      # Release coordination additionally compares the hosted tool lists
+      # with a close-ai commit through `npm run test:hosted-contract`.
       # PR_TESTS (repo variable): unset or off skips the test steps on pull
       # requests only. Push to main always runs them; the job still reports.
       - if: github.event_name != 'pull_request' || (vars.PR_TESTS != '' && vars.PR_TESTS != 'off')
