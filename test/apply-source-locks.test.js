@@ -40,16 +40,20 @@ function withoutPositions(value) {
     .map(([key, child]) => [key, withoutPositions(child)]));
 }
 
-const functionDigest = (text, name) => sha256(JSON.stringify(withoutPositions(topLevel(text, name))));
+function helperDigest(text, name) {
+  const node = topLevel(text, name);
+  return sha256(JSON.stringify(withoutPositions(node.declarations?.[0].init ?? node)));
+}
+
 const definition = (text, name) => text.slice(topLevel(text, name).start, topLevel(text, name).end);
 
 test('the checkpoint helpers match the digests in the Apply contract', () => {
   const names = Object.keys(contract.schemaDigests);
   assert.ok(names.length);
   for (const name of names) {
-    assert.equal(functionDigest(source, name), contract.schemaDigests[name], name);
+    assert.equal(helperDigest(source, name), contract.schemaDigests[name], name);
     const changed = source.replace(definition(source, name), (text) => text.replace('{', '{ void 0;'));
-    assert.notEqual(functionDigest(changed, name), contract.schemaDigests[name], `${name} changed`);
+    assert.notEqual(helperDigest(changed, name), contract.schemaDigests[name], `${name} changed`);
   }
 });
 
