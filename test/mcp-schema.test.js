@@ -8,13 +8,13 @@
  * the enum values. This suite locks the enum surface so future changes
  * either update the tests deliberately or fail CI.
  *
- * Source-of-truth citations (Codex can verify these against close-ai repo):
- *   - sort:       close-ai/src/routes/jobscout.ts:3053  (newest | match)
+ * The close-ai backend is the source of truth:
+ *   - sort:       newest | match
  *   - status:     public canonical pipeline states (the retired applying state is excluded)
- *   - function:   close-ai/src/routes/jobscout-filter-utils.ts:17-21  (14 values incl. partnerships)
- *   - modality:   close-ai/src/routes/jobscout.ts:2870-2875  (full_time | internship | all)
- *   - arrangement: close-ai/src/routes/jobscout-filter-utils.ts (remote | hybrid | in_person | unspecified)
- *   - regions:    close-ai/src/services/region-classifier.ts:8  (10 values)
+ *   - function:   14 values incl. partnerships
+ *   - modality:   full_time | internship | all
+ *   - arrangement: remote | hybrid | in_person | unspecified
+ *   - regions:    10 values
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -654,7 +654,7 @@ test('MCP SORT_VALUES is [newest, match] — NOT the deprecated [newest, oldest,
   assert.deepEqual(values, ['newest', 'match'], `expected [newest, match], got [${values.join(', ')}]`);
   // Guard: the backend REJECTS these values with HTTP 400.
   for (const bad of ['oldest', 'company']) {
-    assert.ok(!values.includes(bad), `sort must NOT include ${bad} — backend jobscout.ts:3053 rejects it`);
+    assert.ok(!values.includes(bad), `sort must NOT include ${bad} — the backend rejects it`);
   }
   // Also verify the schema actually uses the centralized constant, not an inline literal
   // (guards against future "just add one value inline" drift).
@@ -879,7 +879,7 @@ test('trackly_request_company posts to /api/jobscout/companies/request with sour
     SERVER_SRC.includes("'trackly_request_company'"),
     'trackly_request_company tool must be registered in mcp/server.js',
   );
-  // Endpoint path matches backend handler at jobscout.ts:9222.
+  // Endpoint path matches the backend handler.
   assert.ok(
     /apiRequest\(\s*['"]POST['"]\s*,\s*['"]\/api\/jobscout\/companies\/request['"]/.test(SERVER_SRC),
     'trackly_request_company must POST to /api/jobscout/companies/request',
@@ -893,7 +893,7 @@ test('trackly_request_company posts to /api/jobscout/companies/request with sour
     'trackly_request_company must tag requests with source: "mcp"',
   );
   // Body uses snake_case keys (company_name, company_url, notes) to match
-  // the Express handler's req.body destructure at jobscout.ts:9227.
+  // the Express handler's req.body destructure.
   assert.ok(
     /company_name:\s*companyName/.test(requestRegion),
     'request body must map companyName → company_name (backend expects snake_case)',

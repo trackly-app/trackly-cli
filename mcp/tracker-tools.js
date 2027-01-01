@@ -2,7 +2,7 @@
 
 // Local MCP Tracker tools: list Tracker entries, create one, move one to a new
 // stage, add a dated note, and retract one event. Mirror of the hosted tools
-// (close-ai src/mcp/tracker-tools.ts at 6cd11dfb, PR #3603; trackly-app/close-ai#3600).
+// (close-ai 6cd11dfb, PR #3603).
 //
 // The tools add no write path of their own. They call the existing Waypoint
 // routes with the user's own credentials, exactly as the web board does, so

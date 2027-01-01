@@ -67,7 +67,7 @@ const REGION_TAGS = registryValues('locationFilter').filter((t) => t !== 'non_us
 
 // REGION_TAGS values that are safe to combine in a comma-list with other tags.
 // `us` is excluded because combining it with other tags (e.g. ['us', 'europe']) is a trap:
-// the backend parser at granola-followup-app/src/routes/jobscout-filter-utils.ts:73-90
+// the backend parser
 // supports `us` ONLY as a single-value scalar; in a comma-list it behaves identically to
 // the scalar branch and any non-us members are ignored. Callers who want 'us + europe' should
 // use the scalar `all` or two separate calls. Callers who want 'not us' should use `non_us`.
@@ -126,7 +126,7 @@ const MCP_MISSING_DESTINATION_VALUES = [
 // sponsor" one, so the remaining ~85% never state a policy either way.
 const SPONSORSHIP_VALUES = ['all', 'exclude_no', 'only_yes'];
 
-// `sort` enum matches backend handler at `jobscout.ts:3053` — NOT the pre-fix
+// `sort` enum matches the backend handler — NOT the pre-fix
 // `newest|oldest|company` (backend rejects oldest/company with HTTP 400).
 const SORT_VALUES = ['newest', 'match'];
 
@@ -459,7 +459,7 @@ function createServer() {
       if (params.sort !== undefined) qs.set('sort', params.sort);
       // The backend applies the sponsorship filter only on the literal status=new discovery view; without this
       // default an agent passing a filtering mode alone would get silently unfiltered results. Mirrors
-      // close-ai src/mcp/server.ts.
+      // the hosted MCP.
       if (params.sponsorship !== undefined && params.sponsorship !== 'all' && params.status === undefined) {
         qs.set('status', 'new');
       }
@@ -771,7 +771,7 @@ function createServer() {
     }, 'Failed to request company')
   );
 
-  // "Favorite a list" (close-ai #3867): mirrors close-ai src/mcp/favorite-companies-tool.ts.
+  // "Favorite a list" (close-ai #3867): mirrors the hosted MCP tools.
   server.tool('trackly_favorite_companies', FAVORITE_COMPANIES_DESCRIPTION, favoriteCompaniesInputShape,
     wrapTool(async (args) => apiRequest('POST', '/api/jobscout/companies/favorites/bulk',
       favoriteCompaniesRequestBody(args), false, false, MCP_USER_AGENT), 'Failed to favorite companies'));

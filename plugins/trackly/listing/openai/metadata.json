@@ -15,8 +15,6 @@
   "sourcePackage": {
     "repository": "trackly-app/close-ai",
     "commit": "8f7ba68e73280afec40fd5d674a6f2bb774bfa06",
-    "path": "docs/openai/trackly-openai-1.0.9",
-    "checksumManifest": "docs/openai/trackly-openai-1.0.9.sha256",
     "checksumManifestSha256": "ba0ef176b006b0ff7adb4cc922fc1bfb17beaa377e5a3bee5ab00310e14f7d55",
     "fileCount": 18
   },

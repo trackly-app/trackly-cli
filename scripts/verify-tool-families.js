@@ -5,16 +5,14 @@
 // literal shapes `defineFamily('<id>', '<label>', { ... })` and
 // `name: family('<id>', '<action>'),`, so it is read from its AST, never executed.
 //
-// Used by test/tool-families.test.js (when TRACKLY_BACKEND_DIR is set).
+// Used by test/tool-families.test.js (when both variables are set).
 //
-//   TRACKLY_BACKEND_DIR=/path/to/close-ai node scripts/verify-tool-families.js
+//   TRACKLY_BACKEND_DIR=/path/to/close-ai TRACKLY_BACKEND_TOOL_FAMILIES=<registry path in it> node scripts/verify-tool-families.js
 
 const fs = require('node:fs');
 const path = require('node:path');
 const babelParser = require('@babel/parser');
 const local = require('../mcp/tool-families');
-
-const BACKEND_REGISTRY = path.join('src', 'mcp', 'tool-families.ts');
 
 function stringValue(node, where) {
   if (node?.type === 'StringLiteral') return node.value;
@@ -48,7 +46,7 @@ function exportedConst(ast, name) {
       if (declarator.id?.name === name) return frozenValue(declarator.init);
     }
   }
-  throw new Error(`${BACKEND_REGISTRY} must declare ${name}`);
+  throw new Error(`close-ai's registry must declare ${name}`);
 }
 
 /** Parse close-ai's registry into the same plain shape the npm mirror exposes. */
@@ -123,8 +121,9 @@ function compareWithBackend(source) {
   return errors;
 }
 
-function verifyBackendDir(backendDir) {
-  const file = path.join(backendDir, BACKEND_REGISTRY);
+function verifyBackendDir(backendDir, registry) {
+  if (!registry) return ['Set TRACKLY_BACKEND_TOOL_FAMILIES to the path of the family registry in close-ai.'];
+  const file = path.join(backendDir, registry);
   if (!fs.existsSync(file)) return [`${file} does not exist; point TRACKLY_BACKEND_DIR at a close-ai checkout that has the family registry`];
   return compareWithBackend(fs.readFileSync(file, 'utf8'));
 }
@@ -135,10 +134,10 @@ if (require.main === module) {
     console.error('Set TRACKLY_BACKEND_DIR to a close-ai checkout.');
     process.exit(2);
   }
-  const errors = verifyBackendDir(path.resolve(backendDir));
+  const errors = verifyBackendDir(path.resolve(backendDir), process.env.TRACKLY_BACKEND_TOOL_FAMILIES);
   for (const error of errors) console.error(`ERROR: ${error}`);
   console.log(errors.length === 0 ? 'Tool families match close-ai.' : `Tool families differ from close-ai in ${errors.length} place(s).`);
   process.exitCode = errors.length === 0 ? 0 : 1;
 }
 
-module.exports = { BACKEND_REGISTRY, compareWithBackend, readBackendRegistry, verifyBackendDir };
+module.exports = { compareWithBackend, readBackendRegistry, verifyBackendDir };

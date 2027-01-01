@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "capturedAt": "2026-10-11T04:00:00-07:00",
-  "backendPullRequest": "https://github.com/trackly-app/close-ai/pull/2792",
+  "backendPullRequest": "close-ai #2792",
   "deployedBackendCommit": "eadd07b935899f026f6600b6bb8841d697b88276",
   "issuer": "https://mcp.usetrackly.app",
   "captureMethod": "Live tools/list over OAuth using the dedicated directory-review fixture identity; public tool definitions only",

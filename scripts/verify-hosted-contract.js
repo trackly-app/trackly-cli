@@ -11091,7 +11091,7 @@ assertWrappedHandlerAst(
 // close-ai #3619 (KTD11): mcp/tool-families.js must equal close-ai's family
 // registry for every shared tool name, so npm titles and tags cannot drift.
 assert.deepEqual(
-  require('./verify-tool-families').verifyBackendDir(backendRoot),
+  require('./verify-tool-families').verifyBackendDir(backendRoot, process.env.TRACKLY_BACKEND_TOOL_FAMILIES),
   [],
   'mcp/tool-families.js drifted from close-ai src/mcp/tool-families.ts',
 );

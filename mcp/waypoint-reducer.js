@@ -2,7 +2,6 @@
 
 // Port of the Trackly Tracker (Waypoint) reducer the hosted MCP uses to decide
 // whether a stage write would become an entry's current stage (close-ai
-// src/services/waypoint/reducer.ts, payload-schema.ts and types.ts at
 // 6cd11dfb, PR #3603). The local Tracker tools read events over HTTP and run
 // this reducer on them, exactly as the hosted tools run the backend's own.
 //
@@ -23,7 +22,7 @@ const CONTACT_TYPES = Object.freeze(['acknowledgement', 'reply', 'scheduling', '
 
 // ── Time zone helpers (the two date-fns-tz calls the backend makes) ─────────
 
-/** Whether Intl accepts a zone; Etc/Unknown is refused (payload-schema.ts validZone). */
+/** Whether Intl accepts a zone; Etc/Unknown is refused. */
 function validZone(value) {
   if (value === 'Etc/Unknown') return false;
   try {
@@ -35,7 +34,7 @@ function validZone(value) {
 }
 
 const DATE_SHAPE = /^\d{4}-\d{2}-\d{2}$/;
-/** A real calendar date: it must round-trip, so 2026-02-30 is out (payload-schema.ts isDate). */
+/** A real calendar date: it must round-trip, so 2026-02-30 is out. */
 function isDate(value) {
   if (typeof value !== 'string' || !DATE_SHAPE.test(value)) return false;
   const d = new Date(`${value}T00:00:00Z`);
@@ -112,7 +111,7 @@ function formatDateInZone(date, zone) {
   return `${year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
 }
 
-// ── Payload read schemas (payload-schema.ts buildPayloadSchemas('read')) ────
+// ── Payload read schemas ─────────────────────────────────────────────────────
 
 const TIME_PART = /^T([01]\d|2[0-3]):[0-5]\d(:[0-5]\d(\.\d+)?)?/;
 const EXPLICIT_ZONE = /(Z|[+-]\d{2}:?\d{2})$/i;
@@ -163,7 +162,7 @@ function buildReadPayloadSchemas() {
 
 const PAYLOAD_SCHEMAS = buildReadPayloadSchemas();
 
-// ── Reducer (reducer.ts) ────────────────────────────────────────────────────
+// ── Reducer ─────────────────────────────────────────────────────────────────
 
 /** 0-7 for contacted..offer; every terminal stage is 8. */
 function stageRank(stage) {

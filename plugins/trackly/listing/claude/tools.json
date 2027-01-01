@@ -4,12 +4,7 @@
   "endpoint": "https://mcp.usetrackly.app/api/plugin/trackly/claude/mcp",
   "source": {
     "repository": "trackly-app/close-ai",
-    "commit": "8f7ba68e73280afec40fd5d674a6f2bb774bfa06",
-    "goldens": [
-      "src/mcp/__tests__/fixtures/surface-golden/claude-tools-list.json",
-      "src/mcp/__tests__/fixtures/surface-golden/claude-apply-allowlisted-tools-list.json"
-    ],
-    "registry": "src/mcp/directory-surface-registry.ts"
+    "commit": "8f7ba68e73280afec40fd5d674a6f2bb774bfa06"
   },
   "tools": [
     {

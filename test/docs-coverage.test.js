@@ -118,7 +118,7 @@ test('README "N tools" count claims all match the real tool count', () => {
 });
 
 test('README hosted tool count claims agree with each other', () => {
-  // The hosted registry lives in close-ai (src/mcp/server.ts), so this repo can
+  // The hosted registry lives in close-ai, so this repo can
   // only keep its own README claims consistent; the local claims are checked
   // against the real registrations above.
   const hosted = [...readmeSrc.matchAll(/(\d+)\s+hosted\s+(?:MCP\s+)?tools\b/gi)].map((m) => Number(m[1]));
