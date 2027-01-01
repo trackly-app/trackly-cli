@@ -8,7 +8,7 @@ const { execFileSync } = require('node:child_process');
 
 const ROOT = path.join(__dirname, '..');
 // This package has no TypeScript, so a .ts or .tsx file name points at a private repository.
-const PRIVATE = /[\w}*-]\.tsx?\b|\/close-ai\/(?:blob|tree|pull|issues|commit)\/|\/close-ai#\d/;
+const PRIVATE = /[\w}*-]\.tsx?\b|\/__tests__\/|\/close-ai\/(?:blob|tree|pull|issues|commit)\/|\/close-ai#\d/;
 const NOT_CLEAN_YET = new Set([
   'contracts/feed-filters/fixtures.json',
   'contracts/feed-filters/params.json',

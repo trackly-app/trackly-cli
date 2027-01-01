@@ -3,7 +3,7 @@
 // Trackly MCP tool families (close-ai #3619). This is a copy of
 // close-ai's registry, plus the four tools only the npm server lists
 // (LOCAL_ONLY_TOOL_NAMES). test/tool-families.test.js compares the two for every
-// shared name when TRACKLY_BACKEND_DIR points at a close-ai checkout.
+// shared name when TRACKLY_BACKEND_DIR and TRACKLY_BACKEND_TOOL_FAMILIES are set.
 //
 // Tool names, input schemas, scopes and output shapes never change here. Only the
 // title ("<Family> · <Action>") and the description tag ("[<Family>] ") come from
@@ -178,7 +178,7 @@ function toolFamily(name) {
 function requireToolFamily(name) {
   const entry = toolFamily(name);
   if (!entry) {
-    throw new Error(`MCP tool ${name} has no family in mcp/tool-families.js. Add it there, mirroring close-ai src/mcp/tool-families.ts.`);
+    throw new Error(`MCP tool ${name} has no family in mcp/tool-families.js. Add it there, mirroring close-ai's registry.`);
   }
   return entry;
 }

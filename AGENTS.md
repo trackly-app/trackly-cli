@@ -9,7 +9,7 @@ Essential org rules, repeated here because the org file needs org access (it has
 - Never bypass a failing gate; fix the cause or tell the maintainer. Pin third-party GitHub Actions `uses:` to full commit SHAs, with the release tag in a comment.
 - Backend facts come from `close-ai` (`https://closeai.mba`), not from this repo.
 
-**Access control (TRA-938):** before adding or changing any access gate, including client-side hiding of a feature, read close-ai's registry [`docs/access-model.md`](https://github.com/trackly-app/close-ai/blob/main/docs/access-model.md). Reuse an existing role, grant, plan or feature catalog entry; never add a new allowlist; client gates only display what close-ai decides.
+**Access control (TRA-938):** before adding or changing any access gate, including client-side hiding of a feature, read close-ai's access registry; close-ai's `AGENTS.md` names the file. Reuse an existing role, grant, plan or feature catalog entry; never add a new allowlist; client gates only display what close-ai decides.
 
 ## Project Overview
 

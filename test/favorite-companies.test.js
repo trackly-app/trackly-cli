@@ -1,7 +1,7 @@
 'use strict';
 
-// "Favorite a list" npm MCP tools (close-ai #3867). They mirror close-ai
-// src/mcp/favorite-companies-tool.ts: same names, schemas and request body, and the
+// "Favorite a list" npm MCP tools (close-ai #3867). They mirror the
+// hosted MCP tools: same names, schemas and request body, and the
 // same REST endpoints, so matching, quotas and the 100-company cap stay server-side.
 
 const test = require('node:test');

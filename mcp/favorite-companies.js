@@ -1,6 +1,6 @@
 'use strict';
 
-// "Favorite a list" MCP tools (close-ai #3867). Mirrors close-ai src/mcp/favorite-companies-tool.ts:
+// "Favorite a list" MCP tools (close-ai #3867). Mirrors the hosted MCP tools:
 // same descriptions, limits and request body. Both servers call the same REST endpoints, so company
 // matching, the request quota and the 100-company cap are enforced server-side.
 

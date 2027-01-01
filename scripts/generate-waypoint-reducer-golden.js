@@ -6,9 +6,8 @@
 // against an independent oracle. Not part of the published package or CI.
 //
 // 1. In a scratch directory: npm i zod@3.25.76 date-fns@4.1.0 date-fns-tz@3.2.0 esbuild
-// 2. Copy src/services/waypoint/{reducer,payload-schema,types}.ts from a close-ai checkout at the
-//    target commit into src/, then bundle:
-//    npx esbuild src/reducer.ts --bundle --platform=node --format=cjs --outfile=real-reducer.js \
+// 2. Bundle the reducer of a close-ai checkout at the target commit:
+//    npx esbuild <reducer source> --bundle --platform=node --format=cjs --outfile=real-reducer.js \
 //      --external:zod --external:date-fns-tz --external:date-fns
 // 3. TZ=UTC node scripts/generate-waypoint-reducer-golden.js <scratch>/real-reducer.js \
 //      <scratch>/node_modules/date-fns-tz 200 test/fixtures/tracker/waypoint-reducer-golden-<sha>.json
@@ -74,7 +73,7 @@ for (const zone of ['America/Los_Angeles', 'Asia/Kolkata', 'Pacific/Chatham', 'E
 }
 fs.writeFileSync(outPath, `${JSON.stringify({
   note: 'Omitted per event: applicationId 1, userId 7, lineageClass C, idempotencyKey null, createdAt 2026-03-07T00:00:00.000Z.',
-  source: 'close-ai src/services/waypoint/reducer.ts at 6cd11dfb1c5b59dbb11b325c3a4f68a1a3fc8b23, date-fns-tz 3.2.0, zod 3.25.76, system TZ=UTC',
+  source: 'close-ai reducer at 6cd11dfb1c5b59dbb11b325c3a4f68a1a3fc8b23, date-fns-tz 3.2.0, zod 3.25.76, system TZ=UTC',
   cases, zones,
 })}\n`);
 console.log(`wrote ${cases.length} cases, ${zones.length} zone conversions; non-null stages: ${cases.filter((c) => c.expected.currentStage).length}`);

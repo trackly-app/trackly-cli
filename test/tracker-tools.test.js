@@ -1,7 +1,7 @@
 'use strict';
 
-// Local MCP Tracker tools, ported from close-ai src/mcp/__tests__/tracker-tools.test.ts
-// at 6cd11dfb (PR #3603; trackly-app/close-ai#3600, Lane 2).
+// Local MCP Tracker tools, ported from close-ai's own tests
+// at 6cd11dfb (PR #3603).
 //
 // The tools proxy the existing Waypoint routes with the user's own credentials,
 // so these tests drive the real local MCP server, through lib/client.js over

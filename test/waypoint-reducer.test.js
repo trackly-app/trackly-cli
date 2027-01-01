@@ -2,7 +2,7 @@
 
 // The ported Tracker reducer (mcp/waypoint-reducer.js). The golden vectors in
 // test/fixtures/tracker/waypoint-reducer-golden-6cd11dfb.json were produced by close-ai's own
-// reducer (src/services/waypoint/reducer.ts at 6cd11dfb) and date-fns-tz 3.2.0 with
+// reducer (at 6cd11dfb) and date-fns-tz 3.2.0 with
 // scripts/generate-waypoint-reducer-golden.js, so the port is checked against an independent
 // oracle rather than against itself. Regenerate them when the backend reducer changes.
 
