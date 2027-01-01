@@ -8,7 +8,7 @@ const { execFileSync } = require('node:child_process');
 
 const ROOT = path.join(__dirname, '..');
 // This package has no TypeScript, so a .ts or .tsx file name points at a private repository.
-const PRIVATE = /[\w}*-]\.[mc]?tsx?\b|\/__tests__\/|-tools-list\.json|docs\/openai\/|TracklyWeb\/\w|\/close-ai[#/][\w]/;
+const PRIVATE = /[\w}*-]\.[mc]?tsx?\b|\/__tests__\/|-tools-list\.json|docs\/openai\/|TracklyWeb(?:\/| scripts\/| src\/)\w|\/close-ai[#/][\w]/;
 const NOT_CLEAN_YET = new Set([
   'contracts/feed-filters/fixtures.json',
   'contracts/feed-filters/params.json',
@@ -21,7 +21,7 @@ const NOT_CLEAN_YET = new Set([
   'test/plugin-package.test.js',
 ]);
 
-test('no file names a private source path or links into the private backend repository', () => {
+test('no file names a private source path or links into a private repository', () => {
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
   const found = [];
   for (const file of files) {
