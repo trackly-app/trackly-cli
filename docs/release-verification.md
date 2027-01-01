@@ -13,11 +13,13 @@ browser readiness as separate states.
   These identifiers belong to different packages and need not share a number.
 - Run the repository CI checks: tests, dependency audit and audit policy, checked-in
   hosted contract, plugin submission preflight and package smoke test.
-- When tools or schemas change, compare the final backend candidate with
-  the test:hosted-contract npm script and TRACKLY_BACKEND_DIR set to its checkout.
-  Verify complete tool names and input schemas, including the reviewed differences
-  between local MCP, hosted MCP and the plugin facade. Equal tool counts alone
-  do not establish parity; distinct facade allowlists must remain intact.
+- When tools or schemas change, run the test:hosted-contract npm script with
+  TRACKLY_BACKEND_DIR set to a close-ai checkout and TRACKLY_BACKEND_SHA set to
+  the close-ai commit that serves the release. `plugins/trackly/RELEASE-GATES.md`
+  describes the third variable, TRACKLY_BACKEND_TOOL_LISTS.
+  Review the differences between local MCP, hosted MCP and the plugin servers by
+  hand: the script does not compare local schemas with hosted ones. Equal tool
+  counts alone do not establish parity; distinct allowlists must remain intact.
 - Coordinate the CLI and backend owners and update cloud installer pins and their
   captured tool-contract fixtures through the normal reviewed PR workflow.
 

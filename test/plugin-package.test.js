@@ -110,7 +110,7 @@ function json(relativePath) {
 
 test('review-auth and hosted Apply contracts remain independently targetable', () => {
   const scripts = json('package.json').scripts;
-  assert.equal(scripts['test:hosted-contract'], 'node scripts/verify-hosted-contract.js');
+  assert.equal(scripts['test:hosted-contract'], 'node scripts/verify-hosted-tools.js');
   assert.equal(scripts['test:review-auth-contract'], 'node scripts/verify-review-auth-contract.js');
   assert.equal(scripts['test:plugin-submission'], 'node scripts/verify-plugin-submission.js');
 });
