@@ -1,20 +1,7 @@
 {
   "formatVersion": 3,
-  "capturedAt": "2026-11-11T03:16:39-08:00",
-  "sourceRuntime": {
-    "commit": "9d495993ddfbd1c4b0ed1b5f91f36762606a324d",
-    "parents": [
-      "48f98236088c4b91a3102569d89121a9d36175e5"
-    ],
-    "committedAt": "2026-11-11T09:24:07Z"
-  },
   "mergedRuntime": {
-    "commit": "8f7ba68e73280afec40fd5d674a6f2bb774bfa06",
-    "parents": [
-      "92c6e576a37a7faf5a145d57df242227e0419bb3",
-      "9d495993ddfbd1c4b0ed1b5f91f36762606a324d"
-    ],
-    "committedAt": "2026-11-11T01:56:11-08:00"
+    "commit": "8f7ba68e73280afec40fd5d674a6f2bb774bfa06"
   },
   "applyContractVersion": "3.9.3",
   "pluginContractVersion": "1.1.0",
@@ -201,22 +188,6 @@
     "trackly_chat",
     "get_more_tools"
   ],
-  "sourceSha256": {
-    "pluginServer": "83da0d920f21ff4d24282c61760254f0ce5b197bd4bc02e32bcd7c93e099584b",
-    "pluginScopes": "ae9a12656b30a568451892818b10224395cd7f03e13967fd689e770f207d01bf",
-    "jobBriefService": "fee263be5b7b05da8db6b9b9e2cb7559a50abeeeab447166f5fe7a889892bc7b",
-    "backendUiRedirect": "3d1018e472992626d39299be89ee8e996930fb76ce0f69155f2f63bb6f34d55e",
-    "maintenanceMode": "0409b32355a014ecc4d64056bf251fcde5f377400fe4f7485e70795420b25afe",
-    "databaseBinding": "70ab2f622f10e4c4c082f114573d0b5d572bcb143556e9d5a549d7689f171974",
-    "databasePoolPolicy": "17c716980598100cfd91aa0630f93ee967652daf256bfaeaffe4b37802e98928",
-    "reviewIdentity": "d03432434c10bbfd0e53f51b2d475f0adf3ada88ac85c2c0534791be0bf03c10",
-    "azureRateLimitOptions": "f3e081d25fd066e76c5c622873622909bd6121e86845e09dd99d4cdf0b47778a",
-    "authRateLimit": "ce3e53c0c7b0e9df804fb027c061e27948aff5c5b9a1d022064ed7d0a92c11a5",
-    "applicationProfileService": "934ab798cf28efc63257bdd82a9f6719c83f5beb9731e8b521f072d98b751c49",
-    "autoApply": "70ddc98d755977267e9fc1c56380b0d518b5b03d77373c5f3cb55f4c2a527e03",
-    "statusStory": "13aff693ef1baf65b3f7d3c5b9e71daaab3609119f1e9ca14bae496fb086b898",
-    "toolFamilies": "35f0513383bbbd8f4b6ce6cb9fd6d72afba35935b2b124e2dddb2597c58f41e0"
-  },
   "hostedPluginLifecycle": {
     "readinessMissingProfileFields": "canonical_key_and_public_label_only",
     "readinessAvailableProfileFields": "saved_canonical_key_and_public_label_only",

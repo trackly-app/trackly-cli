@@ -39,7 +39,7 @@ OpenAI's current MCP client probes legacy servers with the exact JSON-RPC method
 
 The coordinated backend compatibility fix added only `server/discover` to the immutable scope-free protocol-method set. It did not add a tool or grant access to user data. The existing legacy SDK then returns JSON-RPC `-32601 Method not found`, which is the compatibility signal the OpenAI client needs to fall back to `initialize` and `tools/list`.
 
-The CLI contract alignment in `trackly-app/trackly-cli#106` records the exact backend source and merge provenance, locks the scope-free set and middleware behavior, and verifies the hosted catalog without broadening tool scopes. The coordinated verifier also checks the published Apply schemas, including `truthCertificationInputSchema`, in `scripts/verify-hosted-contract.js`.
+At the time, the CLI contract alignment in `trackly-app/trackly-cli#106` recorded the exact backend source and merge provenance, locked the scope-free set and middleware behavior, and verified the hosted catalog without broadening tool scopes. Its verifier, `scripts/verify-hosted-contract.js`, has since been removed; `npm run test:hosted-contract` now compares the live tool list.
 
 ## Why This Works
 
@@ -50,7 +50,7 @@ HTTP 401/403 communicates an authentication or authorization failure, so a dual-
 - Classify protocol-control methods separately from tools and data operations.
 - Keep the scope-free method set immutable, exact, and covered by negative tests for sibling and unknown method names.
 - Test the real stateless HTTP path before initialization: `server/discover` must not return 401/403/5xx, then legacy `initialize` and `tools/list` must succeed.
-- Keep source/merge provenance and semantic AST checks together so refreshing a whole-file hash cannot silently bless a security or schema drift.
+- History: the removed verifier kept source/merge provenance and semantic AST checks together so refreshing a whole-file hash could not silently bless a security or schema drift.
 - Treat portal scan success as an explicit release gate; do not infer it from local MCP success.
 
 ## Related Issues
