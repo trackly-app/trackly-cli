@@ -39,7 +39,7 @@ OpenAI's current MCP client probes legacy servers with the exact JSON-RPC method
 
 The coordinated backend compatibility fix added only `server/discover` to the immutable scope-free protocol-method set. It did not add a tool or grant access to user data. The existing legacy SDK then returns JSON-RPC `-32601 Method not found`, which is the compatibility signal the OpenAI client needs to fall back to `initialize` and `tools/list`.
 
-At the time, the CLI contract alignment in `trackly-app/trackly-cli#106` recorded the exact backend source and merge provenance, locked the scope-free set and middleware behavior, and verified the hosted catalog without broadening tool scopes. Its verifier, `scripts/verify-hosted-contract.js`, has since been removed; `npm run test:hosted-contract` now compares the live tool list.
+At the time, the CLI contract alignment in `trackly-app/trackly-cli#106` recorded the exact backend source and merge provenance, locked the scope-free set and middleware behavior, and verified the hosted catalog without broadening tool scopes. Its verifier, `scripts/verify-hosted-contract.js`, has since been removed; `npm run test:hosted-contract` now compares recorded tool lists, not the deployed server.
 
 ## Why This Works
 

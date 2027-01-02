@@ -98,8 +98,6 @@ test('no shipped skill says "cloud auto-apply" or adds a Tracker entry after a r
   }
 });
 
-module.exports = { toolReferences, unresolved };
-
 test('shipped texts say who submits a Trackly Apply (cloud) application and which answers it uses', () => {
   const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
   const shipped = [
@@ -113,8 +111,10 @@ test('shipped texts say who submits a Trackly Apply (cloud) application and whic
     assert.match(read(file), /a Trackly team member checks and submits/, file);
     assert.doesNotMatch(read(file), /Trackly applies (?:to the employer )?for|\(cloud\) applies for you/, file);
   }
-  for (const file of ['README.md', 'bin/trackly', 'docs/trackly-tools.md', 'plugins/trackly/skills/trackly/SKILL.md']) {
-    assert.doesNotMatch(read(file), /every saved (?:application )?profile answer/, file);
+  for (const file of ['AGENTS.md', 'README.md', 'bin/trackly', 'docs/trackly-tools.md', 'plugins/trackly/skills/trackly/SKILL.md']) {
+    assert.doesNotMatch(read(file), /every (?:saved )?(?:application )?profile answer/, file);
     assert.match(read(file), /Equal-opportunity answers are included unless (?:you|the user) declined demographic data use/, file);
   }
 });
+
+module.exports = { toolReferences, unresolved };
