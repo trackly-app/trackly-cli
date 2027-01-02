@@ -4,7 +4,7 @@ The trackly plugin package for ChatGPT and Codex.
 
 **Hero feature:** trackly Apply (local)
 
-trackly finds openings as they appear using your preferences and job metadata. You decide what to pursue. trackly Apply (local) fills approved applications for your review, and you submit them. trackly Apply (cloud) applies for you only when you ask it to for a specific job.
+trackly finds openings as they appear using your preferences and job metadata. You decide what to pursue. trackly Apply (local) fills approved applications for your review, and you submit them. With trackly Apply (cloud), a Trackly team member checks and submits an application, only when you ask for a specific job.
 
 ## What is included
 

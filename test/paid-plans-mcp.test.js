@@ -27,7 +27,7 @@ test('the published MCP catalog lists both Trackly Apply (cloud) tools and the o
     assert.match(byName.trackly_auto_apply.description, /^\[Trackly Apply \(cloud\)\] A Trackly team member checks and submits the application; nothing runs on your computer\. /);
     assert.equal(description, AUTO_APPLY_DESCRIPTION);
     assert.match(description, /^Requests Trackly Apply \(cloud\) for one Trackly job: a Trackly team member checks and submits the application with the account's default resume/);
-    assert.match(description, /every saved application profile answer, sensitive ones included/);
+    assert.match(description, /saved application profile answers, sensitive ones included\. Equal-opportunity answers are included unless the user declined demographic data use\./);
     assert.match(description, /Nothing runs on the user's computer/);
     assert.match(description, /Trackly Apply \(local\), where the user's own AI agent fills the application in the user's browser and stops before Submit/);
     assert.match(description, /trackly_auto_apply_status reports progress later/);

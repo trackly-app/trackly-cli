@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The Trackly Apply skills and plugin texts say that a Trackly team member checks and submits a Trackly Apply (cloud) application.
+- The Trackly Apply (cloud) texts say that equal-opportunity answers are left out when you declined demographic data use.
+
 ## [0.30.0] - 2027-01-01
 
 ### Added

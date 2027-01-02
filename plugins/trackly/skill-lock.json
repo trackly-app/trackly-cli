@@ -4,11 +4,11 @@
   "source": {
     "path": "skills/trackly-apply",
     "skillVersion": "4.9.6",
-    "treeSha256": "ba15817084e15e111c8aa9e18e29c5671cc8c92f7ef8cc23a2ce4f41ada1277b"
+    "treeSha256": "9e4715ddb4dc588936c5832ef18769f5d98f1065f46e8081c049ad8e4a5ae22f"
   },
   "adapted": {
     "path": "plugins/trackly/skills/trackly-apply",
-    "treeSha256": "0864a0dbdab796d634e145f2039583f5f229924a56fcd20349179eb035924e5c"
+    "treeSha256": "50c17a3942fb1a9353c5c526703bd6dcd89c2eed941221357b6f5c9716c77074"
   },
   "adaptation": {
     "reason": "The public plugin facade intentionally exposes a smaller stable tool vocabulary than the full local trackly Apply MCP contract.",
